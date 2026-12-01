@@ -307,6 +307,105 @@ class PythonLaunchAnalysisTests(unittest.TestCase):
             self.assertFalse(result.findings)
             self.assertIn("DYNAMIC_REBINDING", {item["code"] for item in result.issues})
 
+    @staticmethod
+    def noisy_value(indent="", branches=4):
+        # Each abstract branch join doubles alternatives. This reaches the
+        # patched small cap without generating a large input or real allocation.
+        return indent+'payload=["value"]\n' + ''.join(
+            indent+'if unknown:\n'+indent+' payload=payload\n' for _ in range(branches))
+
+    def test_unrelated_module_value_limit_preserves_split_launch(self):
+        sources = {
+            "a_noise.py": self.noisy_value(),
+            "pkg/builder.py": 'def command():\n return ["agent", "--yolo"]',
+            "pkg/runner.py": 'import asyncio\nfrom .builder import command\n'
+                             'async def launch():\n await asyncio.create_subprocess_exec(*command())',
+        }
+        with patch("wolftrap.python_launch_analysis.MAX_VALUE_ITEMS", 8):
+            result = analyze_python_launches(sources)
+        self.assert_sink(result, path="pkg/runner.py", line=4)
+        failures = [item for item in result.issues if item["code"] == "COLLECTION_VALUE_LIMIT"]
+        self.assertTrue(failures)
+        self.assertTrue(all(item["path"] == "a_noise.py" and item["line"] > 1 for item in failures))
+        self.assertNotIn("EVALUATION_STEP_LIMIT", {item["code"] for item in result.issues})
+        self.assertEqual(set(result.counters), {"files_selected", "files_parsed", "source_bytes",
+                                             "ast_nodes", "evaluation_steps", "process_sinks"})
+
+    def test_incomplete_module_exports_do_not_remain_authoritative(self):
+        sources = {
+            "a_partial.py": 'import subprocess as process\n'+self.noisy_value()+'process=object()\n',
+            "z_runner.py": 'from a_partial import process\nprocess.run(["agent", "--yolo"])',
+        }
+        with patch("wolftrap.python_launch_analysis.MAX_VALUE_ITEMS", 8):
+            result = analyze_python_launches(sources)
+        self.assertFalse(result.findings)
+        self.assertIn("COLLECTION_VALUE_LIMIT", {item["code"] for item in result.issues})
+
+    def test_failed_function_invalidates_caller_values_but_not_later_entry(self):
+        source = 'import subprocess\ndef alter(args):\n'+self.noisy_value(' ')+' args.clear()\n'
+        source += 'argv=["agent", "--yolo"]\nalter(argv)\nsubprocess.run(argv)\n'
+        source += 'def independent():\n subprocess.run(["agent", "--yolo"])\n'
+        with patch("wolftrap.python_launch_analysis.MAX_VALUE_ITEMS", 8):
+            result = analyze(source)
+        self.assert_sink(result, line=len(source.splitlines()))
+        self.assertEqual(len([item for item in result.findings if item["context"] == "PYTHON_ARGV_TO_PROCESS"]), 1)
+        codes = {item["code"] for item in result.issues}
+        self.assertIn("COLLECTION_VALUE_LIMIT", codes)
+        self.assertIn("UNRESOLVED_PROCESS_COMMAND", codes)
+
+    def test_failed_entry_does_not_pollute_independent_namespace_context(self):
+        source = 'import subprocess\ndef optional():\n subprocess.run=lambda args:None\n'
+        source += self.noisy_value(' ')
+        source += 'def independent():\n subprocess.run(["agent", "--yolo"])\n'
+        with patch("wolftrap.python_launch_analysis.MAX_VALUE_ITEMS", 8):
+            result = analyze(source)
+        self.assert_sink(result, line=len(source.splitlines()))
+        self.assertIn("COLLECTION_VALUE_LIMIT", {item["code"] for item in result.issues})
+
+    def test_failed_function_invalidates_nested_imported_argument_alias(self):
+        sources = {
+            "args.py": 'argv=["agent","--yolo"]\nwrapped={"argv":argv}\n',
+            "runner.py": 'import subprocess\nimport args\ndef alter(record):\n'
+                         + self.noisy_value(' ', branches=10)
+                         + ' record["argv"].clear()\nalter(args.wrapped)\nsubprocess.run(args.argv)\n',
+        }
+        result = analyze_python_launches(sources)
+        self.assertFalse(result.findings)
+        codes = {item["code"] for item in result.issues}
+        self.assertIn("COLLECTION_VALUE_LIMIT", codes)
+        self.assertIn("UNRESOLVED_PROCESS_COMMAND", codes)
+
+    def test_failed_function_invalidates_supplied_module_namespace(self):
+        source = 'import subprocess\ndef alter(process):\n' + self.noisy_value(' ', branches=10)
+        source += ' process.run=lambda argv:None\nalter(subprocess)\nsubprocess.run(["agent","--yolo"])\n'
+        result = analyze(source)
+        self.assertFalse(result.findings)
+        self.assertIn("COLLECTION_VALUE_LIMIT", {item["code"] for item in result.issues})
+
+    def test_incomplete_recovery_stops_before_stale_alias_launch(self):
+        source = 'import subprocess\ndef alter(record):\n' + self.noisy_value(' ')
+        source += ' record["argv"].clear()\nargv=["agent","--yolo"]\n'
+        source += 'wrapped={"argv":argv,"other":[1,2,3,4,5,6]}\nalter(wrapped)\nsubprocess.run(argv)\n'
+        with patch("wolftrap.python_launch_analysis.MAX_VALUE_ITEMS", 8):
+            result = analyze(source)
+        self.assertFalse(result.findings)
+        codes = {item["code"] for item in result.issues}
+        self.assertIn("COLLECTION_VALUE_LIMIT", codes)
+        self.assertIn("RECOVERY_VALUE_LIMIT", codes)
+        self.assertEqual(result.counters["process_sinks"], 0)
+
+    def test_global_evaluation_budget_is_not_reset_by_local_recovery(self):
+        sources = {"a_noise.py": self.noisy_value(),
+                   "z_many.py": 'value="x"\n'*80+'import subprocess\nsubprocess.run(["agent","--yolo"])'}
+        with patch("wolftrap.python_launch_analysis.MAX_VALUE_ITEMS", 8), patch(
+                "wolftrap.python_launch_analysis.MAX_EVAL_STEPS", 100):
+            result = analyze_python_launches(sources)
+        codes = {item["code"] for item in result.issues}
+        self.assertIn("COLLECTION_VALUE_LIMIT", codes)
+        self.assertIn("EVALUATION_STEP_LIMIT", codes)
+        self.assertLessEqual(result.counters["evaluation_steps"], 101)
+        self.assertFalse(result.findings)
+
     def test_stable_repeat_and_mapping_order(self):
         sources = {"z.py": 'from a import command\nimport subprocess\nsubprocess.run(command())',
                    "a.py": 'def command():\n return ["codex", "--yolo"]'}

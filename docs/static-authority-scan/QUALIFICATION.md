@@ -20,7 +20,7 @@ PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 \
 
 The runner rejects a dirty or unexpected source commit, runs the full unit suite,
 rejects skips/expected failures/source changes, and records the actual test count.
-It then checks eleven authored effect controls, two build controls and genuine
+It then checks twelve authored effect controls, two build controls and genuine
 legacy-v1 evidence. A final source comparison prevents an intervening source
 edit from being reported as a stable qualification.
 
@@ -46,6 +46,7 @@ the hosted isolation result.
 | Wildcard host plus auth-off defaults | Rule 015 review signal |
 | Loopback plus auth-on defaults | No Rule 015 signal |
 | Invalid Python plus valid dangerous launch | Inconclusive, retaining Rule 001 |
+| Unrelated Python branch expansion exceeding the value budget, plus a valid cross-file launch | Inconclusive with the local limit recorded, retaining Rule 001 within the unchanged global work budget |
 | Unresolved runner plus later supported workflow | Inconclusive, retaining both known findings; two inputs read, one fully analyzed |
 | Bounded literal runner matrix | Rule 007 review signal with completed supported analysis |
 | Original synthetic v1 evidence | Verifies without rewriting |

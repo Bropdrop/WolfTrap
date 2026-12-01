@@ -70,6 +70,7 @@ class _Module:
     env: dict[str, _Value] = field(default_factory=dict)
     loading: bool = False
     loaded: bool = False
+    incomplete: bool = False
 
 
 class _Limit(Exception):
@@ -77,6 +78,10 @@ class _Limit(Exception):
 
 
 class _ValueLimit(Exception):
+    pass
+
+
+class _RecoveryLimit(Exception):
     pass
 
 
@@ -145,13 +150,15 @@ def _merge(left: _Value, right: _Value) -> _Value:
     return _Value("choice", choices)
 
 
-def _local_names(node: ast.FunctionDef | ast.AsyncFunctionDef) -> set[str]:
-    names = {arg.arg for arg in [*node.args.posonlyargs, *node.args.args,
-                                 *node.args.kwonlyargs]}
-    if node.args.vararg:
-        names.add(node.args.vararg.arg)
-    if node.args.kwarg:
-        names.add(node.args.kwarg.arg)
+def _local_names(node: ast.Module | ast.FunctionDef | ast.AsyncFunctionDef) -> set[str]:
+    names: set[str] = set()
+    if not isinstance(node, ast.Module):
+        names.update(arg.arg for arg in [*node.args.posonlyargs, *node.args.args,
+                                        *node.args.kwonlyargs])
+        if node.args.vararg:
+            names.add(node.args.vararg.arg)
+        if node.args.kwarg:
+            names.add(node.args.kwarg.arg)
     pending = list(node.body)
     while pending:
         child = pending.pop()
@@ -204,6 +211,9 @@ class _Analyzer:
         self.output_limited = False
         self.default_path = ""
         self.invalidated_namespaces: set[tuple[str, str]] = set()
+        self.current_path = ""
+        self.current_line = 1
+        self.incomplete_functions: set[tuple[str, int]] = set()
 
     def issue(self, path: str, line: int, code: str) -> None:
         path = path or self.default_path
@@ -235,6 +245,8 @@ class _Analyzer:
             self.load(module)
             if module.loading:
                 return _unknown("IMPORT_CYCLE")
+            if module.incomplete:
+                return _unknown("MODULE_ANALYSIS_INCOMPLETE")
             return _Value("module", module.path)
         if name in {"subprocess", "asyncio", "os", "dataclasses"}:
             return _Value("external_module", name)
@@ -249,7 +261,10 @@ class _Analyzer:
         if value.kind == "record":
             return value.data.get(name, _unknown("DYNAMIC_ATTRIBUTE"))
         if value.kind == "module":
-            return self.modules[value.data].env.get(name, _unknown("IMPORT_SYMBOL_UNRESOLVED"))
+            module = self.modules[value.data]
+            if module.incomplete:
+                return _unknown("MODULE_ANALYSIS_INCOMPLETE")
+            return module.env.get(name, _unknown("IMPORT_SYMBOL_UNRESOLVED"))
         if value.kind == "external_module":
             if value.data == "subprocess" and name in _SYNC | _SHELL:
                 return _Value("sink", ("subprocess", name), reasons=value.reasons)
@@ -276,8 +291,18 @@ class _Analyzer:
         if module.loaded or module.loading:
             return
         module.loading = True
+        self.current_path, self.current_line = module.path, 1
         try:
             self.block(module.node.body, module.env, module.path, 0, module_scope=True)
+            module.loaded = True
+        except _ValueLimit:
+            # A bounded local failure cannot suppress independent selected files.
+            # No partially initialized module exports remain authoritative, and
+            # subsequent imports do not repeatedly retry the failing unit.
+            self.issue(self.current_path or module.path, self.current_line, "COLLECTION_VALUE_LIMIT")
+            module.env = {name: _unknown("MODULE_ANALYSIS_INCOMPLETE")
+                          for name in _local_names(module.node) | module.env.keys()}
+            module.incomplete = True
             module.loaded = True
         finally:
             module.loading = False
@@ -368,6 +393,8 @@ class _Analyzer:
 
     def evaluate(self, node: ast.AST | None, env: dict[str, _Value], path: str,
                  depth: int = 0) -> _Value:
+        self.current_path = path
+        self.current_line = getattr(node, "lineno", self.current_line)
         self.step()
         if node is None:
             return _Value("scalar", None)
@@ -533,6 +560,12 @@ class _Analyzer:
             return convert(args[0]) if args else _Value("seq", [])
         if target.kind == "function":
             result = self.invoke(target.data, args, kwargs, path, node.lineno)
+            if "FUNCTION_ANALYSIS_INCOMPLETE" in result.reasons:
+                # Partial symbolic mutation must not leave aliases in this
+                # caller looking like fully resolved command values.
+                for name, value in list(env.items()):
+                    if value.kind in {"seq", "record", "choice"}:
+                        env[name] = _unknown("FUNCTION_ANALYSIS_INCOMPLETE")
             if isinstance(target.data.node, ast.AsyncFunctionDef):
                 return _Value("awaitable", result)
             return result
@@ -621,6 +654,43 @@ class _Analyzer:
 
     def invoke(self, function: _Function, args: list[_Value], kwargs: dict[str, _Value],
                caller_path: str, caller_line: int) -> _Value:
+        self.current_path, self.current_line = function.path, function.node.lineno
+        try:
+            return self._invoke(function, args, kwargs, caller_path, caller_line)
+        except _ValueLimit:
+            self.issue(self.current_path or function.path, self.current_line, "COLLECTION_VALUE_LIMIT")
+            self.incomplete_functions.add((function.path, function.node.lineno))
+            # Aliases to nested arguments may live in other selected modules.
+            # Invalidate the reachable objects in place before dropping roots.
+            self.invalidate_reachable([*args, *kwargs.values()])
+            return _unknown("FUNCTION_ANALYSIS_INCOMPLETE", "VALUE_LIMIT")
+
+    def invalidate_reachable(self, values: list[_Value]) -> None:
+        pending = list(values)
+        seen: set[int] = set()
+        while pending:
+            value = pending.pop()
+            if id(value) in seen:
+                continue
+            if len(seen) >= MAX_VALUE_ITEMS:
+                # Continuing after incomplete invalidation could certify a
+                # stale alias. Stop the whole analysis explicitly instead.
+                self.issue(self.current_path, self.current_line, "RECOVERY_VALUE_LIMIT")
+                raise _RecoveryLimit
+            seen.add(id(value))
+            self.step()
+            if value.kind in {"module", "external_module"}:
+                self.invalidated_namespaces.add((value.kind, value.data))
+                if value.kind == "module":
+                    pending.extend(self.modules[value.data].env.values())
+            elif value.kind in {"seq", "record", "choice"}:
+                pending.extend(_children(value))
+                value.kind, value.data = "unknown", None
+                value.origins = frozenset()
+                value.reasons = frozenset({"FUNCTION_ANALYSIS_INCOMPLETE"})
+
+    def _invoke(self, function: _Function, args: list[_Value], kwargs: dict[str, _Value],
+                caller_path: str, caller_line: int) -> _Value:
         key = (function.path, id(function.node))
         if function.decorated:
             return _unknown("DECORATED_FUNCTION_UNRESOLVED")
@@ -659,6 +729,7 @@ class _Analyzer:
             return [_unknown("BLOCK_DEPTH_LIMIT")]
         returns: list[_Value] = []
         for node in nodes:
+            self.current_path, self.current_line = path, node.lineno
             self.step()
             ev = lambda expression: self.evaluate(expression, env, path)
             if isinstance(node, ast.Import):
@@ -862,7 +933,13 @@ def analyze_python_launches(sources: Mapping[str, str]) -> PythonLaunchAnalysis:
         for function in analyzer.functions:
             symbolic = {argument.arg: _unknown() for argument in [*function.node.args.posonlyargs,
                         *function.node.args.args, *function.node.args.kwonlyargs]}
-            analyzer.invoke(function, [], symbolic, function.path, function.node.lineno)
+            # Entry-point bodies are independent possible executions. A failed
+            # symbolic entry must not mutate the next entry's namespace model.
+            namespaces = set(analyzer.invalidated_namespaces)
+            try:
+                analyzer.invoke(function, [], symbolic, function.path, function.node.lineno)
+            finally:
+                analyzer.invalidated_namespaces = namespaces
         for path, line, origins in analyzer.builders:
             remaining = set(origins) - analyzer.resolved_origins
             if remaining:
@@ -873,6 +950,9 @@ def analyze_python_launches(sources: Mapping[str, str]) -> PythonLaunchAnalysis:
         analyzer.issue("", 1, "EVALUATION_STEP_LIMIT")
     except _ValueLimit:
         analyzer.issue("", 1, "COLLECTION_VALUE_LIMIT")
+    except _RecoveryLimit:
+        # The source-local issue was recorded before abandoning partial work.
+        pass
     except (RecursionError, MemoryError):
         analyzer.issue("", 1, "ANALYSIS_RESOURCE_LIMIT")
     # Sorting and de-duplication use only stable locations and fixed vocabulary.

@@ -52,7 +52,7 @@ jobs:
               python -m wolftrap.public_guard "$1" --workflow-dependencies
               python scripts/qualify-static-authority.py --expected-head "$1" --parent-netns "$2" --output-dir "$3"
               files=(qualification.json unit-tests.json)
-              for suite in sync async split_sync split_async safe_sync safe_async optional_owner required_owner broad_defaults safe_defaults partial_python; do
+              for suite in sync async split_sync split_async safe_sync safe_async optional_owner required_owner broad_defaults safe_defaults partial_python bounded_python; do
                 for file in effect-scan.json effect-scan.md effect-scan.sarif effect-scan.manifest.json; do
                   files+=("effects/$suite/$file")
                 done

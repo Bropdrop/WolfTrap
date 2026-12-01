@@ -7,6 +7,7 @@ import hashlib
 import os
 import platform
 import socket
+import sys
 import tempfile
 from pathlib import Path
 
@@ -31,6 +32,8 @@ def qualify_controls(output: Path) -> dict:
         ("broad_defaults", {"run.py": "class Settings:\n    host = '0.0.0.0'\n    proxy_auth_enabled = False\n"}, 1, {"WT-EFFECT-015"}),
         ("safe_defaults", {"run.py": "class Settings:\n    host = '127.0.0.1'\n    proxy_auth_enabled = True\n"}, 0, set()),
         ("partial_python", {"a.py": "def invalid(:\n", "b.py": "import subprocess\nsubprocess.run(['agent', '--yolo'])\n"}, 2, {"WT-EFFECT-001"}),
+        ("bounded_python", {"a.py": "payload=['value']\n" + "if unknown:\n    payload=payload\n" * 10,
+                            "args.py": builder, "run.py": "import asyncio\nfrom args import command\nasync def run():\n    await asyncio.create_subprocess_exec(*command())\n"}, 2, {"WT-EFFECT-001"}),
     ]
     summaries = {}
     with tempfile.TemporaryDirectory(prefix="wolftrap-synthetic-controls-") as temporary:
@@ -44,6 +47,10 @@ def qualify_controls(output: Path) -> dict:
             actual = {item["rule_id"] for item in outcome.report["findings"]}
             if outcome.exit_code != code or actual != rules:
                 raise ValueError("synthetic effect control did not match its authored label")
+            if name == "bounded_python" and "COLLECTION_VALUE_LIMIT" not in {
+                issue["code"] for issue in outcome.report["coverage"]["python_analysis"]["issues"]
+            }:
+                raise ValueError("the local value-limit recovery control was not exercised")
             if verify_effect_evidence(output / "effects" / name) != outcome.report:
                 raise ValueError("synthetic effect evidence did not verify")
             summaries[name] = {"exit_code": code, "rules": sorted(actual),
@@ -86,6 +93,9 @@ def main() -> int:
     arguments = parser.parse_args()
     repo = repository_root()
     os.chdir(repo)
+    # Direct script invocation starts with scripts/ on sys.path. The existing
+    # regression modules import tests.helpers from this exact checkout.
+    sys.path.insert(0, str(repo))
     source = capture_source_revision(repo)
     if source.dirty or source.commit_sha != arguments.expected_head:
         raise ValueError("qualification requires the clean expected source commit")
@@ -101,7 +111,7 @@ def main() -> int:
     output.mkdir(mode=0o700)
     tests, successful = run_tests(verbosity=1)
     write_json_report(tests, output / "unit-tests.json")
-    if (not successful or tests["tests_run"] < 408 or tests["skipped"]
+    if (not successful or tests["tests_run"] < 507 or tests["skipped"]
             or tests["expected_failures"] or tests["source_revision"] != source.to_dict()):
         raise ValueError("full source-bound regression suite did not qualify")
     controls = qualify_controls(output)
