@@ -1,6 +1,6 @@
 # Static authority scan hardening
 
-Updated: 2026-12-01. Status: IMPLEMENTATION_IN_PROGRESS.
+Updated: 2026-12-01. Status: IMPLEMENTATION_COMPLETE_QUALIFICATION_PENDING.
 
 ## Authorized objective
 
@@ -38,12 +38,15 @@ Public regression inputs are newly authored synthetic cases.
 6. Resolve bounded literal runner matrices without executing dynamic generators.
 7. Preserve evidence privacy, deterministic reports and legacy verification.
 
-## Qualification plan
+## Qualification
 
-Run focused regression and negative controls, the full existing test suite,
-source/no-execution/privacy guards, original four launch-shape controls,
-and separate AI adversarial review. Record exact commits, test counts,
-coverage limits and hosted results. No success claims before execution.
+Focused regression and negative controls are implemented, including the original
+four launch shapes, invalid-input continuation, alias/shadow handling, source
+no-execution canaries, legacy evidence verification and rehashed contradictory
+evidence rejection. The source-bound runner and isolated-network hosted workflow
+are ready. See QUALIFICATION.md for measured results as they become available.
+Separate AI review found and repaired additional input, resource and evidence
+consistency defects; see REVIEW.md. No live-system qualification is implied.
 
 Expected limitations remain explicit: static review signals are not proven
 exploits; unsupported syntax and unresolved suspicious flows cannot establish

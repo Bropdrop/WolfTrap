@@ -43,16 +43,71 @@ exploitable vulnerability.
 ### Self-hosted runner exposure (community candidate)
 
 `WT-GHA-007` recognizes a `pull_request` or `pull_request_target` job with an
-**explicit** `self-hosted` label, including `runs-on` lists and label mappings.
+**explicit** `self-hosted` label, including `runs-on` lists and label mappings,
+and labels selected from a bounded literal matrix.
 It reports a HIGH-priority *review*, even with a read-only token, because
 local YAML cannot prove that the runner is freshly provisioned, isolated or
 protected by contributor approval. The rule is supported by 21 synthetic
 positive, negative and ambiguous selector cases. Unresolved expression-based
-runner labels return `INCONCLUSIVE` rather than a security pass. Custom runner
+runner labels return `INCONCLUSIVE` rather than a security pass. If an explicit
+`self-hosted` label accompanies an unresolved label, the established finding is
+retained and the overall result is still `INCONCLUSIVE`. Custom runner
 labels and group-only selectors are outside exact attribution; a no-match does
 **not** prove that a runner is hosted by GitHub. It never contacts a runner.
 
 - [GitHub: hardening for self-hosted runners](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners)
+
+#### Literal runner matrices
+
+Whole selectors such as `${{ matrix.runner }}` and `${{ matrix.os.runner }}`
+can be resolved from literal axes and `include` entries. Supported values may
+produce a single label or a literal label list. Expansion is bounded to 16 axes
+and 256 combinations, with at most 256 `include` or `exclude` entries. Excludes
+filter the original axis combinations before includes run. Includes may add
+fields to compatible original combinations, replace previously added fields,
+or add a separate combination when no original combination is compatible;
+later includes do not modify those separate combinations.
+
+This is a bounded data transformation, not a GitHub expression interpreter.
+Calls, operators, embedded interpolation, dynamic values and matrices produced
+by `fromJSON(needs...)` stay unknown. A target's matrix-generating script is
+never run or imported. The YAML reader preserves scalar text rather than typed
+values, so comparisons involving numeric/boolean/null-looking matrix values
+also require separate analysis; even quoted ambiguous values are conservatively
+declined. Custom literal runner labels still do not establish runner isolation.
+
+- [GitHub: matrix include/exclude semantics](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstrategymatrixinclude)
+- [GitHub: matrix combination examples](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations)
+
+#### Partial analysis and independent findings
+
+Unsupported jobs, runner selectors, steps or artifact paths do not erase
+established findings from other supported checks. The scanner continues later
+steps, jobs and files where their inputs can be independently interpreted. It
+also attempts cross-workflow artifact checks on the available original inputs.
+Any unsupported input keeps the overall status `INCONCLUSIVE`, even when the
+same report contains actionable conditional findings. It never reports a
+partially analyzed file as complete.
+
+The following coverage fields are additive to the Stage 3 report:
+
+| Field | Meaning |
+| --- | --- |
+| `summary.files_read` | Complete bounded file reads, including files whose YAML is malformed |
+| `summary.files_inspected` | Compatibility alias for `files_read`; it is not a completed-analysis count |
+| `summary.files_fully_analyzed` | Files whose supported **file-local** checks completed; cross-workflow completion is separate |
+| `summary.files_partial`, `files_unsupported`, `files_not_read` | Partial local analyses, unreadable syntax/encoding, and inputs that could not safely be read |
+| `coverage.input_outcomes` | Per-input `COMPLETE`, `PARTIAL`, `UNSUPPORTED` or `NOT_READ` status, read flag, fixed-vocabulary issues, and per-job outcomes |
+| `coverage.discovery_complete` | Whether bounded source discovery encountered an unknown or unsafe directory condition |
+| `coverage.cross_workflow_analysis` | Whether that stage was attempted and completed; status is `COMPLETE`, `PARTIAL`, `NOT_RUN` or `NOT_APPLICABLE` |
+
+Per-job identities are SHA-256 digests with YAML line locations. Diagnostics
+include relative paths, stages and fixed reason strings, not source expressions,
+job-name text, parser excerpts or credentials. Cross-workflow completion remains
+false if some workflow inputs are unknown, even when supported artifact chains
+were found. A `COMPLETE` evidence manifest continues to mean that report files
+were written and hashed consistently; it does **not** upgrade an `INCONCLUSIVE`
+analysis into a security pass.
 
 ## Stage 4 additive model: cross-workflow artifact paths
 

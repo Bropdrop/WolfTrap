@@ -157,7 +157,8 @@ def _scan_build(arguments: argparse.Namespace) -> int:
     summary = outcome.report["summary"]
     print(
         f"{outcome.report['qualification']['status']}: "
-        f"{summary['files_inspected']} files, "
+        f"{summary.get('files_read', summary['files_inspected'])} files read, "
+        f"{summary.get('files_fully_analyzed', summary['files_inspected'])} fully analyzed, "
         f"{summary['findings']} review-required signal(s), "
         f"{summary['errors']} unknown input(s)."
     )

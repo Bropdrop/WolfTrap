@@ -48,15 +48,17 @@ independent evidence from a named, authorized genuine implementation.
 
 Licensed under the [Apache License, Version 2.0](LICENSE).
 
-**9 explainable CI/build review rules** currently cover privileged PR execution,
+**10 explainable CI/build review rules** currently cover privileged PR execution,
 untrusted shell interpolation, mutable actions, unknown token authority,
 cross-workflow artifact handling, self-hosted PR runners and risky container
 build instructions. Each rule has a bounded scope and an explicit limitation.
 **3 separate Stage 5.1 agent signals** cover recognizable fail-open moderation,
 unconditional authentication/approval callbacks, and supported session-credential
-logging patterns. **13 Stage 5.2 conditional patterns** add agent launch,
+logging patterns. **15 Stage 5.2 conditional patterns** add agent launch,
 host-secret copying, sandbox and network isolation review, browser-managed
-keys, skill instructions, API upload controls, and remote fetch bounds. None
+keys, skill instructions, API upload controls, remote fetch bounds, optional
+sender guards, and broad network defaults with authentication disabled. Bounded
+Python argument tracing includes asynchronous and selected cross-file launches. None
 establish real-world exploitability. **4 Stage 5.3 prompt-document signals**
 triage attempted instruction overrides, governing-prompt disclosure, priority
 claims and credential transfers. Ordinary prompt templates are not themselves
@@ -399,12 +401,16 @@ conditional JavaScript/TypeScript review signals. Its independently labelled
 The scanner does not interpret arbitrary agent framework semantics or establish
 effective deployment and authority. [Agent inspection details](docs/agent-inspection.md).
 
-**Stage 5.2:** a separately invoked, lexical protected-effect reviewer emits
-13 *conditional* patterns learned from authorized read-only reviews of an
-agent harness, a browser BYOK demo, and an agent skill library. It also fixes
-the CI scanner's repeated mutable `uses:` action attribution by locating the
-actual YAML step in each job. Neither feature expands Stage 5.1's syntax
-contract or silently enables an automated block. [Details](docs/effect-inspection.md).
+**Stage 5.2:** a separately invoked protected-effect reviewer emits
+15 *conditional* patterns using lexical checks and bounded Python argument
+tracing. Selected local imports, command builders and asynchronous launches
+can be correlated without importing or executing the inspected code. Optional
+sender guards and wildcard host/auth-off defaults have separate review signals.
+Unsupported CI inputs now preserve supported findings from other jobs and
+files while keeping the overall result inconclusive. These features do not
+expand Stage 5.1's syntax contract or enable an automated block.
+[Rule scope](docs/effect-inspection.md) and
+[upgrade qualification](docs/static-authority-scan/QUALIFICATION.md).
 
 **Stage 5.3:** a separately invoked document scanner preserves the earlier
 scanner grammars, supports long UTF-8 prompt collections within fixed caps,

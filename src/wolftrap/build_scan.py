@@ -21,6 +21,8 @@ MAX_WORKFLOWS = 64
 MAX_WORKFLOW_DIRECTORY_ENTRIES = 256
 MAX_FILE_BYTES = 256 * 1024
 MAX_TOTAL_BYTES = 2 * 1024 * 1024
+MAX_MATRIX_COMBINATIONS = 256
+MAX_MATRIX_AXES = 16
 REPORT_NAME = "build-scan.json"
 SARIF_NAME = "build-scan.sarif"
 MARKDOWN_NAME = "build-scan.md"
@@ -88,6 +90,16 @@ class BuildScanOutcome:
 
 class UnscannableInput(ValueError):
     """Input outside supported inspection constraints."""
+
+
+def _record_issue(
+    issues: list[dict[str, Any]], path: str, line: int, stage: str, reason: str,
+) -> None:
+    """Store fixed-vocabulary diagnostics, never expressions or parser excerpts."""
+    item = {"path": path, "line": line, "stage": stage, "reason": reason}
+    identity = (path, line, reason)
+    if not any((prior["path"], prior["line"], prior["reason"]) == identity for prior in issues):
+        issues.append(item)
 
 
 def _sha(data: bytes) -> str:
@@ -194,7 +206,7 @@ def _yaml_document(text: str, *, with_nodes: bool = False) -> Any:
     try:
         root_node = loader.get_single_node()
         document = loader.construct_document(root_node) if root_node is not None else None
-    except yaml.YAMLError as exc:
+    except (yaml.YAMLError, RecursionError) as exc:
         raise UnscannableInput("malformed or unsupported workflow YAML") from exc
     finally:
         loader.dispose()
@@ -203,7 +215,9 @@ def _yaml_document(text: str, *, with_nodes: bool = False) -> Any:
     return (document, root_node) if with_nodes else document
 
 
-def _workflow_locations(root_node: Any) -> tuple[dict[str, int], dict[tuple[str, int], int]]:
+def _workflow_locations(
+    root_node: Any, *, field_lines: dict[tuple[str, str], int] | None = None,
+) -> tuple[dict[str, int], dict[tuple[str, int], int]]:
     """Use YAML scalar source marks, never first-occurrence text search.
 
     Distinguishes identical action references in separate jobs and ignores
@@ -228,16 +242,23 @@ def _workflow_locations(root_node: Any) -> tuple[dict[str, int], dict[tuple[str,
         if not isinstance(name, ScalarNode):
             raise UnscannableInput("workflow YAML job position unavailable")
         job_lines[name.value] = name.start_mark.line + 1
+        if field_lines is not None:
+            for field in ("runs-on", "permissions", "steps"):
+                value = child(job, field)
+                if value is not None:
+                    field_lines[name.value, field] = value.start_mark.line + 1
         steps = child(job, "steps")
         if steps is None:
             continue
         if not isinstance(steps, SequenceNode):
-            raise UnscannableInput("workflow YAML steps position unavailable")
+            # The job checker records the unsupported shape. Other jobs retain
+            # their source positions and remain independently inspectable.
+            continue
         for index, step in enumerate(steps.value):
             uses = child(step, "uses")
             if uses is not None:
                 if not isinstance(uses, ScalarNode):
-                    raise UnscannableInput("workflow YAML action position unavailable")
+                    continue
                 uses_lines[name.value, index] = uses.start_mark.line + 1
     return job_lines, uses_lines
 
@@ -257,28 +278,142 @@ def _writable(permissions: Any) -> bool:
         return True
     if permissions == "read-all":
         return False
-    if isinstance(permissions, dict) and all(value in {"none", "read", "write"} for value in permissions.values()):
+    if isinstance(permissions, dict) and all(
+        isinstance(value, str) and value in {"none", "read", "write"}
+        for value in permissions.values()
+    ):
         return any(value == "write" for value in permissions.values())
     raise UnscannableInput("token permission semantics are unsupported")
 
 
-def _self_hosted_runner(runs_on: Any) -> bool:
-    """Recognize explicit self-hosted labels; reject dynamic PR job selectors.
+def _literal_matrix_value(value: Any, depth: int = 0) -> bool:
+    if depth > MAX_MATRIX_AXES:
+        return False
+    if isinstance(value, str):
+        return "${{" not in value
+    if isinstance(value, list):
+        return all(_literal_matrix_value(item, depth + 1) for item in value)
+    if isinstance(value, dict):
+        return all(isinstance(key, str) and "${{" not in key
+                   and _literal_matrix_value(item, depth + 1)
+                   for key, item in value.items())
+    return False
 
-    Custom runner names and runner groups cannot be attributed from local YAML.
-    Their absence from findings must not be treated as proof of hosted isolation.
+
+def _ambiguous_matrix_scalar(value: Any) -> bool:
+    """BaseLoader preserves text, not YAML scalar types; do not invent equality.
+
+    Conservatively decline typed-looking strings even if originally quoted.
+    String labels such as self-hosted and ubuntu-latest remain unambiguous.
+    """
+    if isinstance(value, str):
+        return (value.lower() in {"true", "false", "yes", "no", "on", "off", "null", "~", ".nan", ".inf", "-.inf", "+.inf"}
+                or bool(re.fullmatch(r"[+-]?(?:0[xX][0-9a-fA-F]+|0[oObB][0-9]+|(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)", value)))
+    if isinstance(value, dict):
+        return any(_ambiguous_matrix_scalar(item) for item in value.values())
+    if isinstance(value, list):
+        return any(_ambiguous_matrix_scalar(item) for item in value)
+    return False
+
+
+def _literal_matrix_rows(strategy: Any) -> list[dict[str, Any]]:
+    """Expand only bounded literal data; never evaluate GitHub expressions.
+
+    Excludes apply to the axis product first. Include entries may extend each
+    surviving original row without replacing original axis values. An include
+    that fits no original row becomes its own row; later includes do not amend
+    those standalone rows. This is GitHub's documented include/exclude order.
+    """
+    if not isinstance(strategy, dict) or not isinstance(strategy.get("matrix"), dict):
+        raise UnscannableInput("pull-request runner label expression is unresolved")
+    matrix = strategy["matrix"]
+    if not _literal_matrix_value(matrix):
+        raise UnscannableInput("pull-request runner matrix contains unsupported or dynamic values")
+    axes = {key: value for key, value in matrix.items() if key not in {"include", "exclude"}}
+    if len(axes) > MAX_MATRIX_AXES:
+        raise UnscannableInput("runner matrix exceeds the literal axis bound")
+    include, exclude = matrix.get("include", []), matrix.get("exclude", [])
+    if (not isinstance(include, list) or not isinstance(exclude, list)
+            or len(include) > MAX_MATRIX_COMBINATIONS or len(exclude) > MAX_MATRIX_COMBINATIONS
+            or any(not isinstance(item, dict) or not item for item in [*include, *exclude])):
+        raise UnscannableInput("runner matrix include or exclude shape is unsupported")
+    if (include or exclude) and _ambiguous_matrix_scalar(matrix):
+        raise UnscannableInput("runner matrix scalar types require separate analysis")
+    originals: list[dict[str, Any]] = [{}] if axes else []
+    for name, values in axes.items():
+        if not isinstance(values, list) or not values:
+            raise UnscannableInput("runner matrix axes must be nonempty literal lists")
+        if len(originals) * len(values) > MAX_MATRIX_COMBINATIONS:
+            raise UnscannableInput("runner matrix exceeds the literal combination bound")
+        originals = [{**row, name: value} for row in originals for value in values]
+    originals = [row for row in originals
+                 if not any(all(key in row and row[key] == value for key, value in item.items())
+                            for item in exclude)]
+    expanded = [dict(row) for row in originals]
+    extras: list[dict[str, Any]] = []
+    for item in include:
+        matched = False
+        for original, row in zip(originals, expanded):
+            if all(key not in original or original[key] == value for key, value in item.items()):
+                row.update(item)
+                matched = True
+        if not matched:
+            extras.append(dict(item))
+        if len(expanded) + len(extras) > MAX_MATRIX_COMBINATIONS:
+            raise UnscannableInput("runner matrix exceeds the literal combination bound")
+    if not axes and not include:
+        raise UnscannableInput("runner matrix has no supported literal combinations")
+    return expanded + extras
+
+
+def _runner_analysis(runs_on: Any, strategy: Any = None) -> tuple[bool, list[str]]:
+    """Return established self-hosted evidence and independent unknowns.
+
+    Only whole `${{ matrix.key }}` selectors (including dotted object fields)
+    resolve. Calls, operators, interpolation and generated matrices stay unknown.
+    Custom literal labels/group names do not establish hosted isolation.
     """
     labels = runs_on.get("labels") if isinstance(runs_on, dict) else runs_on
     if labels is None:
-        return False
+        return False, []
     values = [labels] if isinstance(labels, str) else labels
     if not isinstance(values, list) or not all(isinstance(value, str) for value in values):
-        raise UnscannableInput("pull-request runner label selector is unsupported")
-    if any(value.strip().lower() == "self-hosted" for value in values):
-        return True
-    if any("${{" in value for value in values):
-        raise UnscannableInput("pull-request runner label expression is unresolved")
-    return False
+        return False, ["pull-request runner label selector is unsupported"]
+    known = any(value.strip().lower() == "self-hosted" for value in values)
+    if not any("${{" in value for value in values):
+        return known, []
+    try:
+        rows = _literal_matrix_rows(strategy)
+    except UnscannableInput as exc:
+        return known, [str(exc)]
+    errors: list[str] = []
+    for row in rows:
+        for value in values:
+            if "${{" not in value:
+                continue
+            match = re.fullmatch(r"\$\{\{\s*matrix\.([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*)\s*\}\}", value)
+            selected: Any = row
+            if match:
+                for key in match[1].split("."):
+                    selected = selected.get(key) if isinstance(selected, dict) else None
+            else:
+                selected = None
+            if isinstance(selected, str) and not _ambiguous_matrix_scalar(selected):
+                known = known or selected.strip().lower() == "self-hosted"
+            elif (isinstance(labels, str) and isinstance(selected, list) and selected
+                  and all(isinstance(label, str) and not _ambiguous_matrix_scalar(label) for label in selected)):
+                known = known or any(label.strip().lower() == "self-hosted" for label in selected)
+            else:
+                errors.append("pull-request runner label expression is unresolved")
+    return known, sorted(set(errors))
+
+
+def _self_hosted_runner(runs_on: Any) -> bool:
+    """Keep the original strict private helper available for existing callers."""
+    known, errors = _runner_analysis(runs_on)
+    if errors:
+        raise UnscannableInput(errors[0])
+    return known
 
 
 def _untrusted_checkout(value: str) -> bool:
@@ -341,10 +476,21 @@ def _immediate_remote_shell_lines(run: str) -> list[str]:
     return hits
 
 
-def _scan_workflow(path: str, text: str) -> list[dict[str, Any]]:
+def _scan_workflow(
+    path: str, text: str, *, issues: list[dict[str, Any]] | None = None,
+    job_outcomes: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    strict = issues is None
+    issues = [] if issues is None else issues
+    job_outcomes = [] if job_outcomes is None else job_outcomes
     document, root_node = _yaml_document(text, with_nodes=True)
-    job_lines, uses_lines = _workflow_locations(root_node)
-    triggers = _triggers(document.get("on"))
+    field_lines: dict[tuple[str, str], int] = {}
+    job_lines, uses_lines = _workflow_locations(root_node, field_lines=field_lines)
+    try:
+        triggers = _triggers(document.get("on"))
+    except UnscannableInput as exc:
+        _record_issue(issues, path, 1, "workflow", str(exc))
+        triggers = set()
     jobs = document.get("jobs")
     if not isinstance(jobs, dict) or not jobs:
         raise UnscannableInput("missing or unsupported workflow jobs")
@@ -361,24 +507,43 @@ def _scan_workflow(path: str, text: str) -> list[dict[str, Any]]:
 
     findings: list[dict[str, Any]] = []
     for job_name, job in sorted(jobs.items()):
+        job_line = job_lines[str(job_name)]
+        prior_issues, prior_findings = len(issues), len(findings)
+
+        def finish_job(*, unsupported: bool = False) -> None:
+            job_outcomes.append({
+                "job_id_sha256": _sha(str(job_name).encode("utf-8")),
+                "line": job_line,
+                "status": "UNSUPPORTED" if unsupported else "PARTIAL" if len(issues) > prior_issues else "COMPLETE",
+                "findings": len(findings) - prior_findings,
+                "unknowns": len(issues) - prior_issues,
+            })
+
         if not isinstance(job, dict):
-            raise UnscannableInput("unsupported workflow job shape")
-        if triggers.intersection({"pull_request", "pull_request_target"}) and _self_hosted_runner(job.get("runs-on")):
-            trigger = "pull_request_target" if "pull_request_target" in triggers else "pull_request"
-            runner_line = _line(text, "self-hosted")
-            findings.append(_finding(
-                "WT-GHA-007", path, runner_line,
-                [
-                    _factor("pull_request_trigger", path, _line(text, trigger)),
-                    _factor("explicit_self_hosted_runner", path, runner_line),
-                ],
-                severity="HIGH",
-            ))
-        steps = job.get("steps")
-        if not isinstance(steps, list):
-            raise UnscannableInput("reusable-workflow jobs require separate analysis")
+            _record_issue(issues, path, job_line, "job", "unsupported workflow job shape")
+            finish_job(unsupported=True)
+            continue
+        if triggers.intersection({"pull_request", "pull_request_target"}):
+            self_hosted, runner_errors = _runner_analysis(job.get("runs-on"), job.get("strategy"))
+            runner_line = field_lines.get((str(job_name), "runs-on"), job_line)
+            for error in runner_errors:
+                _record_issue(issues, path, runner_line, "runner", error)
+            if self_hosted:
+                trigger = "pull_request_target" if "pull_request_target" in triggers else "pull_request"
+                findings.append(_finding(
+                    "WT-GHA-007", path, runner_line,
+                    [
+                        _factor("pull_request_trigger", path, _line(text, trigger)),
+                        _factor("explicit_self_hosted_runner", path, runner_line),
+                    ],
+                    severity="HIGH",
+                ))
         permissions = job.get("permissions", document.get("permissions"))
-        writable = _writable(permissions) if permissions is not None else False
+        try:
+            writable = _writable(permissions) if permissions is not None else False
+        except UnscannableInput as exc:
+            _record_issue(issues, path, field_lines.get((str(job_name), "permissions"), job_line), "permissions", str(exc))
+            writable = False  # no write-capability factor is established
         if permissions is None:
             line = job_lines[str(job_name)]
             findings.append(_finding(
@@ -387,17 +552,29 @@ def _scan_workflow(path: str, text: str) -> list[dict[str, Any]]:
                 severity="MEDIUM",
             ))
 
+        steps = job.get("steps")
+        if not isinstance(steps, list):
+            _record_issue(issues, path, field_lines.get((str(job_name), "steps"), job_line),
+                          "steps", "reusable-workflow jobs require separate analysis")
+            finish_job(unsupported=True)
+            continue
+
         untrusted_checkout_at: int | None = None
         untrusted_checkout_line = 1
         execution_line: int | None = None
         downloads_artifacts = False
         for index, step in enumerate(steps):
             if not isinstance(step, dict):
-                raise UnscannableInput("unsupported workflow step shape")
+                _record_issue(issues, path, job_line, "step", "unsupported workflow step shape")
+                continue
             uses = step.get("uses", "")
             run = step.get("run", "")
-            if not isinstance(uses, str) or not isinstance(run, str):
-                raise UnscannableInput("unsupported action or run value")
+            if not isinstance(uses, str):
+                _record_issue(issues, path, job_line, "step", "unsupported action or run value")
+                uses = ""
+            if not isinstance(run, str):
+                _record_issue(issues, path, job_line, "step", "unsupported action or run value")
+                run = ""
             if uses and not uses.startswith("./"):
                 if uses.startswith("docker://"):
                     pinned = bool(re.search(r"@sha256:[0-9a-fA-F]{64}$", uses))
@@ -409,7 +586,8 @@ def _scan_workflow(path: str, text: str) -> list[dict[str, Any]]:
                 if not pinned:
                     line = uses_lines.get((str(job_name), index))
                     if line is None:
-                        raise UnscannableInput("workflow action source position unavailable")
+                        _record_issue(issues, path, job_line, "step", "workflow action source position unavailable")
+                        line = job_line
                     findings.append(_finding(
                         "WT-GHA-003", path, line,
                         [_factor("mutable_action_ref", path, line)],
@@ -418,9 +596,15 @@ def _scan_workflow(path: str, text: str) -> list[dict[str, Any]]:
             if "actions/checkout@" in uses.lower():
                 params = step.get("with", {})
                 if not isinstance(params, dict):
-                    raise UnscannableInput("unsupported checkout input shape")
-                ref = str(params.get("ref", ""))
-                repo = str(params.get("repository", ""))
+                    _record_issue(issues, path, uses_lines.get((str(job_name), index), job_line),
+                                  "step", "unsupported checkout input shape")
+                    params = {}
+                ref = params.get("ref", "")
+                repo = params.get("repository", "")
+                if not isinstance(ref, str) or not isinstance(repo, str):
+                    _record_issue(issues, path, uses_lines.get((str(job_name), index), job_line),
+                                  "step", "unsupported checkout input shape")
+                    ref, repo = "", ""
                 if _untrusted_checkout(ref) or _untrusted_checkout(repo):
                     untrusted_checkout_at = index
                     untrusted_checkout_line = _line(text, ref if _untrusted_checkout(ref) else repo)
@@ -473,6 +657,9 @@ def _scan_workflow(path: str, text: str) -> list[dict[str, Any]]:
                 "WT-GHA-005", path, _line(text, "workflow_run"), factors,
                 severity="MEDIUM",
             ))
+        finish_job()
+    if strict and issues:
+        raise UnscannableInput(issues[0]["reason"])
     return findings
 
 
@@ -538,14 +725,58 @@ def _downloaded_code_executed(run: str, destination: str) -> bool:
     ))
 
 
-def _cross_workflow_artifact_paths(workflows: list[tuple[str, str]]) -> list[dict[str, Any]]:
+def _cross_workflow_artifact_paths(
+    workflows: list[tuple[str, str]], *, issues: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
     """Join exact named PR producers to write-capable artifact consumers.
 
     Correlation is deliberately finite: local workflows, explicit workflow
     names, GitHub's download-artifact run-id, and same-job use. Missing or
     unsupported linkage is never presented as an exploit or a complete audit.
     """
-    parsed = [(path, text, _yaml_document(text)) for path, text in workflows]
+    strict = issues is None
+    issues = [] if issues is None else issues
+    parsed = []
+    for path, text in workflows:
+        try:
+            document = _yaml_document(text)
+            _triggers(document.get("on"))
+            if not isinstance(document.get("jobs"), dict) or not document["jobs"]:
+                raise UnscannableInput("missing or unsupported workflow jobs")
+        except UnscannableInput as exc:
+            _record_issue(issues, path, 1, "cross_workflow", str(exc))
+            continue
+        parsed.append((path, text, document))
+
+    def known_jobs(path: str, text: str, document: dict[str, Any]) -> list[dict[str, Any]]:
+        result = []
+        for name, job in document["jobs"].items():
+            if not isinstance(job, dict):
+                _record_issue(issues, path, _line(text, str(name) + ":"),
+                              "cross_workflow", "unsupported workflow job shape")
+                continue
+            result.append(job)
+        return result
+
+    def known_steps(path: str, text: str, job: dict[str, Any]) -> list[dict[str, Any]]:
+        result = []
+        if not isinstance(job.get("steps"), list):
+            _record_issue(issues, path, 1, "cross_workflow", "reusable-workflow jobs require separate analysis")
+            return result
+        for step in job["steps"]:
+            if not isinstance(step, dict):
+                _record_issue(issues, path, 1, "cross_workflow", "unsupported workflow step shape")
+                continue
+            if not isinstance(step.get("uses", ""), str) or not isinstance(step.get("run", ""), str):
+                _record_issue(issues, path, 1, "cross_workflow", "unsupported action or run value")
+                # Keep independently supported fields of the same step.
+                step = dict(step)
+                for field in ("uses", "run"):
+                    if not isinstance(step.get(field, ""), str):
+                        step.pop(field, None)
+            result.append(step)
+        return result
+
     producers: dict[str, list[tuple[str, str, dict[str, Any]]]] = {}
     for path, text, document in parsed:
         name = document.get("name")
@@ -559,53 +790,68 @@ def _cross_workflow_artifact_paths(workflows: list[tuple[str, str]]) -> list[dic
         on = document.get("on")
         if "workflow_run" not in _triggers(on):
             continue
-        jobs = document["jobs"]  # already schema-validated by _scan_workflow
-        for job in jobs.values():
+        for job in known_jobs(consumer_path, consumer_text, document):
             if _pr_event_excluded(job.get("if")):
                 continue
             permissions = job.get("permissions", document.get("permissions"))
-            if permissions is None or not _writable(permissions):
+            try:
+                writable = _writable(permissions) if permissions is not None else False
+            except UnscannableInput as exc:
+                _record_issue(issues, consumer_path, 1, "cross_workflow", str(exc))
+                continue
+            if not writable:
                 continue  # existing WT-GHA-004 handles unknown permission defaults
-            steps = job["steps"]
+            steps = known_steps(consumer_path, consumer_text, job)
             for index, step in enumerate(steps):
                 uses = step.get("uses", "")
                 if not uses.lower().startswith("actions/download-artifact@") or _pr_event_excluded(step.get("if")):
                     continue
-                options = step.get("with", {})
-                if not isinstance(options, dict):
-                    raise UnscannableInput("artifact download inputs are unsupported")
-                run_id = options.get("run-id")
-                if not isinstance(run_id, str) or not re.fullmatch(
-                    r"\$\{\{\s*github\.event\.workflow_run\.id\s*\}\}", run_id,
-                ):
-                    continue  # default run-id is *this* run, not the producer
-                if not isinstance(options.get("github-token"), str) or not options["github-token"].strip():
+                consumer_line = _line(consumer_text, uses)
+                try:
+                    options = step.get("with", {})
+                    if not isinstance(options, dict):
+                        raise UnscannableInput("artifact download inputs are unsupported")
+                    run_id = options.get("run-id")
+                    if not isinstance(run_id, str) or not re.fullmatch(
+                        r"\$\{\{\s*github\.event\.workflow_run\.id\s*\}\}", run_id,
+                    ):
+                        continue  # default run-id is *this* run, not the producer
+                    if not isinstance(options.get("github-token"), str) or not options["github-token"].strip():
+                        continue
+                    repository = options.get("repository")
+                    if repository not in (None, "${{ github.repository }}"):
+                        raise UnscannableInput("cross-repository artifact origin is outside scope")
+                    wanted = _artifact_name(options.get("name"), default="*")
+                    destination = options.get("path", ".")
+                    if not isinstance(destination, str):
+                        raise UnscannableInput("artifact download path is unsupported")
+                    upstream_names = _workflow_names(on["workflow_run"])
+                except UnscannableInput as exc:
+                    _record_issue(issues, consumer_path, consumer_line, "cross_workflow", str(exc))
                     continue
-                repository = options.get("repository")
-                if repository not in (None, "${{ github.repository }}"):
-                    raise UnscannableInput("cross-repository artifact origin is outside scope")
-
-                wanted = _artifact_name(options.get("name"), default="*")
-                destination = options.get("path", ".")
-                if not isinstance(destination, str):
-                    raise UnscannableInput("artifact download path is unsupported")
-                upstream_names = _workflow_names(on["workflow_run"])
                 for upstream in upstream_names:
                     candidates = producers.get(upstream, [])
                     if len(candidates) > 1:
-                        raise UnscannableInput("duplicate pull-request workflow names prevent unambiguous attribution")
+                        _record_issue(issues, consumer_path, consumer_line, "cross_workflow",
+                                      "duplicate pull-request workflow names prevent unambiguous attribution")
+                        continue
                     if not candidates:
                         continue
                     producer_path, producer_text, producer = candidates[0]
-                    for source_job in producer["jobs"].values():
-                        for upload_step in source_job["steps"]:
+                    for source_job in known_jobs(producer_path, producer_text, producer):
+                        for upload_step in known_steps(producer_path, producer_text, source_job):
                             upload_use = upload_step.get("uses", "")
                             if not upload_use.lower().startswith("actions/upload-artifact@"):
                                 continue
-                            upload_options = upload_step.get("with", {})
-                            if not isinstance(upload_options, dict):
-                                raise UnscannableInput("artifact upload inputs are unsupported")
-                            upload_name = _artifact_name(upload_options.get("name"), default="artifact")
+                            producer_line = _line(producer_text, upload_use)
+                            try:
+                                upload_options = upload_step.get("with", {})
+                                if not isinstance(upload_options, dict):
+                                    raise UnscannableInput("artifact upload inputs are unsupported")
+                                upload_name = _artifact_name(upload_options.get("name"), default="artifact")
+                            except UnscannableInput as exc:
+                                _record_issue(issues, producer_path, producer_line, "cross_workflow", str(exc))
+                                continue
                             if wanted != "*" and wanted != upload_name:
                                 continue
                             if not isinstance(upload_options.get("path"), str) or not upload_options["path"]:
@@ -616,8 +862,6 @@ def _cross_workflow_artifact_paths(workflows: list[tuple[str, str]]) -> list[dic
                                 if isinstance(candidate.get("run"), str)
                                 and _downloaded_code_executed(candidate["run"], destination)
                             ), None)
-                            consumer_line = _line(consumer_text, uses)
-                            producer_line = _line(producer_text, upload_use)
                             factors = [
                                 _factor("pull_request_origin", producer_path, _line(producer_text, "pull_request")),
                                 _factor("named_artifact_upload", producer_path, producer_line),
@@ -641,10 +885,16 @@ def _cross_workflow_artifact_paths(workflows: list[tuple[str, str]]) -> list[dic
                                 severity="HIGH" if direct_run is not None else "MEDIUM",
                                 trace=trace,
                             ))
+    if strict and issues:
+        raise UnscannableInput(issues[0]["reason"])
     return findings
 
 
-def _scan_container(path: str, text: str) -> list[dict[str, Any]]:
+def _scan_container(
+    path: str, text: str, *, issues: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    strict = issues is None
+    issues = [] if issues is None else issues
     findings: list[dict[str, Any]] = []
     instructions: list[tuple[int, str]] = []
     pending = ""
@@ -668,7 +918,8 @@ def _scan_container(path: str, text: str) -> list[dict[str, Any]]:
             parts = instruction.split()
             base_index = 2 if len(parts) > 2 and parts[1].startswith("--platform=") else 1
             if len(parts) <= base_index:
-                raise UnscannableInput("incomplete container base instruction")
+                _record_issue(issues, path, number, "container", "incomplete container base instruction")
+                continue
             image = parts[base_index]
             if image.lower() != "scratch" and not re.search(r"@sha256:[a-fA-F0-9]{64}$", image):
                 findings.append(_finding(
@@ -688,40 +939,58 @@ def _scan_container(path: str, text: str) -> list[dict[str, Any]]:
                 ],
                 severity="HIGH",
             ))
+    if strict and issues:
+        raise UnscannableInput(issues[0]["reason"])
     return findings
 
 
-def _source_files(root: Path) -> list[Path]:
+def _source_files(root: Path, *, issues: list[dict[str, Any]] | None = None) -> list[Path]:
+    strict = issues is None
+    issues = [] if issues is None else issues
     directory = root / ".github" / "workflows"
-    for node in (root / ".github", directory):
-        if node.is_symlink():
-            raise UnscannableInput("workflow path includes a symlink")
     sources: list[Path] = []
-    if directory.exists():
-        if not directory.is_dir():
-            raise UnscannableInput("workflow path is not a directory")
-        entries: list[Path] = []
-        for number, item in enumerate(directory.iterdir(), 1):
-            if number > MAX_WORKFLOW_DIRECTORY_ENTRIES:
-                raise UnscannableInput("workflow directory contains too many entries")
-            entries.append(item)
-        for item in sorted(entries):
-            if item.is_dir():
-                raise UnscannableInput("nested workflow directories are outside scope")
-            if item.suffix.lower() in (".yml", ".yaml"):
-                sources.append(item)
-        if len(sources) > MAX_WORKFLOWS:
-            raise UnscannableInput("too many workflows to inspect within bounded scope")
+    try:
+        for node in (root / ".github", directory):
+            if node.is_symlink():
+                raise UnscannableInput("workflow path includes a symlink")
+        if directory.exists():
+            if not directory.is_dir():
+                raise UnscannableInput("workflow path is not a directory")
+            entries: list[Path] = []
+            for number, item in enumerate(directory.iterdir(), 1):
+                if number > MAX_WORKFLOW_DIRECTORY_ENTRIES:
+                    raise UnscannableInput("workflow directory contains too many entries")
+                entries.append(item)
+            candidates = []
+            for item in sorted(entries):
+                if item.is_dir():
+                    _record_issue(issues, item.relative_to(root).as_posix(), 1, "discovery",
+                                  "nested workflow directories are outside scope")
+                    continue
+                if item.suffix.lower() in (".yml", ".yaml"):
+                    candidates.append(item)
+            if len(candidates) > MAX_WORKFLOWS:
+                raise UnscannableInput("too many workflows to inspect within bounded scope")
+            sources.extend(candidates)
+    except UnscannableInput as exc:
+        _record_issue(issues, ".github/workflows", 1, "discovery", str(exc))
+    except OSError:
+        _record_issue(issues, ".github/workflows", 1, "discovery", "workflow directory could not be safely read")
     for name in ("Dockerfile", "Containerfile"):
         file = root / name
         if file.exists() or file.is_symlink():
             sources.append(file)
+    if strict and issues:
+        raise UnscannableInput(issues[0]["reason"])
     return sources
 
 
-def _read_bounded_regular_file(path: Path) -> bytes:
+def _read_bounded_regular_file(path: Path, *, remaining_bytes: int = MAX_TOTAL_BYTES) -> bytes:
     """No symlink-following final component; never read beyond the file bound."""
     flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    limit = min(MAX_FILE_BYTES, remaining_bytes)
+    if limit <= 0:
+        raise UnscannableInput("the aggregate build input reached the size bound")
     try:
         fd = os.open(path, flags)
         with os.fdopen(fd, "rb") as handle:
@@ -730,10 +999,12 @@ def _read_bounded_regular_file(path: Path) -> bytes:
                 raise UnscannableInput("supported build input is not a regular file")
             if metadata.st_size > MAX_FILE_BYTES:
                 raise UnscannableInput("a supported build file exceeded the per-file bound")
-            raw = handle.read(MAX_FILE_BYTES + 1)
+            if metadata.st_size > limit:
+                raise UnscannableInput("the aggregate build input would exceed the size bound")
+            raw = handle.read(limit + 1)
     except OSError as exc:
         raise UnscannableInput("supported build input could not be safely read") from exc
-    if len(raw) > MAX_FILE_BYTES:
+    if len(raw) > limit:
         raise UnscannableInput("a supported build file changed or exceeded its bound")
     return raw
 
@@ -746,7 +1017,9 @@ def _markdown(report: dict[str, Any]) -> str:
         "> pattern matches is not evidence that a build is secure.",
         "",
         "Status: **" + report["qualification"]["status"] + "**",
-        "Supported files inspected: " + str(report["summary"]["files_inspected"]),
+        "Supported files read: " + str(report["summary"]["files_read"]),
+        "Files with all supported file-local checks completed: " + str(report["summary"]["files_fully_analyzed"]),
+        "Cross-workflow analysis: " + report["coverage"]["cross_workflow_analysis"]["status"],
         "Review-required findings: " + str(report["summary"]["findings"]),
         "Unknown inputs: " + str(report["summary"]["errors"]),
         "",
@@ -767,7 +1040,14 @@ def _markdown(report: dict[str, Any]) -> str:
         lines.append("No supported static patterns matched. This is not a security certification.")
     if report["errors"]:
         lines.extend(["", "## Unknown or unsupported inputs", ""])
-        lines.extend("- " + error for error in report["errors"])
+        for issue in report["coverage"]["issues"]:
+            lines.append("- " + issue["path"] + ":" + str(issue["line"]) + " ("
+                         + issue["stage"] + "): " + issue["reason"])
+    lines.extend(["", "## Input coverage", "",
+                  "A completed evidence manifest means files were written consistently; it does not make partial analysis complete.", ""])
+    for item in report["coverage"]["input_outcomes"]:
+        lines.append("- " + item["path"] + ": " + item["status"]
+                     + " (read: " + str(item["read"]).lower() + ")")
     return "\n".join(lines) + "\n"
 
 
@@ -831,34 +1111,62 @@ def scan_build(root: str | Path, output_dir: str | Path) -> BuildScanOutcome:
     write_json_report({"state": "INCOMPLETE", "stage3_schema_version": "1.0"}, output_root / MANIFEST_NAME)
 
     input_files: list[dict[str, Any]] = []
+    input_outcomes: list[dict[str, Any]] = []
     findings: list[dict[str, Any]] = []
-    errors: list[str] = []
+    issues: list[dict[str, Any]] = []
+    discovery_issues: list[dict[str, Any]] = []
     workflow_inputs: list[tuple[str, str]] = []
     total_bytes = 0
-    try:
-        for file in _source_files(source_root):
-            relative = file.relative_to(source_root).as_posix()
+    sources = _source_files(source_root, issues=discovery_issues)
+    issues.extend(discovery_issues)
+    for file in sources:
+        relative = file.relative_to(source_root).as_posix()
+        is_workflow = file.suffix.lower() in (".yml", ".yaml")
+        local_issues: list[dict[str, Any]] = []
+        local_outcome: dict[str, Any] = {
+            "path": relative, "kind": "workflow" if is_workflow else "container",
+            "read": False, "status": "NOT_READ", "jobs": [], "issues": local_issues,
+        }
+        input_outcomes.append(local_outcome)
+        try:
             if file.is_symlink() or not file.is_file():
                 raise UnscannableInput("supported build input is not a regular file")
-            raw = _read_bounded_regular_file(file)
+            raw = _read_bounded_regular_file(file, remaining_bytes=MAX_TOTAL_BYTES - total_bytes)
             total_bytes += len(raw)
-            if total_bytes > MAX_TOTAL_BYTES:
-                raise UnscannableInput("the aggregate build input exceeded the size bound")
+            local_outcome["read"] = True
+            input_files.append({"path": relative, "bytes": len(raw), "sha256": _sha(raw)})
             try:
                 text = raw.decode("utf-8", errors="strict")
             except UnicodeDecodeError as exc:
                 raise UnscannableInput("supported build input is not UTF-8") from exc
-            input_files.append({"path": relative, "bytes": len(raw), "sha256": _sha(raw)})
-            if file.suffix.lower() in (".yml", ".yaml"):
-                findings.extend(_scan_workflow(relative, text))
+            if is_workflow:
+                # Keep the whole original input for independent cross-workflow
+                # checks; a runner unknown must not erase artifact evidence.
                 workflow_inputs.append((relative, text))
+                findings.extend(_scan_workflow(relative, text, issues=local_issues,
+                                               job_outcomes=local_outcome["jobs"]))
             else:
-                findings.extend(_scan_container(relative, text))
-        findings.extend(_cross_workflow_artifact_paths(workflow_inputs))
-        if not input_files:
-            errors.append("No supported CI workflows or container build definitions found.")
-    except UnscannableInput as exc:
-        errors.append(str(exc))
+                findings.extend(_scan_container(relative, text, issues=local_issues))
+            local_outcome["status"] = "PARTIAL" if local_issues else "COMPLETE"
+        except UnscannableInput as exc:
+            _record_issue(local_issues, relative, 1, "file", str(exc))
+            local_outcome["status"] = "UNSUPPORTED" if local_outcome["read"] else "NOT_READ"
+        for issue in local_issues:
+            _record_issue(issues, issue["path"], issue["line"], issue["stage"], issue["reason"])
+
+    cross_issues: list[dict[str, Any]] = []
+    if workflow_inputs:
+        findings.extend(_cross_workflow_artifact_paths(workflow_inputs, issues=cross_issues))
+    for issue in cross_issues:
+        _record_issue(issues, issue["path"], issue["line"], issue["stage"], issue["reason"])
+    workflow_outcomes = [item for item in input_outcomes if item["kind"] == "workflow"]
+    cross_complete = (bool(workflow_inputs) and not discovery_issues and not cross_issues
+                      and all(item["status"] == "COMPLETE" for item in workflow_outcomes))
+    cross_status = ("COMPLETE" if cross_complete else "PARTIAL" if workflow_inputs
+                    else "NOT_RUN" if workflow_outcomes or discovery_issues else "NOT_APPLICABLE")
+    if not sources and not issues:
+        _record_issue(issues, ".", 1, "discovery", "No supported CI workflows or container build definitions found.")
+    errors = [issue["reason"] for issue in issues]
 
     unique = {item["id"]: item for item in findings}
     findings = sorted(unique.values(), key=lambda item: (item["path"], item["line"], item["rule_id"]))
@@ -885,8 +1193,28 @@ def scan_build(root: str | Path, output_dir: str | Path) -> BuildScanOutcome:
             "supported": ["GitHub Actions YAML", "root Dockerfile", "root Containerfile"],
             "input_files": input_files,
             "input_digest": source_digest,
+            "discovery_complete": not discovery_issues,
+            "input_outcomes": input_outcomes,
+            "issues": issues,
+            "file_analysis_scope": "supported file-local checks; cross-workflow completeness is reported separately",
+            "cross_workflow_analysis": {
+                "attempted": bool(workflow_inputs), "completed": cross_complete,
+                "status": cross_status, "workflows_considered": len(workflow_inputs),
+                "issues": cross_issues,
+            },
+            "literal_runner_matrix_limits": {
+                "axes": MAX_MATRIX_AXES, "combinations": MAX_MATRIX_COMBINATIONS,
+            },
         },
-        "summary": {"files_inspected": len(input_files), "findings": len(findings), "errors": len(errors)},
+        "summary": {
+            # Preserve the legacy count as an alias; it has always counted reads.
+            "files_inspected": len(input_files), "files_read": len(input_files),
+            "files_fully_analyzed": sum(item["status"] == "COMPLETE" for item in input_outcomes),
+            "files_partial": sum(item["status"] == "PARTIAL" for item in input_outcomes),
+            "files_unsupported": sum(item["status"] == "UNSUPPORTED" for item in input_outcomes),
+            "files_not_read": sum(not item["read"] for item in input_outcomes),
+            "findings": len(findings), "errors": len(errors),
+        },
         "findings": findings,
         "errors": errors,
     }

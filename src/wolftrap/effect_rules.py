@@ -1,7 +1,7 @@
 """Stage 5.2 conditional protected-effect boundary signals.
 
-This is an intentionally narrow lexical inspector, not a language interpreter,
-data-flow engine, exploit proof, or authority decision. Source is never executed.
+This combines narrow lexical rules with bounded Python argument-flow triage;
+it is not a general interpreter, exploit proof, or authority decision. Source is never executed.
 Findings expose fixed rule/context names and source line numbers, not literals.
 """
 
@@ -14,7 +14,7 @@ import tokenize
 from pathlib import Path
 
 
-RULES = {
+LEGACY_RULES = {
     "WT-EFFECT-001": "Agent launched with an unrestricted execution flag",
     "WT-EFFECT-002": "Host agent credentials copied into a worker environment",
     "WT-EFFECT-003": "Explicit agent sandbox bypass switch",
@@ -28,6 +28,14 @@ RULES = {
     "WT-EFFECT-011": "Agent skill instructs an authority or approval override",
     "WT-EFFECT-012": "API key and configurable endpoint passed through upload CLI",
     "WT-EFFECT-013": "Shell fetch follows remote redirects without a recognized size bound",
+}
+
+# Keep the v1 catalogue immutable so old saved evidence remains verifiable.
+RULES = {
+    **LEGACY_RULES,
+    "WT-EFFECT-001": "Unrestricted agent flag reaches a process or command builder",
+    "WT-EFFECT-014": "Optional owner or sender guard leaves missing configuration unguarded",
+    "WT-EFFECT-015": "All-interface host and disabled-auth defaults coexist",
 }
 
 EXTENSIONS = (".js", ".ts", ".jsx", ".tsx", ".mjs", ".cjs", ".py", ".sh", ".md")
@@ -177,7 +185,8 @@ def _line(source: str, expression: str, flags: int = 0) -> int:
     return source.count("\n", 0, match.start()) + 1 if match else 1
 
 
-def inspect_effect_source(relative: str, source: str) -> list[dict[str, object]]:
+def inspect_effect_source(relative: str, source: str, *,
+                          include_python_analysis: bool = True) -> list[dict[str, object]]:
     """Return bounded, fixed-vocabulary conditional signals for one local file."""
     path = Path(relative)
     suffix = path.suffix.lower()
@@ -309,13 +318,18 @@ def inspect_effect_source(relative: str, source: str) -> list[dict[str, object]]
 
     elif suffix == ".py":
         text = _python_without_comments(source)
-        dangerous_flags = {"--yolo", "--dangerously-skip-permissions",
-                           "--dangerously-bypass-approvals-and-sandbox"}
-        dangerous_lines = [line for value, line in _python_strings(text) if value in dangerous_flags]
-        if (dangerous_lines
-                and re.search(r"\b(?:subprocess\.(?:Popen|run|call|check_call)|Popen|os\.system)\s*\(", text)):
-            add("WT-EFFECT-001", dangerous_lines[0], "AGENT_EXECUTION",
-                "UNRESTRICTED_CLI_FLAG_IN_COMMAND_SOURCE")
+        if include_python_analysis:
+            # The full scanner supplies its entire already-read selection to
+            # the resolver. This compatibility helper has only one file and
+            # cannot establish complete inter-file coverage by itself.
+            from .python_launch_analysis import analyze_python_launches
+            from .python_authority_rules import inspect_python_authority_source
+
+            analysis = analyze_python_launches({relative: source})
+            for item in analysis.findings:
+                signals.append({key: value for key, value in item.items()
+                                if key not in {"path", "related_locations"}})
+            signals.extend(inspect_python_authority_source(relative, source))
 
         copy_python = r"\b(?:shutil\.)?(?:copytree|copyfile|copy2|copy)\s*\("
         if (re.search(copy_python, text) and re.search(r"\.codex|\.claude|auth\.json|\.gemini", text, re.I)
