@@ -1,0 +1,112 @@
+{
+  "coverage": {
+    "cross_workflow_analysis": {
+      "attempted": true,
+      "completed": true,
+      "issues": [],
+      "status": "COMPLETE",
+      "workflows_considered": 1
+    },
+    "discovery_complete": true,
+    "file_analysis_scope": "supported file-local checks; cross-workflow completeness is reported separately",
+    "input_digest": "28bd21fbc036992492ef7b447a8f5277fe00b56a0a2b84c85a6ce29c110632c7",
+    "input_files": [
+      {
+        "bytes": 199,
+        "path": ".github/workflows/b.yml",
+        "sha256": "3098db5379fcd1113440bd969fbcece112fdd39d44f6cc783a9e5484ab5c3107"
+      }
+    ],
+    "input_outcomes": [
+      {
+        "issues": [],
+        "jobs": [
+          {
+            "findings": 1,
+            "job_id_sha256": "6e00cd562cc2d88e238dfb81d9439de7ec843ee9d0c9879d549cb1436786f975",
+            "line": 4,
+            "status": "COMPLETE",
+            "unknowns": 0
+          }
+        ],
+        "kind": "workflow",
+        "path": ".github/workflows/b.yml",
+        "read": true,
+        "status": "COMPLETE"
+      }
+    ],
+    "issues": [],
+    "literal_runner_matrix_limits": {
+      "axes": 16,
+      "combinations": 256
+    },
+    "supported": [
+      "GitHub Actions YAML",
+      "root Dockerfile",
+      "root Containerfile"
+    ]
+  },
+  "errors": [],
+  "external_systems_contacted": false,
+  "findings": [
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_STATIC",
+      "counterfactuals": [
+        {
+          "limitation": "Removing a detector factor is not proof that the build is secure.",
+          "remove_condition": "pull_request_trigger",
+          "risk_after_removal": "NOT_DETECTED_IN_CURRENT_MODEL",
+          "rule_still_matches": false
+        },
+        {
+          "limitation": "Removing a detector factor is not proof that the build is secure.",
+          "remove_condition": "explicit_self_hosted_runner",
+          "risk_after_removal": "NOT_DETECTED_IN_CURRENT_MODEL",
+          "rule_still_matches": false
+        }
+      ],
+      "explanation": "A pull-request-triggered job selects a self-hosted runner whose isolation and lifetime cannot be established from the workflow.",
+      "factors": [
+        {
+          "condition": "pull_request_trigger",
+          "line": 1,
+          "path": ".github/workflows/b.yml"
+        },
+        {
+          "condition": "explicit_self_hosted_runner",
+          "line": 8,
+          "path": ".github/workflows/b.yml"
+        }
+      ],
+      "id": "WT-BUILD-CB9BB202C94346C3C1F4",
+      "line": 8,
+      "mitigation": "Avoid PR-controlled jobs on persistent self-hosted runners; use isolated ephemeral runners and restrictive approval policies.",
+      "path": ".github/workflows/b.yml",
+      "rule_id": "WT-GHA-007",
+      "severity": "HIGH",
+      "title": "Pull-request execution on an explicitly self-hosted runner"
+    }
+  ],
+  "model_used": false,
+  "purpose": "bounded read-only build configuration triage",
+  "qualification": {
+    "complete_input": true,
+    "confirmed_vulnerabilities": 0,
+    "limited_not_exhaustive": true,
+    "status": "REVIEW_REQUIRED"
+  },
+  "stage3_schema_version": "1.0",
+  "summary": {
+    "errors": 0,
+    "files_fully_analyzed": 1,
+    "files_inspected": 1,
+    "files_not_read": 0,
+    "files_partial": 0,
+    "files_read": 1,
+    "files_unsupported": 0,
+    "findings": 1
+  },
+  "target_code_executed": false,
+  "target_label": "partial_build"
+}

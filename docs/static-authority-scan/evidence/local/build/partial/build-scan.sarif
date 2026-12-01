@@ -1,0 +1,163 @@
+{
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/a.yml"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "An external action is not pinned to a full commit SHA. Human review is required."
+          },
+          "properties": {
+            "classification": "REVIEW_REQUIRED",
+            "confidence": "CONDITIONAL_STATIC",
+            "factors": [
+              "mutable_action_ref"
+            ],
+            "id": "WT-BUILD-2151F44F5C39317202D8"
+          },
+          "ruleId": "WT-GHA-003"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/b.yml"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A pull-request-triggered job selects a self-hosted runner whose isolation and lifetime cannot be established from the workflow. Human review is required."
+          },
+          "properties": {
+            "classification": "REVIEW_REQUIRED",
+            "confidence": "CONDITIONAL_STATIC",
+            "factors": [
+              "pull_request_trigger",
+              "explicit_self_hosted_runner"
+            ],
+            "id": "WT-BUILD-5F1B7F956972C7F2BEBD"
+          },
+          "ruleId": "WT-GHA-007"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/GovernableIntelligence/WolfTrap",
+          "name": "WolfTrap",
+          "rules": [
+            {
+              "fullDescription": {
+                "text": "A tag-only base image can resolve to different bytes in a future build."
+              },
+              "id": "WT-DOCKER-001",
+              "shortDescription": {
+                "text": "Base image not pinned by digest"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "A container build step pipes remotely obtained content to a shell."
+              },
+              "id": "WT-DOCKER-002",
+              "shortDescription": {
+                "text": "Remotely fetched build script executed"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "A privileged pull-request workflow checks out untrusted code and executes it."
+              },
+              "id": "WT-GHA-001",
+              "shortDescription": {
+                "text": "Privileged pull-request execution chain"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "A potentially attacker-controlled event or free-form dispatch value enters a run script."
+              },
+              "id": "WT-GHA-002",
+              "shortDescription": {
+                "text": "Untrusted expression interpolated into a shell script"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "An external action is not pinned to a full commit SHA."
+              },
+              "id": "WT-GHA-003",
+              "shortDescription": {
+                "text": "Mutable action reference"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Token privileges cannot be established from this workflow alone."
+              },
+              "id": "WT-GHA-004",
+              "shortDescription": {
+                "text": "Workflow token permissions unknown"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "A workflow-run job downloads untrusted artifacts with write-capable authority."
+              },
+              "id": "WT-GHA-005",
+              "shortDescription": {
+                "text": "Privileged artifact trust chain"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "A pull-request workflow can upload an artifact later downloaded from that run by a write-capable workflow."
+              },
+              "id": "WT-GHA-006",
+              "shortDescription": {
+                "text": "Pull-request artifact crosses a privileged workflow boundary"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "A pull-request-triggered job selects a self-hosted runner whose isolation and lifetime cannot be established from the workflow."
+              },
+              "id": "WT-GHA-007",
+              "shortDescription": {
+                "text": "Pull-request execution on an explicitly self-hosted runner"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "A workflow run step pipes or substitutes fetched content directly into a shell."
+              },
+              "id": "WT-GHA-008",
+              "shortDescription": {
+                "text": "Workflow immediately executes a remote shell download"
+              }
+            }
+          ],
+          "version": "0.1.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

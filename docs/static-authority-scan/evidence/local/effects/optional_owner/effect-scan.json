@@ -1,0 +1,93 @@
+{
+  "coverage": {
+    "directory_entries_seen": 0,
+    "entries_excluded_or_unsupported": 0,
+    "excluded_directories": [
+      ".git",
+      "node_modules"
+    ],
+    "input_digest": "10659072ff06b52e6987bd3e9ebec28e0c91fab7ded3c2be7fefca848c56c364",
+    "input_files": [
+      {
+        "bytes": 129,
+        "path": "source-d6af0459a37d985953d7040c14f53feb3b9cc9e58b543aa3c2b80256d276c5e0.py",
+        "sha256": "6f30a534269638bd7d5f5c0541576156082b67576389b78939e17a3f47f8a8c3",
+        "source_path_sha256": "d6af0459a37d985953d7040c14f53feb3b9cc9e58b543aa3c2b80256d276c5e0"
+      }
+    ],
+    "limits": {
+      "depth": 12,
+      "entries": 1024,
+      "file_bytes": 262144,
+      "files": 64,
+      "total_bytes": 2097152
+    },
+    "location_encoding": "sha256(root-relative UTF-8 path), plus extension and line",
+    "markdown_scope": "SKILL.md only",
+    "python_analysis": {
+      "counters": {
+        "ast_nodes": 20,
+        "evaluation_steps": 11,
+        "files_parsed": 1,
+        "files_selected": 1,
+        "process_sinks": 0,
+        "source_bytes": 129
+      },
+      "files_selected": 1,
+      "issues": []
+    },
+    "selection_mode": "explicit",
+    "supported_extensions": [
+      ".js",
+      ".ts",
+      ".jsx",
+      ".tsx",
+      ".mjs",
+      ".cjs",
+      ".py",
+      ".sh",
+      ".md"
+    ]
+  },
+  "errors": [],
+  "external_systems_contacted": false,
+  "findings": [
+    {
+      "boundary": "SENDER_AUTHORIZATION",
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_STATIC",
+      "context": "OPTIONAL_OWNER_MISMATCH_GUARD_REVIEW",
+      "id": "WT-EFFECT-177D663D9E8D04A78F66",
+      "line": 2,
+      "path": "source-d6af0459a37d985953d7040c14f53feb3b9cc9e58b543aa3c2b80256d276c5e0.py",
+      "rule_id": "WT-EFFECT-014",
+      "title": "Optional owner or sender guard leaves missing configuration unguarded"
+    }
+  ],
+  "inspected_source_modified": false,
+  "limitations": [
+    "Bounded lexical patterns and Python literal-flow analysis; not full control flow, DNS or runtime isolation analysis.",
+    "Python imports resolve only within the selected source snapshot; no target module is imported or executed.",
+    "An unresolved command-builder signal is distinct from a traced process argument; suspicious unresolved flows are inconclusive.",
+    "Optional sender guards and wildcard/auth-off defaults are conditional patterns, not proof of absent external gates or network exposure.",
+    "A missing network marker in one file does not prove network isolation is absent.",
+    "BYOK browser storage and external uploads may be documented design choices.",
+    "Agent skill instructions and user-confirmation prose do not grant execution authority.",
+    "No match is not a security certification; unrecognized syntaxes may be missed.",
+    "No target execution, exploit testing, source excerpts, paths, or credential values."
+  ],
+  "model_used": false,
+  "qualification": {
+    "complete_input": true,
+    "confirmed_vulnerabilities": 0,
+    "limited_not_exhaustive": true,
+    "status": "REVIEW_REQUIRED"
+  },
+  "schema": "wolftrap.stage5.2.effect-scan/v2",
+  "summary": {
+    "errors": 0,
+    "files_inspected": 1,
+    "findings": 1
+  },
+  "target_code_executed": false
+}

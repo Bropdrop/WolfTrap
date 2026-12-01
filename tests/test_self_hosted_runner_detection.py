@@ -22,7 +22,7 @@ class SelfHostedPullRequestTests(unittest.TestCase):
             ("target_list", "pull_request_target", "[self-hosted, linux]", "contents: read", "REVIEW_REQUIRED"),
             ("target_mapping", "pull_request_target", "{group: isolated, labels: [self-hosted]}", "contents: read", "REVIEW_REQUIRED"),
             ("pr_write", "pull_request", "self-hosted", "contents: write", "REVIEW_REQUIRED"),
-            ("pr_dynamic_other_label", "pull_request", '[self-hosted, "${{ matrix.arch }}"]', "contents: read", "REVIEW_REQUIRED"),
+            ("pr_dynamic_other_label", "pull_request", '[self-hosted, "${{ matrix.arch }}"]', "contents: read", "INCONCLUSIVE"),
             ("push_self_hosted", "push", "self-hosted", "contents: read", "NO_PATTERN_MATCH"),
             ("dispatch_self_hosted", "workflow_dispatch", "[self-hosted, linux]", "contents: read", "NO_PATTERN_MATCH"),
             ("release_self_hosted", "release", "self-hosted", "contents: read", "NO_PATTERN_MATCH"),
@@ -53,7 +53,7 @@ class SelfHostedPullRequestTests(unittest.TestCase):
                     outcome = scan_build(root, temp / f"evidence-{index}")
                     self.assertEqual(outcome.report["qualification"]["status"], expected)
                     signals = [finding for finding in outcome.report["findings"] if finding["rule_id"] == "WT-GHA-007"]
-                    if expected == "REVIEW_REQUIRED":
+                    if expected == "REVIEW_REQUIRED" or name == "pr_dynamic_other_label":
                         self.assertEqual(len(signals), 1)
                         self.assertEqual(signals[0]["severity"], "HIGH")
                         self.assertEqual(len(signals[0]["factors"]), 2)

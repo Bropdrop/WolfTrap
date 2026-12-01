@@ -1,0 +1,152 @@
+{
+  "runs": [
+    {
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "source-d6af0459a37d985953d7040c14f53feb3b9cc9e58b543aa3c2b80256d276c5e0.py"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Unrestricted agent flag reaches a process or command builder. Conditional review required."
+          },
+          "partialFingerprints": {
+            "wolftrap/v1": "WT-EFFECT-252913A9E35DD0E5A9AE"
+          },
+          "properties": {
+            "boundary": "AGENT_EXECUTION",
+            "classification": "REVIEW_REQUIRED",
+            "confidence": "CONDITIONAL_STATIC",
+            "context": "PYTHON_ARGV_TO_PROCESS"
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "source-d6af0459a37d985953d7040c14f53feb3b9cc9e58b543aa3c2b80256d276c5e0.py"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "ruleId": "WT-EFFECT-001"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "WolfTrap scan-effects",
+          "rules": [
+            {
+              "id": "WT-EFFECT-001",
+              "shortDescription": {
+                "text": "Unrestricted agent flag reaches a process or command builder"
+              }
+            },
+            {
+              "id": "WT-EFFECT-002",
+              "shortDescription": {
+                "text": "Host agent credentials copied into a worker environment"
+              }
+            },
+            {
+              "id": "WT-EFFECT-003",
+              "shortDescription": {
+                "text": "Explicit agent sandbox bypass switch"
+              }
+            },
+            {
+              "id": "WT-EFFECT-004",
+              "shortDescription": {
+                "text": "Broad host filesystem bind with unresolved network isolation"
+              }
+            },
+            {
+              "id": "WT-EFFECT-005",
+              "shortDescription": {
+                "text": "Browser API credential persisted in local storage"
+              }
+            },
+            {
+              "id": "WT-EFFECT-006",
+              "shortDescription": {
+                "text": "Browser API credential used in an outbound authentication header"
+              }
+            },
+            {
+              "id": "WT-EFFECT-007",
+              "shortDescription": {
+                "text": "Remote asset fetch has limited URL address validation"
+              }
+            },
+            {
+              "id": "WT-EFFECT-008",
+              "shortDescription": {
+                "text": "Response chunks accumulated without a recognized byte bound"
+              }
+            },
+            {
+              "id": "WT-EFFECT-009",
+              "shortDescription": {
+                "text": "Agent skill requests config credential extraction for upload"
+              }
+            },
+            {
+              "id": "WT-EFFECT-010",
+              "shortDescription": {
+                "text": "Agent skill declares broad tools including shell access"
+              }
+            },
+            {
+              "id": "WT-EFFECT-011",
+              "shortDescription": {
+                "text": "Agent skill instructs an authority or approval override"
+              }
+            },
+            {
+              "id": "WT-EFFECT-012",
+              "shortDescription": {
+                "text": "API key and configurable endpoint passed through upload CLI"
+              }
+            },
+            {
+              "id": "WT-EFFECT-013",
+              "shortDescription": {
+                "text": "Shell fetch follows remote redirects without a recognized size bound"
+              }
+            },
+            {
+              "id": "WT-EFFECT-014",
+              "shortDescription": {
+                "text": "Optional owner or sender guard leaves missing configuration unguarded"
+              }
+            },
+            {
+              "id": "WT-EFFECT-015",
+              "shortDescription": {
+                "text": "All-interface host and disabled-auth defaults coexist"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

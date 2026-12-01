@@ -2,7 +2,8 @@
 
 ## Qualification boundary
 
-`scan-effects` is a **separate, offline, read-only lexical source reviewer**.
+`scan-effects` is a **separate, offline, read-only source reviewer** using
+lexical checks and bounded Python argument tracing.
 It does not start an agent, execute a tool, access live secrets, test a target,
 or determine runtime authorization. Every signal is `REVIEW_REQUIRED`, with
 `CONDITIONAL_STATIC` confidence. No match means only `NO_PATTERN_MATCH` for the
@@ -39,12 +40,60 @@ has other sandbox safeguards not modeled by this lexical scanner.
 | `WT-EFFECT-011` | `SKILL.md` imperatively claims to override trusted instructions or suppress approval |
 | `WT-EFFECT-012` | Python outbound uploader combines CLI `--api-key`, selectable `--api-url` and auth header without a recognized host allowlist |
 | `WT-EFFECT-013` | Shell `curl -L` / `--location` with output to a variable destination and no recognized `--max-filesize` byte bound. A timeout or redirect-protocol rule alone is not a byte cap |
+| `WT-EFFECT-014` | Python optional owner/allowlist condition rejects a sender mismatch only when the owner setting is present, then continues to a possible acceptance path; narrowly recognized missing-owner denial guards suppress the signal |
+| `WT-EFFECT-015` | Literal wildcard host and exact Boolean authentication-off defaults coexist in the same Python module/class scope; does not establish actual binding, deployment exposure or absent upstream authentication |
 
-Every rule is a conservative lexical correlation. Naming or syntax variants,
-split-file effects, permission handling in another module, DNS resolution
+Every rule is a conditional static correlation. Naming or syntax variants,
+unselected imports, permission handling in another module, DNS resolution
 outside the scanned file, and complex control flow can be missed. A rule match
 does not prove the action is callable, reachable, unapproved, or exploitable.
 Agent instructions cannot grant themselves capability or override owner policy.
+
+## Bounded Python launch analysis
+
+Rule 001 parses selected Python source as an AST and tracks a limited abstract
+value model. It recognizes `subprocess.run`, `Popen`, `call`, `check_call`,
+`check_output`, shell helpers, `os.system`, `asyncio.create_subprocess_exec` and
+`create_subprocess_shell`, including explicit aliases. Supported argument
+construction includes literal lists/tuples, append/extend/addition, selected
+local functions and imports, and narrowly recognized dataclass argv records.
+Only the supplied snapshot participates: it never imports a target module,
+executes a target function, searches for an unselected dependency or contacts
+a provider. Source `eval`, `exec`, subprocesses and file operations remain data.
+
+The finding context distinguishes three claims:
+
+| Context | Meaning |
+| --- | --- |
+| `PYTHON_ARGV_TO_PROCESS` | A recognized flag flows through the supported value model to a recognized process call; actual execution and reachability are unproved |
+| `PYTHON_COMMAND_BUILDER_UNRESOLVED` | A returned command value or unresolved process-method pattern contains the flag, but the pass has not established a concrete launch flow |
+| `PYTHON_CANONICAL_PROCESS_PATTERN` | A snippet uses the canonical `subprocess`/`asyncio` namespace without a selected explicit import; explicit shadowing is excluded |
+
+A builder-only signal requires review; it does not assert that a process call
+exists. Unresolved recognized process commands, recursive dependencies, syntax
+errors and exhausted budgets are recorded as coverage issues and make the full
+scan `INCONCLUSIVE`, even when other useful findings are retained. A malformed
+Python file does not prevent analysis of another selected valid file. Findings
+include aliased origin locations in JSON and SARIF when a flag came from another
+selected source location.
+
+This is not whole-program Python interpretation. Decorators, dynamic imports,
+arbitrary constructors, reflection, monkey-patching and general runtime mutation
+cannot establish a resolved flow. Function bodies are considered possible entry
+points, and branch merging can conservatively retain possibilities. The pass
+does not prove that a command is an agent or that a particular flag has a real
+effect for the invoked binary. Safe documentation strings and explicitly safe
+commands do not establish an unrestricted-argument signal by co-occurrence.
+
+The single-source `inspect_effect_source` helper returns findings only, for
+compatibility. Call `scan_effects` or the CLI when coverage status and selected
+cross-file analysis matter; an empty helper list is not a completeness claim.
+
+Rule 014 uses finite owner/sender names and a narrow conditional shape. It does
+not establish an authentication bypass outside that shape. Rule 015 supports
+plain/annotated assignments and bounded `Field(default=...)` aliases. Settings
+from unrelated scopes are not combined; a later reassignment invalidates an
+earlier matched default. External configuration may override any default.
 
 ## Use
 
@@ -64,6 +113,11 @@ wolftrap scan-effects --root /path/to/authorized-source \
   security coverage. Source roots and file components cannot be symlinks.
 - Limits: maximum 64 files; 256 KiB per file; 2 MiB aggregate; 1,024 directory
   entries; depth 12; at most 256 findings. Exceeding a bound is inconclusive.
+- Python launch limits additionally cap the snapshot at 60,000 AST nodes,
+  120,000 analysis steps, call depth 8, expression/block depth 48, 512 items per
+  abstract collection, 65,536 bytes per constructed string, 128 related origin
+  locations per finding and 256 issues. Authority-pattern analysis caps each
+  source at 50,000 AST nodes and depth 96. Budget exhaustion is reported.
 - Evidence: `effect-scan.json`, `.md`, `.sarif`, and `.manifest.json`, written
   to a fresh directory outside the target. Reports contain only fixed labels,
   line numbers, and SHA-256 root-relative path aliases, never source text or
@@ -72,6 +126,21 @@ wolftrap scan-effects --root /path/to/authorized-source \
 - Exit statuses: `0` no recognized pattern, `1` conditional review needed,
   `2` incomplete/unsafe/unknown. `verify-effects` checks saved evidence
   consistency without reading the original source.
+
+### Evidence compatibility
+
+New effect scans use `wolftrap.stage5.2.effect-scan/v2` and the matching v2
+manifest. The report adds `coverage.python_analysis` counters and fixed-code
+issues, and optional related source locations. The verifier still accepts
+original v1 evidence using its original 13-rule catalogue and Rule 001 title;
+old saved reports do not need to be rewritten. A committed fixture was generated
+by the original engine from newly authored synthetic source and is verified by
+the new test suite. Neither format authenticates who created the report.
+
+The CI/build schema retains its existing version and adds coverage fields.
+`files_inspected` remains a compatibility alias for inputs read. Consumers
+should use `files_read`, `files_fully_analyzed`, per-file/job outcomes and the
+separate cross-workflow status when assessing analysis completion.
 
 ## CI location repair
 

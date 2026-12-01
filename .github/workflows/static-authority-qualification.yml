@@ -1,0 +1,78 @@
+name: WolfTrap static authority qualification
+
+on:
+  push:
+    branches: [feat/python-authority-scan-hardening-v1]
+  pull_request:
+    branches: [research/authority-gate-assurance-v1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    name: Qualify static coverage and evidence offline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      WOLFTRAP_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Check out the exact source without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ env.WOLFTRAP_EXPECTED_HEAD }}
+          persist-credentials: false
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+          cache: ''
+      - name: Verify the approved dependency lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --check --status <<'CHECKSUM'
+          e570ebf0b5cb62dd21b578373a7eff72a908242f6a7fb5ae488f8bb07934c711  .github/qualification-requirements.txt
+          CHECKSUM
+      - name: Install the reviewed parser wheel
+        run: >-
+          python -I -m pip --isolated install --no-cache-dir --no-deps
+          --only-binary=:all: --require-hashes --index-url https://pypi.org/simple
+          -r .github/qualification-requirements.txt
+      - name: Screen source and run source-bound qualification with networking isolated
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent_namespace=$(readlink /proc/self/ns/net)
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" \
+            --clear-groups --no-new-privs -- env -i \
+            PATH="$PATH" PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 \
+            bash -euc '
+              python -m wolftrap.public_guard "$1" --workflow-dependencies
+              python scripts/qualify-static-authority.py --expected-head "$1" --parent-netns "$2" --output-dir "$3"
+              files=(qualification.json unit-tests.json)
+              for suite in sync async split_sync split_async safe_sync safe_async optional_owner required_owner broad_defaults safe_defaults partial_python bounded_python; do
+                for file in effect-scan.json effect-scan.md effect-scan.sarif effect-scan.manifest.json; do
+                  files+=("effects/$suite/$file")
+                done
+              done
+              for suite in partial matrix; do
+                for file in build-scan.json build-scan.md build-scan.sarif build-scan.manifest.json; do
+                  files+=("build/$suite/$file")
+                done
+              done
+              reports=()
+              for file in "${files[@]}"; do reports+=(--report "$file"); done
+              python -m wolftrap.public_guard "$1" --workflow-dependencies --report-root "$3" "${reports[@]}"
+              mkdir "$4"
+              cd "$3"
+              cp --parents -- "${files[@]}" "$4"
+            ' qualification "$WOLFTRAP_EXPECTED_HEAD" "$parent_namespace" "$RUNNER_TEMP/wolftrap-static-authority" "$RUNNER_TEMP/wolftrap-static-authority-publication"
+      - name: Retain the screened qualification evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: wolftrap-static-authority
+          path: ${{ runner.temp }}/wolftrap-static-authority-publication
+          if-no-files-found: error
+          retention-days: 14

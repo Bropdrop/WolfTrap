@@ -86,7 +86,7 @@ class EffectRulesTests(unittest.TestCase):
         self.assertEqual(inspect_effect_source("README.md", source), [])
 
     def test_all_rules_have_unique_fixed_vocabulary_titles(self) -> None:
-        self.assertEqual(len(RULES), 13)
+        self.assertEqual(len(RULES), 15)
         self.assertEqual(len(set(RULES.values())), len(RULES))
 
     def test_non_javascript_agent_launch_copy_and_sandbox_cases(self) -> None:

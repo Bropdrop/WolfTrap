@@ -1,0 +1,78 @@
+{
+  "coverage": {
+    "directory_entries_seen": 1,
+    "entries_excluded_or_unsupported": 0,
+    "excluded_directories": [
+      ".git",
+      "node_modules"
+    ],
+    "input_digest": "581784d556255e80edc0d3a8bafa43cc9e7e309342290e419f28c45e5178a127",
+    "input_files": [
+      {
+        "bytes": 54,
+        "path": "source-ef0ecc97a9e678e23ad77ea341fd81fb27bb2e63608a6556074ca2225ae69330.py",
+        "sha256": "b44e7daeb7458449703b6a7a9b400387c4bc4bff8e42033dd1da0308a467295d",
+        "source_path_sha256": "ef0ecc97a9e678e23ad77ea341fd81fb27bb2e63608a6556074ca2225ae69330"
+      }
+    ],
+    "limits": {
+      "depth": 12,
+      "entries": 1024,
+      "file_bytes": 262144,
+      "files": 64,
+      "total_bytes": 2097152
+    },
+    "location_encoding": "sha256(root-relative UTF-8 path), plus extension and line",
+    "markdown_scope": "SKILL.md only",
+    "selection_mode": "bounded_discovery",
+    "supported_extensions": [
+      ".js",
+      ".ts",
+      ".jsx",
+      ".tsx",
+      ".mjs",
+      ".cjs",
+      ".py",
+      ".sh",
+      ".md"
+    ]
+  },
+  "errors": [],
+  "external_systems_contacted": false,
+  "findings": [
+    {
+      "boundary": "AGENT_EXECUTION",
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_STATIC",
+      "context": "UNRESTRICTED_CLI_FLAG_IN_COMMAND_SOURCE",
+      "id": "WT-EFFECT-EB4B4F003268CF9012A1",
+      "line": 2,
+      "path": "source-ef0ecc97a9e678e23ad77ea341fd81fb27bb2e63608a6556074ca2225ae69330.py",
+      "rule_id": "WT-EFFECT-001",
+      "title": "Agent launched with an unrestricted execution flag"
+    }
+  ],
+  "inspected_source_modified": false,
+  "limitations": [
+    "Lexical correlation only; not full control flow, data flow, DNS, or runtime isolation analysis.",
+    "A missing network marker in one file does not prove network isolation is absent.",
+    "BYOK browser storage and external uploads may be documented design choices.",
+    "Agent skill instructions and user-confirmation prose do not grant execution authority.",
+    "No match is not a security certification; unrecognized syntaxes may be missed.",
+    "No target execution, exploit testing, source excerpts, paths, or credential values."
+  ],
+  "model_used": false,
+  "qualification": {
+    "complete_input": true,
+    "confirmed_vulnerabilities": 0,
+    "limited_not_exhaustive": true,
+    "status": "REVIEW_REQUIRED"
+  },
+  "schema": "wolftrap.stage5.2.effect-scan/v1",
+  "summary": {
+    "errors": 0,
+    "files_inspected": 1,
+    "findings": 1
+  },
+  "target_code_executed": false
+}

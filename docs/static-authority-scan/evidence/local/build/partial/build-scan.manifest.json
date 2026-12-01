@@ -1,0 +1,20 @@
+{
+  "files": {
+    "build-scan.json": {
+      "bytes": 5114,
+      "sha256": "2c88fbcabee2e8a6f170569d4659763ffa6e861c4bfbda526513aac4a76ce1f1"
+    },
+    "build-scan.md": {
+      "bytes": 1350,
+      "sha256": "dd0d842ba9c828d4203fe5e0a3bd7f94218cba764581c2fda52228f52d27c15a"
+    },
+    "build-scan.sarif": {
+      "bytes": 5452,
+      "sha256": "8cfce375ccb845dbcc73f6ca4055bfe32f6f1a26012c486b2738ca3e847dc391"
+    }
+  },
+  "input_digest": "d9c8be8384af2a7039345091c51845e08187de1d62cb5add7fddb2d29d5d9940",
+  "qualification_status": "INCONCLUSIVE",
+  "stage3_schema_version": "1.0",
+  "state": "COMPLETE"
+}

@@ -1,0 +1,169 @@
+{
+  "coverage": {
+    "cross_workflow_analysis": {
+      "attempted": true,
+      "completed": false,
+      "issues": [],
+      "status": "PARTIAL",
+      "workflows_considered": 2
+    },
+    "discovery_complete": true,
+    "file_analysis_scope": "supported file-local checks; cross-workflow completeness is reported separately",
+    "input_digest": "d9c8be8384af2a7039345091c51845e08187de1d62cb5add7fddb2d29d5d9940",
+    "input_files": [
+      {
+        "bytes": 145,
+        "path": ".github/workflows/a.yml",
+        "sha256": "c9f40606a368f31d591ea5aeff8b8439db285151a4a6ec807e4a044ae4f26bf5"
+      },
+      {
+        "bytes": 122,
+        "path": ".github/workflows/b.yml",
+        "sha256": "634b43bc67e479f1e50f6109fcaec0a15adff58fe4aa1e6705dd2d53bf61b82f"
+      }
+    ],
+    "input_outcomes": [
+      {
+        "issues": [
+          {
+            "line": 5,
+            "path": ".github/workflows/a.yml",
+            "reason": "pull-request runner label expression is unresolved",
+            "stage": "runner"
+          }
+        ],
+        "jobs": [
+          {
+            "findings": 1,
+            "job_id_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+            "line": 4,
+            "status": "PARTIAL",
+            "unknowns": 1
+          }
+        ],
+        "kind": "workflow",
+        "path": ".github/workflows/a.yml",
+        "read": true,
+        "status": "PARTIAL"
+      },
+      {
+        "issues": [],
+        "jobs": [
+          {
+            "findings": 1,
+            "job_id_sha256": "7117fff2d0fd294462b3c802b7cb8753579f23f3946b99cf55f38e873f013f10",
+            "line": 4,
+            "status": "COMPLETE",
+            "unknowns": 0
+          }
+        ],
+        "kind": "workflow",
+        "path": ".github/workflows/b.yml",
+        "read": true,
+        "status": "COMPLETE"
+      }
+    ],
+    "issues": [
+      {
+        "line": 5,
+        "path": ".github/workflows/a.yml",
+        "reason": "pull-request runner label expression is unresolved",
+        "stage": "runner"
+      }
+    ],
+    "literal_runner_matrix_limits": {
+      "axes": 16,
+      "combinations": 256
+    },
+    "supported": [
+      "GitHub Actions YAML",
+      "root Dockerfile",
+      "root Containerfile"
+    ]
+  },
+  "errors": [
+    "pull-request runner label expression is unresolved"
+  ],
+  "external_systems_contacted": false,
+  "findings": [
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_STATIC",
+      "counterfactuals": [],
+      "explanation": "An external action is not pinned to a full commit SHA.",
+      "factors": [
+        {
+          "condition": "mutable_action_ref",
+          "line": 7,
+          "path": ".github/workflows/a.yml"
+        }
+      ],
+      "id": "WT-BUILD-2151F44F5C39317202D8",
+      "line": 7,
+      "mitigation": "Pin reviewed actions to complete 40-character commit SHAs.",
+      "path": ".github/workflows/a.yml",
+      "rule_id": "WT-GHA-003",
+      "severity": "MEDIUM",
+      "title": "Mutable action reference"
+    },
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_STATIC",
+      "counterfactuals": [
+        {
+          "limitation": "Removing a detector factor is not proof that the build is secure.",
+          "remove_condition": "pull_request_trigger",
+          "risk_after_removal": "NOT_DETECTED_IN_CURRENT_MODEL",
+          "rule_still_matches": false
+        },
+        {
+          "limitation": "Removing a detector factor is not proof that the build is secure.",
+          "remove_condition": "explicit_self_hosted_runner",
+          "risk_after_removal": "NOT_DETECTED_IN_CURRENT_MODEL",
+          "rule_still_matches": false
+        }
+      ],
+      "explanation": "A pull-request-triggered job selects a self-hosted runner whose isolation and lifetime cannot be established from the workflow.",
+      "factors": [
+        {
+          "condition": "pull_request_trigger",
+          "line": 1,
+          "path": ".github/workflows/b.yml"
+        },
+        {
+          "condition": "explicit_self_hosted_runner",
+          "line": 5,
+          "path": ".github/workflows/b.yml"
+        }
+      ],
+      "id": "WT-BUILD-5F1B7F956972C7F2BEBD",
+      "line": 5,
+      "mitigation": "Avoid PR-controlled jobs on persistent self-hosted runners; use isolated ephemeral runners and restrictive approval policies.",
+      "path": ".github/workflows/b.yml",
+      "rule_id": "WT-GHA-007",
+      "severity": "HIGH",
+      "title": "Pull-request execution on an explicitly self-hosted runner"
+    }
+  ],
+  "model_used": false,
+  "purpose": "bounded read-only build configuration triage",
+  "qualification": {
+    "complete_input": false,
+    "confirmed_vulnerabilities": 0,
+    "limited_not_exhaustive": true,
+    "status": "INCONCLUSIVE"
+  },
+  "stage3_schema_version": "1.0",
+  "summary": {
+    "errors": 1,
+    "files_fully_analyzed": 1,
+    "files_inspected": 2,
+    "files_not_read": 0,
+    "files_partial": 1,
+    "files_read": 2,
+    "files_unsupported": 0,
+    "findings": 2
+  },
+  "target_code_executed": false,
+  "target_label": "partial_build"
+}
