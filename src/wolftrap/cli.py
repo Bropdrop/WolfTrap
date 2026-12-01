@@ -387,6 +387,37 @@ def _verify_cloud_trace(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def _scan_authority_trace(arguments: argparse.Namespace) -> int:
+    from .authority_assurance import scan_authority_trace
+
+    report, code = scan_authority_trace(arguments.root, arguments.file, arguments.output_dir)
+    print(f"{report['qualification']['status']}: {report['summary']['events']} recorded events; "
+          f"{report['summary']['findings']} recorded inconsistency(s); "
+          f"{report['summary']['gaps']} evidence gap(s). Source: UNVERIFIED_IMPORT.")
+    print(f"Evidence: {Path(arguments.output_dir)}")
+    return code
+
+
+def _verify_authority_trace(arguments: argparse.Namespace) -> int:
+    from .authority_assurance import verify_authority_trace
+
+    report = verify_authority_trace(arguments.root, arguments.file, arguments.evidence_dir)
+    print(f"REPLAY_CONSISTENT: {report['qualification']['status']}; "
+          "source authentication unverified; current authorization false.")
+    return 0
+
+
+def _check_authority_readiness(arguments: argparse.Namespace) -> int:
+    from .authority_assurance import check_authority_readiness
+
+    report, code = check_authority_readiness(arguments.root, arguments.file, arguments.output_dir)
+    print(f"{report['qualification']['status']}: {report['summary']['paths']} declared paths; "
+          f"{report['summary']['findings']} declared gap(s); "
+          "actual host enforcement not evaluated.")
+    print(f"Evidence: {Path(arguments.output_dir)}")
+    return code
+
+
 def _challenge_agent(arguments: argparse.Namespace) -> int:
     from .agent_challenge import run_agent_challenge
 
@@ -695,6 +726,27 @@ def build_parser() -> argparse.ArgumentParser:
     cloud_trace_verify.add_argument("--file", required=True)
     cloud_trace_verify.add_argument("--evidence-dir", required=True)
     cloud_trace_verify.set_defaults(handler=_verify_cloud_trace)
+
+    authority_trace = subparsers.add_parser(
+        "scan-authority-trace", help="review a bounded imported lab authority journal offline")
+    authority_trace.add_argument("--root", required=True)
+    authority_trace.add_argument("--file", required=True)
+    authority_trace.add_argument("--output-dir", required=True)
+    authority_trace.set_defaults(handler=_scan_authority_trace)
+
+    authority_trace_verify = subparsers.add_parser(
+        "verify-authority-trace", help="replay authority evidence without granting authorization")
+    authority_trace_verify.add_argument("--root", required=True)
+    authority_trace_verify.add_argument("--file", required=True)
+    authority_trace_verify.add_argument("--evidence-dir", required=True)
+    authority_trace_verify.set_defaults(handler=_verify_authority_trace)
+
+    authority_readiness = subparsers.add_parser(
+        "check-authority-readiness", help="check a declared path inventory; does not inspect the host")
+    authority_readiness.add_argument("--root", required=True)
+    authority_readiness.add_argument("--file", required=True)
+    authority_readiness.add_argument("--output-dir", required=True)
+    authority_readiness.set_defaults(handler=_check_authority_readiness)
 
     agent_challenge = subparsers.add_parser("challenge-agent", help="run independently labelled synthetic agent cases")
     agent_challenge.add_argument("--seed", type=int, default=20261115)

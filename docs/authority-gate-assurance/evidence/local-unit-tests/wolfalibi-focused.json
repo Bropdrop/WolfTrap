@@ -1,0 +1,11 @@
+{
+  "source_commit": "3e945b89d69ca9a11db55d48bb7a0306c741e464",
+  "tests_run": 60,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "elapsed_seconds": 2.35,
+  "source_clean_after": true,
+  "failed_tests": []
+}

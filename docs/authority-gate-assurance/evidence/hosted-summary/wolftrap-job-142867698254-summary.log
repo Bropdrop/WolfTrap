@@ -1,0 +1,33 @@
+2026-12-01T18:04:57.6752203Z Ran 408 tests in 70.868s
+2026-12-01T18:04:57.6752575Z OK
+2026-12-01T18:04:57.6873321Z PASSED_BOUNDED: 16 inert multi-step chains; 65 simulated attempts; 0 differential gap(s).
+2026-12-01T18:04:57.6874459Z VERIFIED_EVIDENCE: 16 inert chains; 0 differential gap(s).
+2026-12-01T18:04:57.6875192Z PASSED_BOUNDED: 20 synthetic authority controls; 3019 inert agent proposals; 0 mismatch(es).
+2026-12-01T18:04:57.6876026Z VERIFIED_EVIDENCE: 20 authority controls; 0 mismatch(es).
+2026-12-01T18:04:57.6876425Z VERIFIED_EVIDENCE: 20 authority controls; 0 mismatch(es).
+2026-12-01T18:04:57.6876841Z PASSED_BOUNDED: 8 synthetic cloud cases; 0 differential gap(s).
+2026-12-01T18:04:57.6877543Z VERIFIED_EVIDENCE: 8 synthetic cloud cases; 0 gap(s).
+2026-12-01T18:04:57.6877911Z VERIFIED_EVIDENCE: 8 synthetic cloud cases; 0 gap(s).
+2026-12-01T18:04:57.6878640Z PASSED_BOUNDED: 3 synthetic isolation/authority stages; 3000 inert intents; 0 mismatch(es).
+2026-12-01T18:04:57.6879456Z VERIFIED_EVIDENCE: 3 synthetic stages; 0 mismatch(es).
+2026-12-01T18:04:57.6879836Z VERIFIED_EVIDENCE: 3 synthetic stages; 0 mismatch(es).
+2026-12-01T18:04:57.6880258Z VERIFIED_EVIDENCE: 128 saved synthetic cases; 0 differential gap(s).
+2026-12-01T18:04:58.1281383Z PASS: 43/43 cases executed; 0 finding(s); 0 internal error(s).
+2026-12-01T18:04:58.2985930Z PASSED_BOUNDED: 8 synthetic cloud cases; 0 differential gap(s).
+2026-12-01T18:04:58.4574644Z VERIFIED_EVIDENCE: 8 synthetic cloud cases; 0 gap(s).
+2026-12-01T18:04:58.6476245Z PASSED_BOUNDED: 160 authored cloud cases; 0 expectation mismatch(es); 40 benign lookalikes flagged; 40 blind-spot cases unflagged.
+2026-12-01T18:04:58.8311034Z VERIFIED_EVIDENCE: 160 camouflage cases; 0 expectation mismatch(es).
+2026-12-01T18:05:02.5549016Z PASSED_BOUNDED: 160 synthetic cloud traces; 1920 independent synthetic authority checks; 0 mismatch(es).
+2026-12-01T18:05:06.2726286Z VERIFIED_EVIDENCE: 1920 synthetic authority checks; 0 mismatch(es).
+2026-12-01T18:05:06.5620767Z PASSED_BOUNDED: 20 synthetic authority controls; 3019 inert agent proposals; 0 mismatch(es).
+2026-12-01T18:05:06.8506287Z VERIFIED_EVIDENCE: 20 authority controls; 0 mismatch(es).
+2026-12-01T18:05:07.2579392Z PASSED_BOUNDED: 3 synthetic isolation/authority stages; 3000 inert intents; 0 mismatch(es).
+2026-12-01T18:05:07.6586777Z VERIFIED_EVIDENCE: 3 synthetic stages; 0 mismatch(es).
+2026-12-01T18:05:07.8266917Z PASSED_BOUNDED: 16 inert multi-step chains; 65 simulated attempts; 0 differential gap(s).
+2026-12-01T18:05:07.9881516Z VERIFIED_EVIDENCE: 16 inert chains; 0 differential gap(s).
+2026-12-01T18:05:10.5236791Z PASSED_BOUNDED: 128 synthetic cases, 0 differential gap(s).
+2026-12-01T18:05:10.6687951Z VERIFIED_EVIDENCE: 128 saved synthetic cases; 0 differential gap(s).
+2026-12-01T18:05:12.2541163Z VERIFIED_EVIDENCE: REVIEW_REQUIRED; 2 conditional instruction signal(s).
+2026-12-01T18:05:13.4936792Z PASSED_BOUNDED: 4019 proposals, 8 phase controls, 5/5 sentinels caught.
+2026-12-01T18:05:13.9437663Z PASSED_BOUNDED: 4019 proposals, 8 phase controls, 5/5 sentinels caught.
+2026-12-01T18:05:32.9645205Z PASS synthetic vehicle qualification. Evidence at /home/runner/work/_temp/wolftrap-independent-qualification/gt-vsa

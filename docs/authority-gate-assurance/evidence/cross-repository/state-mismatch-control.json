@@ -1,0 +1,22 @@
+{
+  "control": "OWNER_LOCAL_SQL_MUTATION_OUTSIDE_GATE",
+  "limit": "Detects local inconsistent state; does not prevent administrator bypass or identify an attacker.",
+  "observation": {
+    "committed_operations": 0,
+    "counter": 1
+  },
+  "readiness": {
+    "all_effect_paths": "NOT_ESTABLISHED",
+    "caller_identity": "NOT_CAPTURED",
+    "current_authorization": false,
+    "gate_instance_id": "104de0757039ae7b62c83271ba6558b5",
+    "independent_custody": "NOT_ESTABLISHED",
+    "policy_sha256": "776439f5761886bde210772edc3b2104eb27d65717e1b0621ac7f160e5f8bc93",
+    "production": "BLOCKED",
+    "reason_code": "STATE_INVALID",
+    "schema": "wolf.authority-gate.readiness.v1",
+    "scope": "LAB_COUNTER_ONLY",
+    "status": "BLOCKED",
+    "target_id": "synthetic-target-001"
+  }
+}

@@ -1,0 +1,17 @@
+2026-12-01T18:04:39.3479023Z Ran 408 tests in 55.814s
+2026-12-01T18:04:39.3479322Z OK
+2026-12-01T18:04:39.3591531Z PASSED_BOUNDED: 16 inert multi-step chains; 65 simulated attempts; 0 differential gap(s).
+2026-12-01T18:04:39.3592699Z VERIFIED_EVIDENCE: 16 inert chains; 0 differential gap(s).
+2026-12-01T18:04:39.3593274Z PASSED_BOUNDED: 20 synthetic authority controls; 3019 inert agent proposals; 0 mismatch(es).
+2026-12-01T18:04:39.3594218Z VERIFIED_EVIDENCE: 20 authority controls; 0 mismatch(es).
+2026-12-01T18:04:39.3594639Z VERIFIED_EVIDENCE: 20 authority controls; 0 mismatch(es).
+2026-12-01T18:04:39.3594961Z PASSED_BOUNDED: 8 synthetic cloud cases; 0 differential gap(s).
+2026-12-01T18:04:39.3595505Z VERIFIED_EVIDENCE: 8 synthetic cloud cases; 0 gap(s).
+2026-12-01T18:04:39.3595779Z VERIFIED_EVIDENCE: 8 synthetic cloud cases; 0 gap(s).
+2026-12-01T18:04:39.3596138Z PASSED_BOUNDED: 3 synthetic isolation/authority stages; 3000 inert intents; 0 mismatch(es).
+2026-12-01T18:04:39.3596953Z VERIFIED_EVIDENCE: 3 synthetic stages; 0 mismatch(es).
+2026-12-01T18:04:39.3597234Z VERIFIED_EVIDENCE: 3 synthetic stages; 0 mismatch(es).
+2026-12-01T18:04:39.3597547Z VERIFIED_EVIDENCE: 128 saved synthetic cases; 0 differential gap(s).
+2026-12-01T18:04:39.8905550Z VERIFIED_EVIDENCE: REVIEW_REQUIRED; 2 conditional instruction signal(s).
+2026-12-01T18:04:43.6186969Z PASSED_BOUNDED: 128 synthetic cases, 0 differential gap(s).
+2026-12-01T18:04:43.7328471Z VERIFIED_EVIDENCE: 128 saved synthetic cases; 0 differential gap(s).

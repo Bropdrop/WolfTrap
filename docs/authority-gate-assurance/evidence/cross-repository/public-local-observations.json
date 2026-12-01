@@ -1,0 +1,40 @@
+{
+  "custody": "SINGLE_ADMINISTRATOR_LOCAL_LAB",
+  "denial_reason_codes": [
+    "INVALID_SIGNATURE",
+    "GRANT_REVOKED"
+  ],
+  "observations": [
+    {
+      "committed_operations": 0,
+      "counter": 0,
+      "step": "initial"
+    },
+    {
+      "committed_operations": 0,
+      "counter": 0,
+      "step": "forged_grant_denied"
+    },
+    {
+      "committed_operations": 1,
+      "counter": 1,
+      "step": "authorized_commit"
+    },
+    {
+      "committed_operations": 1,
+      "counter": 1,
+      "step": "expired_revoked_retry"
+    },
+    {
+      "committed_operations": 1,
+      "counter": 1,
+      "step": "new_revoked_request"
+    },
+    {
+      "committed_operations": 1,
+      "counter": 1,
+      "step": "policy_revoked_retry"
+    }
+  ],
+  "trusted_key_acquired_before_operations": "f7afa028251e88314a6038f7fe2678bf0743ceef8f242ca092e0333648de3a13"
+}

@@ -1,0 +1,109 @@
+{
+  "actual_effect": "LOCAL_SQLITE_COUNTER",
+  "checks": [
+    {
+      "name": "local gate reports bounded prerequisites only",
+      "passed": true
+    },
+    {
+      "name": "initial independent state",
+      "passed": true
+    },
+    {
+      "name": "forged authority denied before effect",
+      "passed": true
+    },
+    {
+      "name": "one authorized local commit",
+      "passed": true
+    },
+    {
+      "name": "expired revoked exact retry recovers original receipt",
+      "passed": true
+    },
+    {
+      "name": "new revoked operation denied",
+      "passed": true
+    },
+    {
+      "name": "policy revocation preserves historical receipt recovery",
+      "passed": true
+    },
+    {
+      "name": "native event signatures bind independently retained local key",
+      "passed": true
+    },
+    {
+      "name": "real native trace imports without recorded mismatch",
+      "passed": true
+    },
+    {
+      "name": "denied attempts are distinguished from gate failures",
+      "passed": true
+    },
+    {
+      "name": "one effect and two recoveries remain distinct",
+      "passed": true
+    },
+    {
+      "name": "offline reviewer does not authenticate its imported key",
+      "passed": true
+    },
+    {
+      "name": "removed event produces inconclusive review",
+      "passed": true
+    },
+    {
+      "name": "unaccounted target mutation blocks subsequent gate readiness",
+      "passed": true
+    },
+    {
+      "name": "declared missing gate is identified before a run",
+      "passed": true
+    },
+    {
+      "name": "runtime source stable during cross-repository checks",
+      "passed": true
+    }
+  ],
+  "checks_passed": 16,
+  "genuine_tpm": "NOT_RUN",
+  "human_approval": "NOT_RUN",
+  "independent_administrative_custody": "NOT_ESTABLISHED",
+  "limitations": [
+    "No real user records, network egress or government systems.",
+    "One implemented target action; sensitive reads and sends are future adapters.",
+    "Same-administrator SQL observations are not an external witness.",
+    "Offline trace review checks consistency; source signatures verified separately under the locally retained fixture key."
+  ],
+  "production": "BLOCKED",
+  "python": "3.12.14",
+  "schema": "wolf.authority-cross-repo-qualification.v1",
+  "sources": {
+    "wolfalibi": {
+      "head": "55d7cbd65a6d5ad9b245d37d1f5376e9aac5789b",
+      "runtime_files": {
+        "shirudo_adapter/action_gate.py": "45a1c085f3d1cdc0d65b96ff4f356269cd157e2f9c87aa7d14ec9c3cbb9a14f3",
+        "shirudo_adapter/authority_audit.py": "1a64d48506a4a85c9adb83dba435bae8d3df315b8bc64af600bf1271a6605c83",
+        "shirudo_adapter/model.py": "d7db42841dc3e2009c93da1be8474938e9dc7f7c8d442f6b715746ebf8c79ad5",
+        "shirudo_adapter/receipt.py": "969d65b0b10632cb4df937a30d9d29bd258c7d81ac4ae6ee325f4f20bca9d7ca",
+        "tests/support.py": "7e623fb86a61710c6c6a396befdee9fb17a3baa8129ffd90b328124f7537ce48",
+        "tests/test_action_gate.py": "76a087564e8190200b4b540cbf4d6cd6e499830feef5a6e428d3e076b800d8ee"
+      },
+      "tree": "1e3c9124fab0582fcb19532dc94f1756d3b35e7c",
+      "working_tree_clean": true
+    },
+    "wolftrap": {
+      "head": "dc14b92bb18f40eb7750f1e099402d37438cc603",
+      "runtime_files": {
+        "qualification/authority_gate_assurance/cross_repo.py": "af1dc56f600f5f7c367956f86aba1bcb73b069515a56b5cdd4a830ec2abbeedf",
+        "src/wolftrap/agent_scan.py": "af51f10f2315afac803081d968700974abe2a3d6ea40ea161153b96777f4ca31",
+        "src/wolftrap/authority_assurance.py": "ba8f65aa7c833985600d655a43c6d1ddfb8d46bc8e65ddc0ff9e47d1f24910d5"
+      },
+      "tree": "46533a576554ebccd5a20f1dd4d8f8730280247e",
+      "working_tree_clean": true
+    }
+  },
+  "status": "PASS_BOUNDED_LOCAL",
+  "upstream_evidence": "FABRICATED_SIGNED_TEST_ASSERTIONS"
+}
