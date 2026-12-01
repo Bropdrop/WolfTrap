@@ -1,0 +1,16 @@
+{
+  "all_effect_paths": "NOT_ESTABLISHED",
+  "caller_identity": "NOT_CAPTURED",
+  "current_authorization": false,
+  "gate_instance_id": "a76601181f00980067bf9e0fba6f3a03",
+  "independent_custody": "NOT_ESTABLISHED",
+  "observed_at_ms": 1796148504164,
+  "policy_sha256": "776439f5761886bde210772edc3b2104eb27d65717e1b0621ac7f160e5f8bc93",
+  "production": "BLOCKED",
+  "reason_code": "LOCAL_PREREQUISITES_PASSED",
+  "remaining_audit_events": 16383,
+  "schema": "wolf.authority-gate.readiness.v1",
+  "scope": "LAB_COUNTER_ONLY",
+  "status": "READY_FOR_LAB_REQUEST",
+  "target_id": "synthetic-target-001"
+}
