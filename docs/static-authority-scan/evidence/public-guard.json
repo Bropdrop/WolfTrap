@@ -1,0 +1,22 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "limits": {
+    "report_bytes_per_entry": 16777216,
+    "report_entries": 64,
+    "source_bytes_per_entry": 4194304,
+    "source_bytes_total": 83886080,
+    "source_entries": 4096
+  },
+  "report_entries": 58,
+  "schema": "wolftrap.public-guard.v1",
+  "signals": {},
+  "source_commit": "14aa5d56efaf84fd656064df8ec29283f3f3416c",
+  "source_entries": 217,
+  "source_tree": "13ee5cbe0a9453e1bb7f2b65ed2b647663ee5487",
+  "status": "NO_PATTERN_MATCH",
+  "unknown": {},
+  "workflow_dependencies_checked": true
+}

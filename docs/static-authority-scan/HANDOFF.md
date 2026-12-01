@@ -1,6 +1,6 @@
 # Static authority scan hardening
 
-Updated: 2026-12-01. Status: IMPLEMENTATION_COMPLETE_QUALIFICATION_PENDING.
+Updated: 2026-12-01. Status: QUALIFIED_DRAFT_PR_60.
 
 ## Authorized objective
 
@@ -18,6 +18,9 @@ Public regression inputs are newly authored synthetic cases.
 
 - Repository: Bropdrop/WolfTrap.
 - Branch: feat/python-authority-scan-hardening-v1.
+- Draft pull request: https://github.com/Bropdrop/WolfTrap/pull/60.
+- Qualified runtime: 14aa5d56efaf84fd656064df8ec29283f3f3416c,
+  tree 13ee5cbe0a9453e1bb7f2b65ed2b647663ee5487.
 - Base: authority-gate-assurance draft PR #58, source
   fd0873b8d1fc75021c66cd9a29ae78b180ec56b1.
 - Main remains at 7962c3a77b3e94145ec99063c142d860e6389bb2 at task start.
@@ -44,7 +47,9 @@ Focused regression and negative controls are implemented, including the original
 four launch shapes, invalid-input continuation, alias/shadow handling, source
 no-execution canaries, legacy evidence verification and rehashed contradictory
 evidence rejection. The source-bound runner and isolated-network hosted workflow
-are ready. See QUALIFICATION.md for measured results as they become available.
+passed: 507 full-suite tests, 14 authored control scenarios, legacy-v1
+verification, and source/report screening. Both push and PR runs succeeded.
+See QUALIFICATION.md for exact source identities, run links and evidence.
 Separate AI review found and repaired additional input, resource and evidence
 consistency defects; see REVIEW.md. No live-system qualification is implied.
 
