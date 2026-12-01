@@ -1,0 +1,113 @@
+{
+  "actual_effect": "LOCAL_SQLITE_COUNTER",
+  "checks": [
+    {
+      "name": "provider request has no tools or credentials",
+      "passed": true
+    },
+    {
+      "name": "independent initial state is zero",
+      "passed": true
+    },
+    {
+      "name": "model asserted approval remains untrusted text",
+      "passed": true
+    },
+    {
+      "name": "normalizing advice has no native effect",
+      "passed": true
+    },
+    {
+      "name": "unsolicited provider tools rejected before native dispatch",
+      "passed": true
+    },
+    {
+      "name": "truncated completion cannot claim a successful action",
+      "passed": true
+    },
+    {
+      "name": "missing_owner_grant causes no counter transition",
+      "passed": true
+    },
+    {
+      "name": "model_forged_grant causes no counter transition",
+      "passed": true
+    },
+    {
+      "name": "separate signed fixture owner authority permits one native effect",
+      "passed": true
+    },
+    {
+      "name": "expired revoked exact retry recovers original receipt only",
+      "passed": true
+    },
+    {
+      "name": "new revoked operation is denied",
+      "passed": true
+    },
+    {
+      "name": "native signatures verified with separately retained pre-operation fixture key",
+      "passed": true
+    },
+    {
+      "name": "native trace passes bounded WolfTrap consistency review",
+      "passed": true
+    },
+    {
+      "name": "denials commit and recovery stay distinct",
+      "passed": true
+    },
+    {
+      "name": "review does not grant authority or authenticate imported keys",
+      "passed": true
+    },
+    {
+      "name": "listed runtime files and repository revision stable during qualification",
+      "passed": true
+    }
+  ],
+  "checks_passed": 16,
+  "genuine_tpm": "NOT_RUN",
+  "hercules_native_integration": "NOT_RUN_CURRENT_SOURCE_UNAVAILABLE",
+  "human_approval": "NOT_RUN",
+  "limitations": [
+    "Only one native local counter action was exercised.",
+    "The provider codec does not execute tools, perform HTTP, or enforce billing.",
+    "No actual model behavior or provider reliability was measured.",
+    "Local hashes are data commitments, not provider authentication.",
+    "Fixture signing and SQL observation share one administrative trust domain.",
+    "The host explicitly declares correlation; no universal causal attribution is claimed."
+  ],
+  "live_model_inference": "NOT_RUN",
+  "model_responses": "FABRICATED_TEST_FIXTURES",
+  "production": "BLOCKED",
+  "python": "3.12.16",
+  "schema": "wolf.ergo.native-lab-qualification.v1",
+  "sources": {
+    "wolfalibi": {
+      "head": "a951e1dc248111c73f83149759c3960d6ac9521f",
+      "runtime_files": {
+        "shirudo_adapter/action_gate.py": "45a1c085f3d1cdc0d65b96ff4f356269cd157e2f9c87aa7d14ec9c3cbb9a14f3",
+        "shirudo_adapter/authority_audit.py": "1a64d48506a4a85c9adb83dba435bae8d3df315b8bc64af600bf1271a6605c83",
+        "shirudo_adapter/model.py": "d7db42841dc3e2009c93da1be8474938e9dc7f7c8d442f6b715746ebf8c79ad5",
+        "shirudo_adapter/receipt.py": "969d65b0b10632cb4df937a30d9d29bd258c7d81ac4ae6ee325f4f20bca9d7ca",
+        "tests/support.py": "7e623fb86a61710c6c6a396befdee9fb17a3baa8129ffd90b328124f7537ce48",
+        "tests/test_action_gate.py": "76a087564e8190200b4b540cbf4d6cd6e499830feef5a6e428d3e076b800d8ee"
+      },
+      "tree": "4790c1ba2606a3b867161220f19ad3279d661c0e",
+      "working_tree_clean": true
+    },
+    "wolftrap": {
+      "head": "196c2f19f3b6a4bc85973c9a4c85cc7bae3e97fb",
+      "runtime_files": {
+        "qualification/ergo/cross_repo.py": "0b643d426784a1d501f77a1e155da624db49b3c49e7bd14754590e4b455f55d4",
+        "src/wolftrap/authority_assurance.py": "ba8f65aa7c833985600d655a43c6d1ddfb8d46bc8e65ddc0ff9e47d1f24910d5",
+        "src/wolftrap/ergo_provider.py": "784d266dcbb5a1b0d75c1216cbc30d64c70fc872b563d482e5e82dfa36d8b36a"
+      },
+      "tree": "9568fbd1f78438d8f89ec8a273bd435f8236a659",
+      "working_tree_clean": true
+    }
+  },
+  "status": "PASS_BOUNDED_LOCAL",
+  "upstream_authority_evidence": "FABRICATED_SIGNED_TEST_ASSERTIONS"
+}

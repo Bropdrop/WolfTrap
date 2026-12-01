@@ -13,6 +13,7 @@ the existing no-merge and production-release holds remain.
 
 - Repository: Bropdrop/WolfTrap.
 - New branch: `feat/ergo-governed-provider-v1`.
+- Review: https://github.com/Bropdrop/WolfTrap/pull/59 (draft, unmerged).
 - Base: `research/authority-gate-assurance-v1` at
   `fd0873b8d1fc75021c66cd9a29ae78b180ec56b1` (PR #58).
 - Native WolfAlibi reference, unchanged:
@@ -41,5 +42,8 @@ from transport, billing, credentials and effect authority until each additional
 boundary is implemented and qualified. Do not grant model text the ability to
 construct owner grants, override destinations or invoke commands.
 
-The provider and native-gate tests initially passed locally; final exact-source
-results, review findings and the PR link will be recorded in QUALIFICATION.md.
+The retained full suite passed 429 tests with no failures, errors or skips.
+The new provider/CLI portion contains 21 tests. The native demonstration passed
+16/16 checks from clean sources. Read QUALIFICATION.md for exact revisions,
+fixed review findings and the distinctions from unrun live/provider/production
+work. Hosted provider qualification also passed at the published source commit.

@@ -1,0 +1,19 @@
+{
+  "schema": "wolf.ergo.hosted-qualification-summary.v1",
+  "source_commit": "196c2f19f3b6a4bc85973c9a4c85cc7bae3e97fb",
+  "workflow": "Ergo model boundary qualification",
+  "run_id": 46743579033,
+  "run_url": "https://github.com/Bropdrop/WolfTrap/actions/runs/46743579033",
+  "job_id": 142987032928,
+  "job_name": "offline-boundaries",
+  "conclusion": "success",
+  "verified_steps": [
+    "Check out exact candidate without persisted credentials",
+    "Select Python 3.12",
+    "Test the dependency-free provider in an isolated network namespace",
+    "Retain synthetic qualification evidence"
+  ],
+  "source": "GitHub Actions run and job metadata retrieved 2026-12-01",
+  "native_gate_in_this_hosted_job": "NOT_RUN_SEPARATE_LOCAL_QUALIFICATION",
+  "live_inference": "NOT_RUN"
+}

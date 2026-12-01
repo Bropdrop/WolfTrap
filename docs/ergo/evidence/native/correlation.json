@@ -1,0 +1,9 @@
+{
+  "association": "LAB_CONTROLLER_DECLARATION_ONLY",
+  "current_authorization": false,
+  "model_supplied_authority": false,
+  "operation_id": "a30bc77592400c2483c9ee3962e8a63d",
+  "request_sha256": "f45d98f54f313494a06c96548aa1774577949ba536cef4f3b61bb46cd39d3864",
+  "response_sha256": "8a1b0ef98a1851a43a02d5f498c3ce01ad1343b6b0d9890c401b116595e9a53c",
+  "schema": "wolf.ergo.lab-correlation.v1"
+}

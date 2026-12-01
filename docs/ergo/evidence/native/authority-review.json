@@ -1,0 +1,97 @@
+{
+  "coverage_declaration": true,
+  "coverage_scope": "LOCAL_JOURNAL_ONLY",
+  "event_count": 12,
+  "findings": [],
+  "gaps": [],
+  "input": {
+    "bytes": 14241,
+    "file_alias": "file-eb3ee3f8e93f3025",
+    "limits": {
+      "bytes": 2097152,
+      "events": 1024,
+      "paths": 64
+    },
+    "sha256": "657c6e213c1d6672704fefaf8c4dfea69e05f7a44e6e8e7b49f8fa584169e0b4"
+  },
+  "limitations": [
+    "Only imported declarations and records are reviewed; no live host or hidden path is observed.",
+    "A supplied signature, public key, hash chain or complete flag cannot authenticate its own source.",
+    "Findings describe recorded inconsistencies or declared gaps, not independently proven effects.",
+    "A recorded denial cannot prove that unobserved writes or transfers did not occur.",
+    "A clean bounded review is not authorization, a security certification or production readiness."
+  ],
+  "mode": "trace",
+  "model_used": false,
+  "network_contacted": false,
+  "not_evaluated": [
+    "source authenticity",
+    "signature validity",
+    "independent effect custody",
+    "paths outside this gate",
+    "resource/action plaintext semantics",
+    "delegation scope",
+    "live production behavior"
+  ],
+  "outcomes": [
+    {
+      "absence_of_unobserved_effects_proven": false,
+      "attempt": "attempt-5560047e55b3c872",
+      "attempted": true,
+      "operation": "operation-5014a8b2e3af94af",
+      "outcome": "DENIED_RECORDED",
+      "recorded_effect_count": 0
+    },
+    {
+      "absence_of_unobserved_effects_proven": false,
+      "attempt": "attempt-36a31b1d48eb240e",
+      "attempted": true,
+      "operation": "operation-5014a8b2e3af94af",
+      "outcome": "DENIED_RECORDED",
+      "recorded_effect_count": 0
+    },
+    {
+      "absence_of_unobserved_effects_proven": false,
+      "attempt": "attempt-3b03e85a9ee57d4c",
+      "attempted": true,
+      "operation": "operation-5014a8b2e3af94af",
+      "outcome": "COMMITTED_RECORDED",
+      "recorded_effect_count": 1
+    },
+    {
+      "absence_of_unobserved_effects_proven": false,
+      "attempt": "attempt-34cd3c1603c7d575",
+      "attempted": true,
+      "operation": "operation-5014a8b2e3af94af",
+      "outcome": "RECOVERED_RECORDED",
+      "recorded_effect_count": 0
+    },
+    {
+      "absence_of_unobserved_effects_proven": false,
+      "attempt": "attempt-8ce250b87c0e6ce3",
+      "attempted": true,
+      "operation": "operation-2ff5314d92674244",
+      "outcome": "DENIED_RECORDED",
+      "recorded_effect_count": 0
+    }
+  ],
+  "path_count": 0,
+  "qualification": {
+    "current_authorization": false,
+    "live_intrusion_proven": false,
+    "production_readiness": "NOT_ESTABLISHED",
+    "signature_verification": "NOT_PERFORMED",
+    "source_authentication": "UNVERIFIED_IMPORT",
+    "status": "NO_RECORDED_MISMATCH"
+  },
+  "schema": "wolftrap.authority-assurance-review/v1",
+  "source_modified": false,
+  "summary": {
+    "attempts": 5,
+    "events": 12,
+    "findings": 0,
+    "gaps": 0,
+    "paths": 0
+  },
+  "target_code_executed": false
+}
