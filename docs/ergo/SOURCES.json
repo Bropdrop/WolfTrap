@@ -1,0 +1,22 @@
+{
+  "schema": "wolf.ergo.sources.v1",
+  "verified_date": "2026-12-01",
+  "retrieval": "Official primary-source indexed search results; some direct page opens failed",
+  "model_material_downloaded": false,
+  "upstream_code_copied": false,
+  "upstream_fork_created": false,
+  "license": "Amazon Ergo Open-Weights License; original integration code retains repository license",
+  "sources": [
+    {"url": "https://www.aboutamazon.com/amazon-ergo", "purpose": "Release and standard versus Turbo preview claims"},
+    {"url": "https://huggingface.co/Amazon-FMR/Ergo", "purpose": "Weight variants, architecture and published package sizes"},
+    {"url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html", "purpose": "Exact API example, profile prices and regional limitations"},
+    {"url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-coding-tools.html", "purpose": "Invocable profiles, endpoint and output allowance guidance"},
+    {"url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html", "purpose": "Custom license permissions and conditions"},
+    {"url": "https://www.lmsys.org/blog/2026-12-01-amazon-ergo", "purpose": "Serving support, hardware recipe and DSpark draft distinction"}
+  ],
+  "deferred_assets": [
+    {"repository": "Amazon-FMR/Ergo", "revision": null, "status": "NOT_DOWNLOADED_OR_PINNED"},
+    {"repository": "sgl-project/sglang", "revision": null, "status": "NOT_FORKED_OR_DEPLOYED"}
+  ],
+  "unresolved_source_discrepancy": "AWS and Hugging Face knowledge-cutoff months differ; no cutoff claim used"
+}

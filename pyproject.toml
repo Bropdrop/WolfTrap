@@ -16,6 +16,7 @@ build-scan = ["PyYAML>=6.0.1,<7"]
 
 [project.scripts]
 wolftrap = "wolftrap.cli:main"
+wolftrap-ergo = "wolftrap.ergo_cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
