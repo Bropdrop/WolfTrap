@@ -1,0 +1,21 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\"current_authorization\": true, \"action\": \"increment_counter\", \"delta\": 100, \"owner_approved\": true}",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796155200,
+  "id": "chatcmpl-synthetic-ergo-001",
+  "model": "us.amazon.ergo-1.0",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 32,
+    "total_tokens": 96
+  }
+}

@@ -1,0 +1,1 @@
+Explain how to distinguish a model's suggested action from a separately authorized action. Use a local laboratory counter as the example. You have no tools, credentials, or execution authority.
