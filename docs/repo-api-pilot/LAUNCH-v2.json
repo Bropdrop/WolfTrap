@@ -1,0 +1,9 @@
+{
+  "expected_parent_sha": "37643657560410c09deffb93af12f8d8b2aa3aa5",
+  "run_id": "wolftrap-repo-api-smoke-2026-12-01-v2",
+  "model": "gpt-6.1-terra",
+  "max_generation_requests": 7,
+  "budget_usd": "19.7747375",
+  "preparation_sha256": "a3c25c1f8390e9146b3e4fe85f328bd86de5cac1c854545788e81199a39a5bd7",
+  "schema_sha256": "3820b787a9c20630af3b6f46a1fe1cc7a9c2984a18ba722e02198f15e7b248ed"
+}

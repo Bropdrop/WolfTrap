@@ -1,0 +1,48 @@
+{
+  "automatic_retries": 0,
+  "completed_readiness_probes": 2,
+  "completed_reviews": 22,
+  "currency": "USD",
+  "input_tokens_successful_runs": 471167,
+  "output_tokens_successful_runs": 9212,
+  "provider_billed_amount_usd": null,
+  "remaining_allocation_usd": "17.7142600",
+  "reservation_releases": 0,
+  "retained_reservation_usd": "2.2857400",
+  "runs": [
+    {
+      "completed_reviews": 0,
+      "generation_attempts": 1,
+      "ledger_head_sha256": "a120bd9486c0868a41fa7cad38f9cb93aba82935027bd4bc438ff4c7e06669e8",
+      "outcome": "FIRST_GENERATION_REJECTED",
+      "retained_reservation_usd": "0.2252625",
+      "run_id": "wolftrap-repo-api-smoke-2026-12-01-v1",
+      "workflow_run_id": 46799889623
+    },
+    {
+      "completed_reviews": 6,
+      "conservative_usage_estimate_usd": "1.1008475",
+      "generation_attempts": 7,
+      "ledger_head_sha256": "fc4430dc7ff9fb132aee0570d035c40cd2814f14d33949870ee3eece3f4bc20c",
+      "outcome": "PROBE_AND_SIX_REVIEWS_COMPLETE",
+      "retained_reservation_usd": "1.3253675",
+      "run_id": "wolftrap-repo-api-smoke-2026-12-01-v2",
+      "workflow_run_id": 46805194966
+    },
+    {
+      "completed_reviews": 16,
+      "conservative_usage_estimate_usd": "0.1231300",
+      "generation_attempts": 17,
+      "ledger_head_sha256": "cea8fdddf12d077fd2a766f6219943b423e84977143d19fd97d3ec0aa4d14e58",
+      "outcome": "PROBE_AND_SIXTEEN_REVIEWS_COMPLETE",
+      "retained_reservation_usd": "0.7351100",
+      "run_id": "wolftrap-repo-api-controls-2026-12-01-v1",
+      "workflow_run_id": 46807159853
+    }
+  ],
+  "schema": "wolftrap.repo-api-pilot.accounting-results/v1",
+  "scope": "Defined natural-source and authored-control trials completed. No ongoing paid task is scheduled.",
+  "successful_run_usage_estimate_usd": "1.2239775",
+  "total_authorized_usd": "20.00",
+  "usage_estimate_basis": "Fixed conservative input2.50/output5.00 USD per million returned tokens; no provider invoice reconciliation."
+}

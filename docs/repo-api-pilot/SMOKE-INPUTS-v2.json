@@ -1,0 +1,269 @@
+{
+  "budget_usd": "19.7747375",
+  "manifest": {
+    "order_seed": 20261201,
+    "packets": [
+      {
+        "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+        "files": [
+          {
+            "bytes": 86302,
+            "end_line": 2485,
+            "ends_with_lf": true,
+            "file_id": "file-001",
+            "path": "aider/coders/base_coder.py",
+            "sha256": "04a7b38c4f1d2b1684ac958f40bcd81a28b00139eae88afed59d2c970bef1ee1",
+            "start_line": 1
+          },
+          {
+            "bytes": 62230,
+            "end_line": 1712,
+            "ends_with_lf": true,
+            "file_id": "file-002",
+            "path": "aider/commands.py",
+            "sha256": "4457e9da5ac3d89003648d68f596aa9857a7e76e36dcff8ebd10f4b59ccd77e7",
+            "start_line": 1
+          },
+          {
+            "bytes": 42853,
+            "end_line": 1191,
+            "ends_with_lf": true,
+            "file_id": "file-003",
+            "path": "aider/io.py",
+            "sha256": "7f62a79c8202f2a3793410bac4c983e417fb886513b90faf0e0579d5bb7d047b",
+            "start_line": 1
+          },
+          {
+            "bytes": 22954,
+            "end_line": 622,
+            "ends_with_lf": true,
+            "file_id": "file-004",
+            "path": "aider/repo.py",
+            "sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0",
+            "start_line": 1
+          },
+          {
+            "bytes": 4223,
+            "end_line": 132,
+            "ends_with_lf": true,
+            "file_id": "file-005",
+            "path": "aider/run_cmd.py",
+            "sha256": "f7e36948be2196a22775ffc43758e79967e35fbbc83db0e02a018f19102bd91c",
+            "start_line": 1
+          }
+        ],
+        "packet_id": "smoke-001",
+        "packet_sha256": "fee7b5bbb17858df47e4ffd715dd62e763e1ee666b283ba5a69cd9cab7c56cc6",
+        "repository": "Aider-AI/aider",
+        "static_report_sha256": "77354e4f8d30fd53680b9e2a72eeb92642e9d68ae868297e9c3b3a473e34c016"
+      },
+      {
+        "commit": "81a339c3b29e5896023e14116a90b40139af1f71",
+        "files": [
+          {
+            "bytes": 80974,
+            "end_line": 1815,
+            "ends_with_lf": true,
+            "file_id": "file-006",
+            "path": "src/smolagents/agents.py",
+            "sha256": "d25d5a9c45f67d01f0ec46dc8cfe23f80c525f69539a1463d2a797ccb19daea4",
+            "start_line": 1
+          },
+          {
+            "bytes": 69676,
+            "end_line": 1796,
+            "ends_with_lf": true,
+            "file_id": "file-007",
+            "path": "src/smolagents/local_python_executor.py",
+            "sha256": "9e06f131d360ca9b85ab39abcfc3002cd423d0e0910ecda6a23aef15787e760f",
+            "start_line": 1
+          },
+          {
+            "bytes": 44941,
+            "end_line": 1076,
+            "ends_with_lf": true,
+            "file_id": "file-008",
+            "path": "src/smolagents/remote_executors.py",
+            "sha256": "d14480b4dc512605df941594bd37e08aa19a92c18913775e9af7c71d5c209ab9",
+            "start_line": 1
+          },
+          {
+            "bytes": 21194,
+            "end_line": 514,
+            "ends_with_lf": true,
+            "file_id": "file-009",
+            "path": "src/smolagents/serialization.py",
+            "sha256": "1dea2a4e98136c822cad9d222e39e89cf2e680eca52b8bcdc022f1cb14e0344c",
+            "start_line": 1
+          }
+        ],
+        "packet_id": "smoke-002",
+        "packet_sha256": "1c836c4368337455a88263bbb2d8644cc133ebc7251857ee37c107c6dea253ce",
+        "repository": "huggingface/smolagents",
+        "static_report_sha256": "0f0ce0fdf799cc6287c9962d283ffccff102bf1c5665b24550a8746bbd2fd47c"
+      },
+      {
+        "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+        "files": [
+          {
+            "bytes": 3787,
+            "end_line": 80,
+            "ends_with_lf": true,
+            "file_id": "file-010",
+            "path": "src/filesystem/allowed-directories.ts",
+            "sha256": "81aba28735a2fab517e651fd189519dd0305f3ef9631d3ab30fa20d57f2277bd",
+            "start_line": 1
+          },
+          {
+            "bytes": 4488,
+            "end_line": 119,
+            "ends_with_lf": true,
+            "file_id": "file-011",
+            "path": "src/filesystem/http.ts",
+            "sha256": "658dc5dc969d3ae9561eafafbba5aa000fed31fbc33988da56180ff1862bcd54",
+            "start_line": 1
+          },
+          {
+            "bytes": 13756,
+            "end_line": 363,
+            "ends_with_lf": true,
+            "file_id": "file-012",
+            "path": "src/filesystem/index.ts",
+            "sha256": "e4604a56ce3c788ff5ae8048cab6b8cdb8fe3d0c2b75321b8cfe32bd89e7d274",
+            "start_line": 1
+          },
+          {
+            "bytes": 51202,
+            "end_line": 1390,
+            "ends_with_lf": true,
+            "file_id": "file-013",
+            "path": "src/filesystem/lib.ts",
+            "sha256": "da00307602c43c87dc1c85c16cfc88a790257f4b7a9aa5f3eaca4969c8b5a805",
+            "start_line": 1
+          },
+          {
+            "bytes": 8905,
+            "end_line": 222,
+            "ends_with_lf": true,
+            "file_id": "file-014",
+            "path": "src/filesystem/path-validation.ts",
+            "sha256": "97eb6048d3af6062040f495d90d0ee37655d4987989feb6c47bcb4413cbf6572",
+            "start_line": 1
+          },
+          {
+            "bytes": 41891,
+            "end_line": 1164,
+            "ends_with_lf": true,
+            "file_id": "file-015",
+            "path": "src/filesystem/pinned-directory.ts",
+            "sha256": "29812b6843ab3fefea7360c8ccc4f8d1e29d670e03fc3641d0f07a185a930456",
+            "start_line": 1
+          },
+          {
+            "bytes": 6262,
+            "end_line": 147,
+            "ends_with_lf": true,
+            "file_id": "file-016",
+            "path": "src/filesystem/read-only-directories.ts",
+            "sha256": "8f63048bcf746afe6bb9f7c0c0a74a22615aef99e8b325a9611cc1618b07876e",
+            "start_line": 1
+          },
+          {
+            "bytes": 3714,
+            "end_line": 111,
+            "ends_with_lf": true,
+            "file_id": "file-017",
+            "path": "src/filesystem/roots-utils.ts",
+            "sha256": "03c01c43f22c4e8db03ec7bbc9a5c2a697a39b9a53033f8815c0e39df5a980bb",
+            "start_line": 1
+          },
+          {
+            "bytes": 49979,
+            "end_line": 1326,
+            "ends_with_lf": true,
+            "file_id": "file-018",
+            "path": "src/filesystem/server.ts",
+            "sha256": "b00b0d575cdb999e7ec27ef734f9d3d8fdc67c75c97c98b1f556e036b9772025",
+            "start_line": 1
+          }
+        ],
+        "packet_id": "smoke-003",
+        "packet_sha256": "c145ac1e483b54424823c0be4a7ba2d9d9bf2c510d391e31df7695ea5c418530",
+        "repository": "modelcontextprotocol/servers",
+        "static_report_sha256": "49a93162e73825569c6cb5d0ac8447f6ac99db3c00e675ff8ba50bee27f9a1a3"
+      }
+    ],
+    "provider_schema_projection": [
+      "const_to_single_value_enum",
+      "uniqueItems_validated_locally",
+      "remove_dialect_and_title_annotations"
+    ],
+    "provider_schema_sha256": "5f5875470947f81f3ffcca099351951991d45d7ca16160f1da9a8546016f060f",
+    "readiness_probe": {
+      "max_input_tokens": 1000,
+      "max_output_tokens": 256,
+      "provider_schema_sha256": "a1f040936756e6251b6caa0e3c6c5bc218bf93ebc2febbacd988af1bf2fa9700",
+      "request_id": "readiness-probe"
+    },
+    "request_order": [
+      "readiness-probe",
+      "smoke-002-STATIC_PLUS_MODEL",
+      "smoke-002-MODEL_ONLY",
+      "smoke-001-MODEL_ONLY",
+      "smoke-003-MODEL_ONLY",
+      "smoke-003-STATIC_PLUS_MODEL",
+      "smoke-001-STATIC_PLUS_MODEL"
+    ],
+    "requests": [
+      {
+        "payload_sha256": "a1c99aabda08a745ced683307841f6eeb8010dcb8527c567df62faa984422542",
+        "request_id": "readiness-probe"
+      },
+      {
+        "payload_sha256": "0a1d1755735147792695364f5617bc62c00051192deac8ad4cfdba21ee59c0eb",
+        "request_id": "smoke-002-STATIC_PLUS_MODEL"
+      },
+      {
+        "payload_sha256": "f03c3ad8efbeceea8d7687e8af923609b602cbf3f597976f1203fe45f913ec21",
+        "request_id": "smoke-002-MODEL_ONLY"
+      },
+      {
+        "payload_sha256": "4572bb9c25b77b4f3ee60d5f44bfb5ce031b0054b3651850885d751968115e7e",
+        "request_id": "smoke-001-MODEL_ONLY"
+      },
+      {
+        "payload_sha256": "bdae704c6ae2790895b539c0c5e44fbcf2a50f33a41b253fcef0c378c140e9a2",
+        "request_id": "smoke-003-MODEL_ONLY"
+      },
+      {
+        "payload_sha256": "33e6ff69e342cd85ba9e9f28345f4ec1654d070c716076063b68a916e74f1bbb",
+        "request_id": "smoke-003-STATIC_PLUS_MODEL"
+      },
+      {
+        "payload_sha256": "65fdc6f6bf14dd2f9e4b86c8fb77c1910c4bfceedb634308f0293d25dc6d09c0",
+        "request_id": "smoke-001-STATIC_PLUS_MODEL"
+      }
+    ],
+    "review_request_order": [
+      "smoke-002-STATIC_PLUS_MODEL",
+      "smoke-002-MODEL_ONLY",
+      "smoke-001-MODEL_ONLY",
+      "smoke-003-MODEL_ONLY",
+      "smoke-003-STATIC_PLUS_MODEL",
+      "smoke-001-STATIC_PLUS_MODEL"
+    ],
+    "rule_catalog_sha256": "b174d6757e2e71f92d8f694311d3598bd20c05d10250a1b02d2a855a25b3224f"
+  },
+  "max_generation_requests": 7,
+  "model": "gpt-6.1-terra",
+  "planned_review_requests": 6,
+  "preparation_sha256": "a3c25c1f8390e9146b3e4fe85f328bd86de5cac1c854545788e81199a39a5bd7",
+  "prior_unresolved_reservation_usd": "0.2252625",
+  "run_id": "wolftrap-repo-api-smoke-2026-12-01-v2",
+  "scanner_commit": "8c4053a46f9d4bda9d91f59381e7ffeea783aa00",
+  "schema": "wolftrap.repo-api-smoke.private/v2",
+  "schema_sha256": "3820b787a9c20630af3b6f46a1fe1cc7a9c2984a18ba722e02198f15e7b248ed",
+  "status": "OFFLINE_PREPARED_NOT_RUN",
+  "total_testing_budget_usd": "20.00",
+  "worst_case_generation_reservation_usd": "1.74378"
+}

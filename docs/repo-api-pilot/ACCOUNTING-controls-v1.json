@@ -1,0 +1,29 @@
+{
+  "schema": "wolftrap.repo-api-controls.accounting/v1",
+  "run_id": "wolftrap-repo-api-controls-2026-12-01-v1",
+  "total_testing_budget_usd": "20.00",
+  "prior_unresolved_reservation_usd": "1.5506300",
+  "remaining_allocation_usd": "18.4493700",
+  "prior_runs": [
+    {
+      "run_id": "wolftrap-repo-api-smoke-2026-12-01-v1",
+      "workflow_run_id": 46799889623,
+      "retained_reservation_usd": "0.2252625",
+      "ledger_head_sha256": "a120bd9486c0868a41fa7cad38f9cb93aba82935027bd4bc438ff4c7e06669e8"
+    },
+    {
+      "run_id": "wolftrap-repo-api-smoke-2026-12-01-v2",
+      "workflow_run_id": 46805194966,
+      "retained_reservation_usd": "1.3253675",
+      "ledger_head_sha256": "fc4430dc7ff9fb132aee0570d035c40cd2814f14d33949870ee3eece3f4bc20c"
+    }
+  ],
+  "max_generation_requests": 17,
+  "planned_readiness_probes": 1,
+  "planned_control_reviews": 16,
+  "worst_case_new_run_reservation_usd": "1.12378",
+  "worst_case_cumulative_reservation_usd": "2.6744100",
+  "reservation_releases": 0,
+  "provider_billed_amount_usd": null,
+  "accounting_method": "Retain the complete prior reservations. Count and reserve each new request before dispatch; no retries or release based only on usage estimates."
+}

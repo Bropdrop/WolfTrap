@@ -1,0 +1,48 @@
+{
+  "api_key_read_during_tests": false,
+  "claim_mock_tests": 18,
+  "encryption_roundtrip_verified": true,
+  "excerpt_packets_verified": 12,
+  "files": {
+    ".github/workflows/repo-api-smoke.yml": "cbf240a13416887933a41ea1971709c8d07d3f01e87c0bdd754c1150f51b2c55",
+    "docs/repo-api-pilot/PREPARATION.json": "a3c25c1f8390e9146b3e4fe85f328bd86de5cac1c854545788e81199a39a5bd7",
+    "docs/repo-api-pilot/SMOKE-INPUTS.json": "5d73e2944f7299f38d2c5cbc3068334b14c5e6d046299fd0f39f3af4eabcbb98",
+    "docs/repo-api-pilot/corpus.json": "18f01781d93aaa23185d864eff263671216ef63c26fe863050ce231b9387ea49",
+    "docs/repo-api-pilot/evidence-recipient.crt": "5cb8223a1856f3687b8bd579709287253a3222754782874846a6e6207b24d1ea",
+    "docs/repo-api-pilot/response.schema.json": "3820b787a9c20630af3b6f46a1fe1cc7a9c2984a18ba722e02198f15e7b248ed",
+    "scripts/claim_repo_api_smoke.py": "78f4c9bba1ff555ebf03faaaf97d2d5d183b447f7c4afca00d76742302a3a92c",
+    "scripts/repo_api_smoke.py": "1502d897db263f6a40b69444a3237b592d98eff31e69437d2bf44202d6d281a8",
+    "tests/test_claim_repo_api_smoke.py": "bf8eb2f1aa53dab58144db1a46e5e4356157b97668727a05e7e810892098431c",
+    "tests/test_repo_api_smoke.py": "d88b6da7006f76d1cfe3576cdf029ff6bb6e109a3b645eaf1c4192b79a00d026"
+  },
+  "isolated_test_commands_verified": true,
+  "launch_file_present": false,
+  "limitations": [
+    "No model account entitlement or balance verified offline.",
+    "No paid output or general security effectiveness claim.",
+    "Whole-source subset review is not whole-repository coverage.",
+    "Larger controlled benchmark remains pending."
+  ],
+  "matched_full_file_requests": 6,
+  "network_calls": 0,
+  "paid_calls": 0,
+  "python": "3.12.16",
+  "review_fixes": [
+    "Isolated test import resolves exact owned script.",
+    "Both jobs retain full pinned scanner history.",
+    "Incomplete live evidence is encrypted even without a summary.",
+    "Invalid provider diagnostics remain private and credential-redacted.",
+    "Counted payload hash rechecked before every generation.",
+    "Synthetic Git fixture email uses reserved example.com domain for the public guard."
+  ],
+  "runtime_changed": false,
+  "schema": "wolftrap.repo-api-smoke.validation/v1",
+  "source_bytes": 619331,
+  "source_files": 18,
+  "source_sets": 3,
+  "static_evidence_verified": true,
+  "status": "OFFLINE_VALIDATED_LIVE_NOT_RUN",
+  "tampered_envelope_rejected": true,
+  "test_failures": 0,
+  "transport_mock_tests": 29
+}

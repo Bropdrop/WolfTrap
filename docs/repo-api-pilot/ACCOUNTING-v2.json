@@ -1,0 +1,25 @@
+{
+  "schema": "wolftrap.repo-api-smoke.accounting/v1",
+  "run_id": "wolftrap-repo-api-smoke-2026-12-01-v2",
+  "total_testing_budget_usd": "20.00",
+  "authorization": "Owner explicitly authorized spending up to USD 20 to test repositories with the system.",
+  "prior_unresolved_reservation_usd": "0.2252625",
+  "remaining_allocation_usd": "19.7747375",
+  "prior_run": {
+    "run_id": "wolftrap-repo-api-smoke-2026-12-01-v1",
+    "workflow_run_id": 46799889623,
+    "workflow_url": "https://github.com/Bropdrop/WolfTrap/actions/runs/46799889623",
+    "launch_commit": "47743f09c08d021d9733caa85c0068f1c055188e",
+    "permanent_claim_ref": "refs/heads/research/api-smoke-claim-2026-12-01-v1",
+    "ledger_head_sha256": "a120bd9486c0868a41fa7cad38f9cb93aba82935027bd4bc438ff4c7e06669e8",
+    "reservation_released": false,
+    "provider_billed_amount_usd": null
+  },
+  "max_generation_requests": 7,
+  "planned_readiness_probes": 1,
+  "planned_repository_reviews": 6,
+  "worst_case_new_run_reservation_usd": "1.74378",
+  "worst_case_cumulative_reservation_usd": "1.9690425",
+  "accounting_method": "Retain each maximum request reservation, including ambiguous charges. No release based only on returned usage estimates.",
+  "provider_billing_guarantee": false
+}

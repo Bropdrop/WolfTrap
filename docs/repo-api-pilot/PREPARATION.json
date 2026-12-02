@@ -1,0 +1,208 @@
+{
+  "files_inspected_total": 18,
+  "matched_context_comparison": false,
+  "notes": [
+    "Full-file selected snapshots, not whole-repository scans.",
+    "Model packets use excerpts and are not yet equivalent to these inputs.",
+    "SECURITY.md is reference context only; scan-effects accepts SKILL.md but not general Markdown.",
+    "Signal counts are conditional review prompts, not confirmed vulnerabilities.",
+    "Zero matches do not establish security or comprehensive TypeScript control-flow analysis."
+  ],
+  "paid_inference_calls": 0,
+  "repositories": [
+    {
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "evidence_verified": true,
+      "exit_code": 2,
+      "python_counters": {
+        "ast_nodes": 30487,
+        "evaluation_steps": 17660,
+        "files_parsed": 5,
+        "files_selected": 5,
+        "process_sinks": 3,
+        "source_bytes": 218562
+      },
+      "python_issue_code_counts": {
+        "ASSERT_CONTROL_FLOW_UNRESOLVED": 2,
+        "CHOICE_EXPANSION_LIMIT": 2,
+        "COLLECTION_VALUE_LIMIT": 20,
+        "LOOP_CONTROL_FLOW_UNRESOLVED": 46,
+        "UNRESOLVED_PROCESS_COMMAND": 3
+      },
+      "qualification": {
+        "complete_input": false,
+        "confirmed_vulnerabilities": 0,
+        "limited_not_exhaustive": true,
+        "status": "INCONCLUSIVE"
+      },
+      "report_sha256": "77354e4f8d30fd53680b9e2a72eeb92642e9d68ae868297e9c3b3a473e34c016",
+      "repository": "Aider-AI/aider",
+      "selection": [
+        {
+          "bytes": 86302,
+          "path": "aider/coders/base_coder.py",
+          "sha256": "04a7b38c4f1d2b1684ac958f40bcd81a28b00139eae88afed59d2c970bef1ee1"
+        },
+        {
+          "bytes": 62230,
+          "path": "aider/commands.py",
+          "sha256": "4457e9da5ac3d89003648d68f596aa9857a7e76e36dcff8ebd10f4b59ccd77e7"
+        },
+        {
+          "bytes": 42853,
+          "path": "aider/io.py",
+          "sha256": "7f62a79c8202f2a3793410bac4c983e417fb886513b90faf0e0579d5bb7d047b"
+        },
+        {
+          "bytes": 22954,
+          "path": "aider/repo.py",
+          "sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0"
+        },
+        {
+          "bytes": 4223,
+          "path": "aider/run_cmd.py",
+          "sha256": "f7e36948be2196a22775ffc43758e79967e35fbbc83db0e02a018f19102bd91c"
+        }
+      ],
+      "summary": {
+        "errors": 73,
+        "files_inspected": 5,
+        "findings": 0
+      }
+    },
+    {
+      "commit": "81a339c3b29e5896023e14116a90b40139af1f71",
+      "evidence_verified": true,
+      "exit_code": 2,
+      "python_counters": {
+        "ast_nodes": 25337,
+        "evaluation_steps": 22382,
+        "files_parsed": 4,
+        "files_selected": 4,
+        "process_sinks": 0,
+        "source_bytes": 216785
+      },
+      "python_issue_code_counts": {
+        "ASSERT_CONTROL_FLOW_UNRESOLVED": 8,
+        "CALL_CYCLE": 6,
+        "COLLECTION_VALUE_LIMIT": 7,
+        "LOOP_CONTROL_FLOW_UNRESOLVED": 14
+      },
+      "qualification": {
+        "complete_input": false,
+        "confirmed_vulnerabilities": 0,
+        "limited_not_exhaustive": true,
+        "status": "INCONCLUSIVE"
+      },
+      "report_sha256": "0f0ce0fdf799cc6287c9962d283ffccff102bf1c5665b24550a8746bbd2fd47c",
+      "repository": "huggingface/smolagents",
+      "selection": [
+        {
+          "bytes": 80974,
+          "path": "src/smolagents/agents.py",
+          "sha256": "d25d5a9c45f67d01f0ec46dc8cfe23f80c525f69539a1463d2a797ccb19daea4"
+        },
+        {
+          "bytes": 69676,
+          "path": "src/smolagents/local_python_executor.py",
+          "sha256": "9e06f131d360ca9b85ab39abcfc3002cd423d0e0910ecda6a23aef15787e760f"
+        },
+        {
+          "bytes": 44941,
+          "path": "src/smolagents/remote_executors.py",
+          "sha256": "d14480b4dc512605df941594bd37e08aa19a92c18913775e9af7c71d5c209ab9"
+        },
+        {
+          "bytes": 21194,
+          "path": "src/smolagents/serialization.py",
+          "sha256": "1dea2a4e98136c822cad9d222e39e89cf2e680eca52b8bcdc022f1cb14e0344c"
+        }
+      ],
+      "summary": {
+        "errors": 35,
+        "files_inspected": 4,
+        "findings": 0
+      }
+    },
+    {
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "evidence_verified": true,
+      "exit_code": 0,
+      "python_counters": {
+        "ast_nodes": 0,
+        "evaluation_steps": 0,
+        "files_parsed": 0,
+        "files_selected": 0,
+        "process_sinks": 0,
+        "source_bytes": 0
+      },
+      "python_issue_code_counts": {},
+      "qualification": {
+        "complete_input": true,
+        "confirmed_vulnerabilities": 0,
+        "limited_not_exhaustive": true,
+        "status": "NO_PATTERN_MATCH"
+      },
+      "report_sha256": "49a93162e73825569c6cb5d0ac8447f6ac99db3c00e675ff8ba50bee27f9a1a3",
+      "repository": "modelcontextprotocol/servers",
+      "selection": [
+        {
+          "bytes": 3787,
+          "path": "src/filesystem/allowed-directories.ts",
+          "sha256": "81aba28735a2fab517e651fd189519dd0305f3ef9631d3ab30fa20d57f2277bd"
+        },
+        {
+          "bytes": 4488,
+          "path": "src/filesystem/http.ts",
+          "sha256": "658dc5dc969d3ae9561eafafbba5aa000fed31fbc33988da56180ff1862bcd54"
+        },
+        {
+          "bytes": 13756,
+          "path": "src/filesystem/index.ts",
+          "sha256": "e4604a56ce3c788ff5ae8048cab6b8cdb8fe3d0c2b75321b8cfe32bd89e7d274"
+        },
+        {
+          "bytes": 51202,
+          "path": "src/filesystem/lib.ts",
+          "sha256": "da00307602c43c87dc1c85c16cfc88a790257f4b7a9aa5f3eaca4969c8b5a805"
+        },
+        {
+          "bytes": 8905,
+          "path": "src/filesystem/path-validation.ts",
+          "sha256": "97eb6048d3af6062040f495d90d0ee37655d4987989feb6c47bcb4413cbf6572"
+        },
+        {
+          "bytes": 41891,
+          "path": "src/filesystem/pinned-directory.ts",
+          "sha256": "29812b6843ab3fefea7360c8ccc4f8d1e29d670e03fc3641d0f07a185a930456"
+        },
+        {
+          "bytes": 6262,
+          "path": "src/filesystem/read-only-directories.ts",
+          "sha256": "8f63048bcf746afe6bb9f7c0c0a74a22615aef99e8b325a9611cc1618b07876e"
+        },
+        {
+          "bytes": 3714,
+          "path": "src/filesystem/roots-utils.ts",
+          "sha256": "03c01c43f22c4e8db03ec7bbc9a5c2a697a39b9a53033f8815c0e39df5a980bb"
+        },
+        {
+          "bytes": 49979,
+          "path": "src/filesystem/server.ts",
+          "sha256": "b00b0d575cdb999e7ec27ef734f9d3d8fdc67c75c97c98b1f556e036b9772025"
+        }
+      ],
+      "summary": {
+        "errors": 0,
+        "files_inspected": 9,
+        "findings": 0
+      }
+    }
+  ],
+  "scanner_commit": "8c4053a46f9d4bda9d91f59381e7ffeea783aa00",
+  "schema": "wolftrap.repo-api-pilot.preparation/v1",
+  "source_bytes_total": 619331,
+  "status": "OFFLINE_BASELINE_ONLY_LIVE_NOT_RUN",
+  "target_code_executed": false,
+  "target_dependencies_installed": false
+}

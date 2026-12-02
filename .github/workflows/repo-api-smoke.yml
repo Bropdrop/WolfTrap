@@ -1,0 +1,181 @@
+name: WolfTrap bounded repository API smoke
+
+on:
+  push:
+    branches: [research/repo-api-pilot-v1]
+    paths: [docs/repo-api-pilot/LAUNCH-v2.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wolftrap-repo-api-smoke-2026-12-01-v2
+  cancel-in-progress: false
+
+jobs:
+  claim:
+    name: Validate and claim the single smoke allowance
+    if: github.run_attempt == 1 && github.event.deleted == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      claim_sha: ${{ steps.claim.outputs.claim_sha }}
+    steps:
+      - name: Check out the launch without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12.16'
+          cache: ''
+      - name: Verify the scanner runtime has not changed
+        run: git diff --exit-code 8c4053a46f9d4bda9d91f59381e7ffeea783aa00 -- src/wolftrap
+      - name: Test launch and transport controls without provider access
+        run: |
+          python -I -m unittest discover -s tests -p 'test_claim_repo_api_smoke.py'
+          python -I -m unittest discover -s tests -p 'test_repo_api_smoke.py'
+      - name: Check the launch without acquiring its claim
+        run: python -I scripts/claim_repo_api_smoke.py --launch docs/repo-api-pilot/LAUNCH-v2.json --check-only
+      - name: Check that the named provider credential is configured
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo 'BLOCKED: OPENAI_API_KEY is not configured.'
+            exit 1
+          fi
+      - name: Atomically acquire the permanent one-use claim
+        id: claim
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -I scripts/claim_repo_api_smoke.py --launch docs/repo-api-pilot/LAUNCH-v2.json
+
+  review:
+    name: Review the three frozen source sets
+    needs: claim
+    if: github.run_attempt == 1 && needs.claim.outputs.claim_sha == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the claimed source without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12.16'
+          cache: ''
+      - name: Fetch pinned public Git objects without checkout or installation
+        shell: bash
+        run: |
+          python -I - <<'PY'
+          import json, os, pathlib, re, subprocess
+          specs = [
+              ('aider', 'Aider-AI/aider', '5dc9490bb35f9729ef2c95d00a19ccd30c26339c'),
+              ('smolagents', 'huggingface/smolagents', '81a339c3b29e5896023e14116a90b40139af1f71'),
+              ('mcp-servers', 'modelcontextprotocol/servers', 'b502fd9fc711de7285977396db3b8a732d1c9f64'),
+          ]
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'wolftrap-pilot-repos'
+          root.mkdir(exist_ok=False)
+          for name, repository, commit in specs:
+              target = root / name
+              subprocess.run(['git', 'init', '--bare', str(target)], check=True)
+              subprocess.run(['git', '-C', str(target), 'remote', 'add', 'origin', 'https://github.com/' + repository + '.git'], check=True)
+              subprocess.run(['git', '-C', str(target), '-c', 'protocol.file.allow=never', 'fetch', '--no-tags', '--depth=1', 'origin', commit], check=True)
+              actual = subprocess.check_output(['git', '-C', str(target), 'rev-parse', commit + '^{commit}'], text=True).strip()
+              if actual != commit:
+                  raise SystemExit('PIN_MISMATCH')
+          print(json.dumps({'repositories_fetched': 3, 'target_execution': False}))
+          PY
+      - name: Validate source packets and planned requests without inference
+        run: >-
+          python -I scripts/repo_api_smoke.py
+          --preparation docs/repo-api-pilot/PREPARATION.json
+          --schema docs/repo-api-pilot/response.schema.json
+          --repositories-dir "$RUNNER_TEMP/wolftrap-pilot-repos"
+          --output-dir "$RUNNER_TEMP/wolftrap-api-smoke-offline"
+      - name: Check readiness then run at most six budgeted reviews
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          WOLFTRAP_SMOKE_CLAIM_SHA: ${{ needs.claim.outputs.claim_sha }}
+        run: >-
+          python -I scripts/repo_api_smoke.py
+          --preparation docs/repo-api-pilot/PREPARATION.json
+          --schema docs/repo-api-pilot/response.schema.json
+          --repositories-dir "$RUNNER_TEMP/wolftrap-pilot-repos"
+          --output-dir "$RUNNER_TEMP/wolftrap-api-smoke-live"
+          --launch docs/repo-api-pilot/LAUNCH-v2.json
+          --live
+      - name: Encrypt detailed review evidence for its owner
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_dir="$RUNNER_TEMP/wolftrap-api-smoke-live"
+          if [ ! -d "$source_dir" ]; then
+            echo 'No live evidence was produced.'
+            exit 0
+          fi
+          publish_dir="$RUNNER_TEMP/wolftrap-api-smoke-publication"
+          mkdir "$publish_dir"
+          tar -C "$source_dir" -czf "$RUNNER_TEMP/wolftrap-api-smoke-private.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm \
+            -in "$RUNNER_TEMP/wolftrap-api-smoke-private.tar.gz" \
+            -out "$publish_dir/private-results.tar.gz.cms" -outform DER \
+            docs/repo-api-pilot/evidence-recipient.crt
+          python -I - <<'PY'
+          import decimal, hashlib, json, os, pathlib, re
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'wolftrap-api-smoke-publication'
+          source = pathlib.Path(os.environ['RUNNER_TEMP']) / 'wolftrap-api-smoke-live'
+          fallback = {'schema': 'wolftrap.repo-api-smoke.summary/v2', 'run_id': 'wolftrap-repo-api-smoke-2026-12-01-v2', 'mode': 'LIVE', 'status': 'INCOMPLETE_EVIDENCE_RETAINED', 'count_requests_attempted': None, 'generation_requests_reserved': None, 'mechanically_valid_responses': None, 'reservation_consumed_usd': None, 'budget_usd': '19.7747375', 'provider_billed_amount_usd': None, 'retry_permitted': False}
+          summary = fallback
+          try:
+              candidate = json.loads((source / 'summary.json').read_bytes())
+              allowed = {'schema', 'run_id', 'mode', 'status', 'reason_code', 'model', 'count_requests_attempted', 'generation_requests_reserved', 'mechanically_valid_responses', 'reservation_consumed_usd', 'budget_usd', 'provider_billed_amount_usd', 'billing_guarantee', 'live_ready', 'target_code_executed', 'confirmed_vulnerabilities', 'claim_support_adjudicated', 'private_report_sha256', 'readiness_probe_status', 'mechanically_valid_review_responses', 'prior_unresolved_reservation_usd', 'total_testing_budget_usd', 'cumulative_reservation_consumed_usd', 'planned_review_requests', 'max_generation_requests'}
+              assert type(candidate) is dict and set(candidate) == allowed
+              for name, value in {'schema': 'wolftrap.repo-api-smoke.summary/v2', 'run_id': 'wolftrap-repo-api-smoke-2026-12-01-v2', 'mode': 'LIVE', 'model': 'gpt-6.1-terra', 'budget_usd': '19.7747375', 'provider_billed_amount_usd': None, 'billing_guarantee': 'NONE_PLANNING_ENVELOPE_ONLY', 'live_ready': False, 'target_code_executed': False, 'confirmed_vulnerabilities': 0, 'claim_support_adjudicated': False, 'prior_unresolved_reservation_usd': '0.2252625', 'total_testing_budget_usd': '20.00', 'planned_review_requests': 6, 'max_generation_requests': 7}.items():
+                  assert type(candidate[name]) is type(value) and candidate[name] == value
+              assert candidate['status'] in ('COMPLETE_SMOKE_ONLY', 'INCONCLUSIVE')
+              assert candidate['reason_code'] is None or (type(candidate['reason_code']) is str and re.fullmatch('[A-Z][A-Z0-9_]{0,100}', candidate['reason_code']))
+              for name in ('count_requests_attempted', 'generation_requests_reserved', 'mechanically_valid_responses'):
+                  assert type(candidate[name]) is int and 0 <= candidate[name] <= 7
+              assert candidate['mechanically_valid_responses'] <= candidate['generation_requests_reserved']
+              assert candidate['readiness_probe_status'] in ('NOT_RUN', 'PASSED', 'INCONCLUSIVE')
+              assert type(candidate['mechanically_valid_review_responses']) is int and 0 <= candidate['mechanically_valid_review_responses'] <= 6
+              assert candidate['mechanically_valid_responses'] == candidate['mechanically_valid_review_responses'] + (candidate['readiness_probe_status'] == 'PASSED')
+              assert type(candidate['reservation_consumed_usd']) is str and re.fullmatch('[0-9]+(?:[.][0-9]+)?', candidate['reservation_consumed_usd'])
+              assert decimal.Decimal('0') <= decimal.Decimal(candidate['reservation_consumed_usd']) <= decimal.Decimal('19.7747375')
+              assert type(candidate['cumulative_reservation_consumed_usd']) is str and re.fullmatch('[0-9]+(?:[.][0-9]+)?', candidate['cumulative_reservation_consumed_usd'])
+              assert decimal.Decimal(candidate['cumulative_reservation_consumed_usd']) == decimal.Decimal('0.2252625') + decimal.Decimal(candidate['reservation_consumed_usd'])
+              assert decimal.Decimal(candidate['cumulative_reservation_consumed_usd']) <= decimal.Decimal('20.00')
+              assert type(candidate['private_report_sha256']) is str and re.fullmatch('[0-9a-f]{64}', candidate['private_report_sha256'])
+              assert hashlib.sha256((source / 'private-report.json').read_bytes()).hexdigest() == candidate['private_report_sha256']
+              summary = candidate
+          except Exception:
+              pass
+          (root / 'summary.json').write_text(json.dumps(summary, sort_keys=True, indent=2) + '\n')
+          files = {}
+          for name in ('private-results.tar.gz.cms', 'summary.json'):
+              raw = (root / name).read_bytes()
+              files[name] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+          (root / 'delivery.json').write_text(json.dumps({'schema': 'wolftrap.repo-api-smoke.delivery/v1', 'commit': os.environ['GITHUB_SHA'], 'run_id': os.environ['GITHUB_RUN_ID'], 'files': files}, indent=2) + '\n')
+          PY
+      - name: Retain encrypted evidence and safe aggregate status
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: wolftrap-repo-api-smoke
+          path: ${{ runner.temp }}/wolftrap-api-smoke-publication
+          if-no-files-found: ignore
+          retention-days: 7
