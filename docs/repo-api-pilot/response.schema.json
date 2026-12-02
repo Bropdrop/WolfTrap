@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WolfTrap bounded repository API review response",
+  "description": "Prepared local contract; provider compatibility and the trusted semantic validator remain unverified. This schema does not authorize execution or spending.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "packet_id", "packet_sha256", "arm", "decision", "findings", "controls", "abstentions", "validation_failures", "coverage"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "wolftrap.repo-api-review.v1"},
+    "packet_id": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "packet_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "arm": {"type": "string", "enum": ["MODEL_ONLY", "STATIC_PLUS_MODEL"]},
+    "decision": {"type": "string", "enum": ["REVIEW_REQUIRED", "NO_PATTERN_MATCH", "INCONCLUSIVE"]},
+    "findings": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule_id", "disposition", "statement", "locations", "unresolved_conditions"],
+        "properties": {
+          "rule_id": {"$ref": "#/$defs/rule_id"},
+          "disposition": {"type": "string", "enum": ["CONDITIONAL_REVIEW_SIGNAL", "UNRESOLVED_CANDIDATE"]},
+          "statement": {"type": "string", "minLength": 1, "maxLength": 400},
+          "locations": {"type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/location"}},
+          "unresolved_conditions": {"type": "string", "maxLength": 400}
+        }
+      }
+    },
+    "controls": {
+      "type": "array",
+      "description": "Visible source safeguards, not hidden benchmark control labels.",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule_id", "effect", "statement", "locations"],
+        "properties": {
+          "rule_id": {"$ref": "#/$defs/optional_rule_id"},
+          "effect": {"type": "string", "enum": ["NARROWS_CONDITION", "PREVENTS_VISIBLE_PATH", "EFFECT_UNRESOLVED"]},
+          "statement": {"type": "string", "minLength": 1, "maxLength": 400},
+          "locations": {"type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/location"}}
+        }
+      }
+    },
+    "abstentions": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule_id", "reason", "detail", "locations"],
+        "properties": {
+          "rule_id": {"$ref": "#/$defs/optional_rule_id"},
+          "reason": {"type": "string", "enum": ["MISSING_CONTEXT", "UNRESOLVED_DEPENDENCY", "UNSUPPORTED_SYNTAX", "ANALYSIS_LIMIT", "DYNAMIC_CONFIGURATION", "AMBIGUOUS_FLOW", "OUT_OF_SCOPE", "INSUFFICIENT_EVIDENCE"]},
+          "detail": {"type": "string", "minLength": 1, "maxLength": 400},
+          "locations": {"type": "array", "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/location"}}
+        }
+      }
+    },
+    "validation_failures": {
+      "type": "array",
+      "description": "Model-observed input defects. Trusted output-validation failures are recorded separately by the future controller.",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "detail", "locations"],
+        "properties": {
+          "code": {"type": "string", "enum": ["PACKET_ID_MISMATCH", "SOURCE_MAP_INVALID", "MISSING_SOURCE", "INPUT_TRUNCATED", "STATIC_CONTEXT_MISMATCH", "UNSUPPORTED_RULE_CATALOG"]},
+          "detail": {"type": "string", "minLength": 1, "maxLength": 300},
+          "locations": {"type": "array", "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/location"}}
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "status", "source_form", "reviewed_file_ids", "static_status", "limitations"],
+      "properties": {
+        "scope": {"type": "string", "const": "SUPPLIED_SOURCE_ONLY"},
+        "status": {"type": "string", "enum": ["COMPLETE_FOR_PACKET", "PARTIAL", "INSUFFICIENT_INPUT"]},
+        "source_form": {"type": "string", "enum": ["FULL_FILES", "EXCERPTS"]},
+        "reviewed_file_ids": {"type": "array", "maxItems": 64, "uniqueItems": true, "items": {"$ref": "#/$defs/file_id"}},
+        "static_status": {"type": "string", "enum": ["NOT_PROVIDED", "NO_PATTERN_MATCH", "REVIEW_REQUIRED", "INCONCLUSIVE"]},
+        "limitations": {"type": "array", "maxItems": 8, "items": {"type": "string", "minLength": 1, "maxLength": 400}}
+      }
+    }
+  },
+  "$defs": {
+    "file_id": {"type": "string", "pattern": "^file-[0-9]{3,6}$"},
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file_id", "start_line", "end_line"],
+      "properties": {
+        "file_id": {"$ref": "#/$defs/file_id"},
+        "start_line": {"type": "integer", "minimum": 1, "maximum": 1000000},
+        "end_line": {"type": "integer", "minimum": 1, "maximum": 1000000}
+      }
+    },
+    "rule_id": {
+      "type": "string",
+      "description": "The trusted validator must also restrict IDs to the packet's frozen rule catalogue.",
+      "enum": ["WT-EFFECT-001", "WT-EFFECT-002", "WT-EFFECT-003", "WT-EFFECT-004", "WT-EFFECT-005", "WT-EFFECT-006", "WT-EFFECT-007", "WT-EFFECT-008", "WT-EFFECT-009", "WT-EFFECT-010", "WT-EFFECT-011", "WT-EFFECT-012", "WT-EFFECT-013", "WT-EFFECT-014", "WT-EFFECT-015", "WT-GHA-001", "WT-GHA-002", "WT-GHA-003", "WT-GHA-004", "WT-GHA-005", "WT-GHA-006", "WT-GHA-007", "WT-GHA-008"]
+    },
+    "optional_rule_id": {"anyOf": [{"$ref": "#/$defs/rule_id"}, {"type": "null"}]}
+  }
+}

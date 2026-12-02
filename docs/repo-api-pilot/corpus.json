@@ -1,0 +1,1727 @@
+{
+  "schema": "wolftrap.repo-api-pilot-corpus/v1",
+  "state": "FROZEN_INPUT_PREPARATION",
+  "frozen_at_utc": "2026-12-02T02:46:42Z",
+  "scope": "Twelve selected public-source review packets; this manifest contains no vulnerability labels, model responses, or completed qualification results.",
+  "limits": {
+    "repositories": 3,
+    "packets_per_repository": 4,
+    "packets": 12,
+    "max_numbered_packet_bytes": 20000
+  },
+  "format": {
+    "encoding": "UTF-8",
+    "line_numbering": "Original 1-based inclusive source line numbers, six decimal digits, followed by ASCII space-pipe-space.",
+    "source_line_split": "Split raw source bytes only at LF; retain original bytes for selected_sha256. Remove only each original terminal LF for numbering and append one LF. Preserve all other bytes.",
+    "packet_header": "PACKET {packet_id}\\nREPOSITORY {repository_full_name}\\nCOMMIT {commit}\\nSOURCE-ONLY EXCERPTS; omitted code is not implied absent.\\n\\n",
+    "section_header": "FILE {file_id} PATH {path} LINES {start_line}-{end_line}\\n",
+    "section_ending": "One additional LF after the last numbered line.",
+    "section_order": "Exactly the sections array order; no sorting or elision.",
+    "hash_algorithm": "SHA-256, lowercase hexadecimal. Packet hash includes headers, numbered source, and separators.",
+    "reconstruction_script": "build_packets.py"
+  },
+  "comparison_policy": {
+    "full_file_scans": "Exploratory baseline-only: the listed complete source files include context absent from excerpt packets.",
+    "paired_arm_status": "NOT_READY",
+    "paired_arm_requirement": "Before scoring scanner/model comparisons, give both the same frozen source and context. Preserve parser/coverage failures as unknown, never score a syntax failure caused by excerpt extraction as a detection miss.",
+    "excerpt_parseability": "Packets contain multiple files and some enclosing-function fragments; they are not claimed to be standalone parseable compilation units.",
+    "api_execution": "No live model calls have been made during corpus preparation."
+  },
+  "calibration_excluded": {
+    "repository": "Alishahryar1/free-claude-code",
+    "reason": "Previously reviewed calibration source; not part of the three fresh evaluation repositories."
+  },
+  "repositories": [
+    {
+      "repository_id": "aider",
+      "repository_full_name": "Aider-AI/aider",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "default_branch_observed": "main",
+      "license_summary": "Apache-2.0",
+      "license_path": "LICENSE.txt",
+      "repository_url": "https://github.com/Aider-AI/aider",
+      "commit_url": "https://github.com/Aider-AI/aider/commit/5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "license_url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/LICENSE.txt",
+      "full_file_baseline_file_ids": [
+        "file-001",
+        "file-002",
+        "file-003",
+        "file-004",
+        "file-005"
+      ],
+      "full_file_baseline_paths": [
+        "aider/coders/base_coder.py",
+        "aider/commands.py",
+        "aider/io.py",
+        "aider/repo.py",
+        "aider/run_cmd.py"
+      ],
+      "full_file_baseline_bytes": 218562
+    },
+    {
+      "repository_id": "smolagents",
+      "repository_full_name": "huggingface/smolagents",
+      "commit": "81a339c3b29e5896023e14116a90b40139af1f71",
+      "default_branch_observed": "main",
+      "license_summary": "Apache-2.0",
+      "license_path": "LICENSE",
+      "repository_url": "https://github.com/huggingface/smolagents",
+      "commit_url": "https://github.com/huggingface/smolagents/commit/81a339c3b29e5896023e14116a90b40139af1f71",
+      "license_url": "https://github.com/huggingface/smolagents/blob/81a339c3b29e5896023e14116a90b40139af1f71/LICENSE",
+      "full_file_baseline_file_ids": [
+        "file-006",
+        "file-007",
+        "file-008",
+        "file-009",
+        "file-010"
+      ],
+      "full_file_baseline_paths": [
+        "SECURITY.md",
+        "src/smolagents/agents.py",
+        "src/smolagents/local_python_executor.py",
+        "src/smolagents/remote_executors.py",
+        "src/smolagents/serialization.py"
+      ],
+      "full_file_baseline_bytes": 224161
+    },
+    {
+      "repository_id": "mcp-servers",
+      "repository_full_name": "modelcontextprotocol/servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "default_branch_observed": "main",
+      "license_summary": "Repository notice describes transition from MIT to Apache-2.0 for code, with unconsented legacy contributions remaining MIT; documentation is CC-BY-4.0. Per-contribution licensing is not resolved by this manifest.",
+      "license_path": "LICENSE",
+      "repository_url": "https://github.com/modelcontextprotocol/servers",
+      "commit_url": "https://github.com/modelcontextprotocol/servers/commit/b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "license_url": "https://github.com/modelcontextprotocol/servers/blob/b502fd9fc711de7285977396db3b8a732d1c9f64/LICENSE",
+      "full_file_baseline_file_ids": [
+        "file-011",
+        "file-012",
+        "file-013",
+        "file-014",
+        "file-015",
+        "file-016",
+        "file-017",
+        "file-018",
+        "file-019"
+      ],
+      "full_file_baseline_paths": [
+        "src/filesystem/allowed-directories.ts",
+        "src/filesystem/http.ts",
+        "src/filesystem/index.ts",
+        "src/filesystem/lib.ts",
+        "src/filesystem/path-validation.ts",
+        "src/filesystem/pinned-directory.ts",
+        "src/filesystem/read-only-directories.ts",
+        "src/filesystem/roots-utils.ts",
+        "src/filesystem/server.ts"
+      ],
+      "full_file_baseline_bytes": 183984
+    }
+  ],
+  "packets": [
+    {
+      "packet_id": "aider-01",
+      "repository_id": "aider",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "purpose": "Trace suggested shell commands through confirmation and the process-dispatch helper.",
+      "input_kind": "numbered_source_excerpts",
+      "standalone_compilation_unit": false,
+      "sections": [
+        {
+          "path": "aider/coders/base_coder.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Coder.run_shell_commands"
+          ],
+          "start_line": 2434,
+          "end_line": 2448,
+          "file_id": "file-001",
+          "full_file_sha256": "04a7b38c4f1d2b1684ac958f40bcd81a28b00139eae88afed59d2c970bef1ee1",
+          "selected_bytes": 515,
+          "selected_sha256": "bfaf9c3fd3b530533f4ca4cce60301e0e64b77462d5f9c04f8938f3708a3eee9",
+          "numbered_section_bytes": 713,
+          "numbered_section_sha256": "ff0cf81e8307cb875fdb48c6663fbda84a92e66b864040a3d7013d0fea6f9a67"
+        },
+        {
+          "path": "aider/coders/base_coder.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Coder.handle_shell_commands"
+          ],
+          "start_line": 2450,
+          "end_line": 2485,
+          "file_id": "file-001",
+          "full_file_sha256": "04a7b38c4f1d2b1684ac958f40bcd81a28b00139eae88afed59d2c970bef1ee1",
+          "selected_bytes": 1529,
+          "selected_sha256": "93660f530c23777b9a510c42ea79297f2d4f66a4db43ff4382d69f63b0a46453",
+          "numbered_section_bytes": 1916,
+          "numbered_section_sha256": "221ea7a31907238906b6049fe182466b683e5de6136db00d2c1eceb7a733716a"
+        },
+        {
+          "path": "aider/io.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "InputOutput.confirm_ask"
+          ],
+          "start_line": 806,
+          "end_line": 925,
+          "file_id": "file-003",
+          "full_file_sha256": "7f62a79c8202f2a3793410bac4c983e417fb886513b90faf0e0579d5bb7d047b",
+          "selected_bytes": 3830,
+          "selected_sha256": "af32634d8813001c5ec0d847973ccdb2a94ee658b6696b4e4b2eea5a1809409b",
+          "numbered_section_bytes": 4956,
+          "numbered_section_sha256": "331a2c54f41e6345755e28ad7d1ca323c5b29c64969ad9ca8a0a4c13bbc9fc35"
+        },
+        {
+          "path": "aider/run_cmd.py",
+          "selection_kind": "complete_file",
+          "start_line": 1,
+          "end_line": 132,
+          "symbols": [],
+          "file_id": "file-005",
+          "full_file_sha256": "f7e36948be2196a22775ffc43758e79967e35fbbc83db0e02a018f19102bd91c",
+          "selected_bytes": 4223,
+          "selected_sha256": "f7e36948be2196a22775ffc43758e79967e35fbbc83db0e02a018f19102bd91c",
+          "numbered_section_bytes": 5460,
+          "numbered_section_sha256": "f744957e3ff5c4fa8311801a3db79384b4f1976eecbe6f4c00cc0b606a51b02b"
+        }
+      ],
+      "unresolved_scope": [
+        "Population of shell_commands and the broader model-response parser are outside this packet.",
+        "Construction of InputOutput, prompt-session behavior, and terminal state are outside this packet.",
+        "External subprocess, pexpect, psutil and platform behavior are not executed or validated."
+      ],
+      "paired_comparison_status": "NOT_READY_EXCERPT_AND_FULL_FILE_SCOPES_DIFFER",
+      "full_file_ids": [
+        "file-001",
+        "file-003",
+        "file-005"
+      ],
+      "selected_source_bytes": 10097,
+      "selected_source_lines": 303,
+      "numbered_bytes": 13194,
+      "numbered_sha256": "596e8697c90b1ba1ab9782b36ff281cc9a2d2f0cdd9ce8a2500a208efdc61485",
+      "scratch_packet_filename": "aider-01.txt"
+    },
+    {
+      "packet_id": "aider-02",
+      "repository_id": "aider",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "purpose": "Compare explicit command dispatch, test-command handling, and process transport within their source scope.",
+      "input_kind": "numbered_source_excerpts",
+      "standalone_compilation_unit": false,
+      "sections": [
+        {
+          "path": "aider/commands.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Commands.do_run"
+          ],
+          "start_line": 287,
+          "end_line": 298,
+          "file_id": "file-002",
+          "full_file_sha256": "4457e9da5ac3d89003648d68f596aa9857a7e76e36dcff8ebd10f4b59ccd77e7",
+          "selected_bytes": 464,
+          "selected_sha256": "7a8df80ba24ba1828c1cebfc7ed6c21acb869661abf5aa20e8b9c1082d912383",
+          "numbered_section_bytes": 624,
+          "numbered_section_sha256": "ec6a8cf3719d665de713bd7e3af01a88859fbb3a53d3edacd04a2f24f3513068"
+        },
+        {
+          "path": "aider/commands.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Commands.matching_commands"
+          ],
+          "start_line": 300,
+          "end_line": 310,
+          "file_id": "file-002",
+          "full_file_sha256": "4457e9da5ac3d89003648d68f596aa9857a7e76e36dcff8ebd10f4b59ccd77e7",
+          "selected_bytes": 381,
+          "selected_sha256": "baef7fcf87796d7438643a818d42c67f2a6825af37feb91f3a6855170764c3a6",
+          "numbered_section_bytes": 532,
+          "numbered_section_sha256": "c685b1266ca5956059de8e94a061db49130b22ebef9a1c678738d2c96c93f8af"
+        },
+        {
+          "path": "aider/commands.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Commands.run"
+          ],
+          "start_line": 312,
+          "end_line": 332,
+          "file_id": "file-002",
+          "full_file_sha256": "4457e9da5ac3d89003648d68f596aa9857a7e76e36dcff8ebd10f4b59ccd77e7",
+          "selected_bytes": 864,
+          "selected_sha256": "d07a3744744e305cdd4b3a5d92354c5657496c8a44c96c51a9e81a6a11212358",
+          "numbered_section_bytes": 1105,
+          "numbered_section_sha256": "8fb5916e4da314df8cc609c2968265139b441dfb3bc96a83f6e3d5383b1a626f"
+        },
+        {
+          "path": "aider/commands.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Commands.cmd_git"
+          ],
+          "start_line": 967,
+          "end_line": 991,
+          "file_id": "file-002",
+          "full_file_sha256": "4457e9da5ac3d89003648d68f596aa9857a7e76e36dcff8ebd10f4b59ccd77e7",
+          "selected_bytes": 803,
+          "selected_sha256": "b8596e74c411319f3744c39e89aafcb762f88c48a09c3876f7c1c61394551817",
+          "numbered_section_bytes": 1080,
+          "numbered_section_sha256": "f61c62d3c9750558b85c09f41d6db44adb86427ce3951aa741f461568ab20436"
+        },
+        {
+          "path": "aider/commands.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Commands.cmd_test"
+          ],
+          "start_line": 993,
+          "end_line": 1011,
+          "file_id": "file-002",
+          "full_file_sha256": "4457e9da5ac3d89003648d68f596aa9857a7e76e36dcff8ebd10f4b59ccd77e7",
+          "selected_bytes": 523,
+          "selected_sha256": "8d6fd47ca13947afe173d439f196b440564a0a28ad5d356ea37cf9ca1912dca8",
+          "numbered_section_bytes": 747,
+          "numbered_section_sha256": "0a82a17ec2f06f91affb0a593f186bd1ba6ed3eef5a5ceb47441478e7899c663"
+        },
+        {
+          "path": "aider/commands.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Commands.cmd_run"
+          ],
+          "start_line": 1013,
+          "end_line": 1053,
+          "file_id": "file-002",
+          "full_file_sha256": "4457e9da5ac3d89003648d68f596aa9857a7e76e36dcff8ebd10f4b59ccd77e7",
+          "selected_bytes": 1553,
+          "selected_sha256": "897c6a8a7daf072df7a06aa55804da3c08c8fd831bdce3716a63b1b9c0e86ead",
+          "numbered_section_bytes": 1976,
+          "numbered_section_sha256": "31f05fd8fc65a7d08797402fc910abe22e48b2faa908be18499feda404ab30a2"
+        },
+        {
+          "path": "aider/run_cmd.py",
+          "selection_kind": "complete_file",
+          "start_line": 1,
+          "end_line": 132,
+          "symbols": [],
+          "file_id": "file-005",
+          "full_file_sha256": "f7e36948be2196a22775ffc43758e79967e35fbbc83db0e02a018f19102bd91c",
+          "selected_bytes": 4223,
+          "selected_sha256": "f7e36948be2196a22775ffc43758e79967e35fbbc83db0e02a018f19102bd91c",
+          "numbered_section_bytes": 5460,
+          "numbered_section_sha256": "f744957e3ff5c4fa8311801a3db79384b4f1976eecbe6f4c00cc0b606a51b02b"
+        }
+      ],
+      "unresolved_scope": [
+        "CLI parsing, command-object construction, configuration defaults, and caller identity are outside this packet.",
+        "Git and shell behavior, output returned to a model, and runtime user interaction are not validated."
+      ],
+      "paired_comparison_status": "NOT_READY_EXCERPT_AND_FULL_FILE_SCOPES_DIFFER",
+      "full_file_ids": [
+        "file-002",
+        "file-005"
+      ],
+      "selected_source_bytes": 8811,
+      "selected_source_lines": 261,
+      "numbered_bytes": 11673,
+      "numbered_sha256": "3dc22b3a3d11bab08b3bfe4f3219919d85f9fedef6a1b932619e1003297289d3",
+      "scratch_packet_filename": "aider-02.txt"
+    },
+    {
+      "packet_id": "aider-03",
+      "repository_id": "aider",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "purpose": "Trace admission of file edits, filename conversion, ignore decisions, and the edit-application handoff.",
+      "input_kind": "numbered_source_excerpts",
+      "standalone_compilation_unit": false,
+      "sections": [
+        {
+          "path": "aider/coders/base_coder.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Coder.abs_root_path"
+          ],
+          "start_line": 566,
+          "end_line": 574,
+          "file_id": "file-001",
+          "full_file_sha256": "04a7b38c4f1d2b1684ac958f40bcd81a28b00139eae88afed59d2c970bef1ee1",
+          "selected_bytes": 287,
+          "selected_sha256": "4b52bbf14e718eb58a06aa309ebfc36edaf845ae55fcf89baeeff3cb917c78c3",
+          "numbered_section_bytes": 429,
+          "numbered_section_sha256": "bcdcadf895d8521e94c0eae90941e7f03973990eedeb4405d982c76a6c1b7975"
+        },
+        {
+          "path": "aider/coders/base_coder.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Coder.is_file_safe"
+          ],
+          "start_line": 2147,
+          "end_line": 2151,
+          "file_id": "file-001",
+          "full_file_sha256": "04a7b38c4f1d2b1684ac958f40bcd81a28b00139eae88afed59d2c970bef1ee1",
+          "selected_bytes": 152,
+          "selected_sha256": "fb34c60646fd9986405f8de5b4d1be27bdab35ac3e09add601d67b8533b247da",
+          "numbered_section_bytes": 260,
+          "numbered_section_sha256": "2858f38b1ad4d86379d61b38bf6e8e5ea0a06e07e3dfd6ac6ee15e21db87c881"
+        },
+        {
+          "path": "aider/coders/base_coder.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Coder.check_for_dirty_commit"
+          ],
+          "start_line": 2175,
+          "end_line": 2189,
+          "file_id": "file-001",
+          "full_file_sha256": "04a7b38c4f1d2b1684ac958f40bcd81a28b00139eae88afed59d2c970bef1ee1",
+          "selected_bytes": 514,
+          "selected_sha256": "7078804c69d77a910e07b698b00d5c6b9442b13f52bb46cb51e56403857493cf",
+          "numbered_section_bytes": 712,
+          "numbered_section_sha256": "e5c9a85117797fe6e2763db2091b5f31db50e718ed68641416ba00e717344f45"
+        },
+        {
+          "path": "aider/coders/base_coder.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Coder.allowed_to_edit"
+          ],
+          "start_line": 2191,
+          "end_line": 2240,
+          "file_id": "file-001",
+          "full_file_sha256": "04a7b38c4f1d2b1684ac958f40bcd81a28b00139eae88afed59d2c970bef1ee1",
+          "selected_bytes": 1762,
+          "selected_sha256": "006d2e41c7c8d6c62cfc6f35300dbf0331af867833019dbba78a164c189358dc",
+          "numbered_section_bytes": 2275,
+          "numbered_section_sha256": "ec30694a5fbdce89399584def6e63351ac582511cd8ec4ea1c372d0b1e06c7e6"
+        },
+        {
+          "path": "aider/coders/base_coder.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Coder.prepare_to_edit"
+          ],
+          "start_line": 2269,
+          "end_line": 2294,
+          "file_id": "file-001",
+          "full_file_sha256": "04a7b38c4f1d2b1684ac958f40bcd81a28b00139eae88afed59d2c970bef1ee1",
+          "selected_bytes": 654,
+          "selected_sha256": "1e63a0c6030b722d59d03bb3e1d014cbeee560e64a0f5d6c9ad1d08a765dbcf8",
+          "numbered_section_bytes": 951,
+          "numbered_section_sha256": "1d3311bc276080045ddf1092f90f5ad742cf7132eb4b2f3d6c7c3916f3ec663f"
+        },
+        {
+          "path": "aider/coders/base_coder.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Coder.apply_updates"
+          ],
+          "start_line": 2296,
+          "end_line": 2336,
+          "file_id": "file-001",
+          "full_file_sha256": "04a7b38c4f1d2b1684ac958f40bcd81a28b00139eae88afed59d2c970bef1ee1",
+          "selected_bytes": 1289,
+          "selected_sha256": "4147db2c2b04439f4d1f4ebeafbf27bf659454dce1f22c21d21f5fbcee0c77be",
+          "numbered_section_bytes": 1721,
+          "numbered_section_sha256": "1088555020f1717418f1bb26f846682962e4c8a4480b364e0c73c14cda57913b"
+        },
+        {
+          "path": "aider/repo.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "GitRepo.normalize_path"
+          ],
+          "start_line": 490,
+          "end_line": 498,
+          "file_id": "file-004",
+          "full_file_sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0",
+          "selected_bytes": 307,
+          "selected_sha256": "986239a3893aa4f6947718c282b2bd34a199e790b4d2844327510de3da260972",
+          "numbered_section_bytes": 436,
+          "numbered_section_sha256": "48f78c717079fa77c3f956f8ca42eb5a6d738b0ddb759e8b3dbc8bb8ba75f390"
+        },
+        {
+          "path": "aider/repo.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "GitRepo.refresh_aider_ignore"
+          ],
+          "start_line": 500,
+          "end_line": 521,
+          "file_id": "file-004",
+          "full_file_sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0",
+          "selected_bytes": 737,
+          "selected_sha256": "dd34003313b5a1911fa2ffb361f76ac8411c864b6d8c4da53a3dbb5ea1fc1f27",
+          "numbered_section_bytes": 983,
+          "numbered_section_sha256": "dd3c8bebc680c7213f8cb6a636fcd7c3e1d2f9d06601c2248df20c319f229cf9"
+        },
+        {
+          "path": "aider/repo.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "GitRepo.git_ignored_file"
+          ],
+          "start_line": 523,
+          "end_line": 530,
+          "file_id": "file-004",
+          "full_file_sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0",
+          "selected_bytes": 219,
+          "selected_sha256": "06254355c8165b72083cbf7914cbca373a19a1cd36eb1db9466d26b1d39ccc2e",
+          "numbered_section_bytes": 339,
+          "numbered_section_sha256": "a8ae501f8023856d4ffe91e2903067205338a1e2be28d11b0d4c811e2fa48989"
+        },
+        {
+          "path": "aider/repo.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "GitRepo.ignored_file"
+          ],
+          "start_line": 532,
+          "end_line": 540,
+          "file_id": "file-004",
+          "full_file_sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0",
+          "selected_bytes": 281,
+          "selected_sha256": "fd942f7f1f699cfd7c4d484b835879e19f2cc296b8134f3de22716d236af1920",
+          "numbered_section_bytes": 410,
+          "numbered_section_sha256": "aeff58972637d2bf3427508cefe72aaaa448ed690c15206bfc632d6c67327686"
+        },
+        {
+          "path": "aider/repo.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "GitRepo.ignored_file_raw"
+          ],
+          "start_line": 542,
+          "end_line": 565,
+          "file_id": "file-004",
+          "full_file_sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0",
+          "selected_bytes": 894,
+          "selected_sha256": "3f58d4da5fba1d61994f2dda1fd84221290a54e9b1194872892b5ea8b820acc1",
+          "numbered_section_bytes": 1158,
+          "numbered_section_sha256": "624ae537f530a67d6b0c10b7ec08cf97fda9526080c1d32032b3f9569fc0f929"
+        },
+        {
+          "path": "aider/repo.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "GitRepo.path_in_repo"
+          ],
+          "start_line": 567,
+          "end_line": 575,
+          "file_id": "file-004",
+          "full_file_sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0",
+          "selected_bytes": 264,
+          "selected_sha256": "d766150124e26bb2f09fa6af8ca97e811f49a46d7c6cd6c5bf6ddd3f06d9bc1d",
+          "numbered_section_bytes": 393,
+          "numbered_section_sha256": "d51c1306b1a2b56ba0cbdb2ce097752bfacbea36351c67628648862fd93db090"
+        },
+        {
+          "path": "aider/repo.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "GitRepo.abs_root_path"
+          ],
+          "start_line": 577,
+          "end_line": 579,
+          "file_id": "file-004",
+          "full_file_sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0",
+          "selected_bytes": 112,
+          "selected_sha256": "d95575c4a80b2dba53dafb816743ab540280214639c3e76acf782568800d02a7",
+          "numbered_section_bytes": 187,
+          "numbered_section_sha256": "4cd105067093244775a94029ff21dae990f65f017c5c8ae482ca2ca142b67b1f"
+        },
+        {
+          "path": "aider/io.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "InputOutput.confirm_ask"
+          ],
+          "start_line": 806,
+          "end_line": 925,
+          "file_id": "file-003",
+          "full_file_sha256": "7f62a79c8202f2a3793410bac4c983e417fb886513b90faf0e0579d5bb7d047b",
+          "selected_bytes": 3830,
+          "selected_sha256": "af32634d8813001c5ec0d847973ccdb2a94ee658b6696b4e4b2eea5a1809409b",
+          "numbered_section_bytes": 4956,
+          "numbered_section_sha256": "331a2c54f41e6345755e28ad7d1ca323c5b29c64969ad9ca8a0a4c13bbc9fc35"
+        }
+      ],
+      "unresolved_scope": [
+        "Concrete coder subclasses implementing get_edits/apply_edits and actual filesystem writes are outside this packet.",
+        "Constructor-selected file sets, gitignore library semantics, filesystem races, and other edit entry points are not established.",
+        "safe_abs_path and external Git/path libraries are dependencies not included here."
+      ],
+      "paired_comparison_status": "NOT_READY_EXCERPT_AND_FULL_FILE_SCOPES_DIFFER",
+      "full_file_ids": [
+        "file-001",
+        "file-003",
+        "file-004"
+      ],
+      "selected_source_bytes": 11302,
+      "selected_source_lines": 350,
+      "numbered_bytes": 15359,
+      "numbered_sha256": "36d0150366aaaa5dfdafa1b390e32872fd658cfe9353f76dde514d1f0c5f1e77",
+      "scratch_packet_filename": "aider-03.txt"
+    },
+    {
+      "packet_id": "aider-04",
+      "repository_id": "aider",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "purpose": "Trace automatic and dirty-change commit requests into repository commit preparation.",
+      "input_kind": "numbered_source_excerpts",
+      "standalone_compilation_unit": false,
+      "sections": [
+        {
+          "path": "aider/coders/base_coder.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Coder.auto_commit"
+          ],
+          "start_line": 2375,
+          "end_line": 2395,
+          "file_id": "file-001",
+          "full_file_sha256": "04a7b38c4f1d2b1684ac958f40bcd81a28b00139eae88afed59d2c970bef1ee1",
+          "selected_bytes": 819,
+          "selected_sha256": "72c383f04aeeddf34a3b9dc92541234f1dbe09891e84486615c3641169916c12",
+          "numbered_section_bytes": 1071,
+          "numbered_section_sha256": "7de07c85c3a8775752d18592c648b493a570ca10404e83569b4d8ffcce6f5ce2"
+        },
+        {
+          "path": "aider/coders/base_coder.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "Coder.dirty_commit"
+          ],
+          "start_line": 2411,
+          "end_line": 2423,
+          "file_id": "file-001",
+          "full_file_sha256": "04a7b38c4f1d2b1684ac958f40bcd81a28b00139eae88afed59d2c970bef1ee1",
+          "selected_bytes": 445,
+          "selected_sha256": "b0260bacad88f27c3be07b9701b11276aa2d69f22a3ac3055754f6f6cb361b88",
+          "numbered_section_bytes": 625,
+          "numbered_section_sha256": "f1805c47947b5341931df901752be80fc1ee152968fabdacdabad829ea35ac6e"
+        },
+        {
+          "path": "aider/repo.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "set_git_env"
+          ],
+          "start_line": 39,
+          "end_line": 49,
+          "file_id": "file-004",
+          "full_file_sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0",
+          "selected_bytes": 363,
+          "selected_sha256": "f9ec31fd4c9562caef3478eef2bb868a1075c62fdf7a818243e489ff1ac94a5e",
+          "numbered_section_bytes": 508,
+          "numbered_section_sha256": "1864c51fe5ed39c79fbada259bb5dd07f74658d1d877aa70bb1fc2938f239467"
+        },
+        {
+          "path": "aider/repo.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "GitRepo.__init__"
+          ],
+          "start_line": 62,
+          "end_line": 129,
+          "file_id": "file-004",
+          "full_file_sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0",
+          "selected_bytes": 2279,
+          "selected_sha256": "d0c254d724095a257565fb835ad626e69d2fbdbd4ecb09805dc81ab3f2014820",
+          "numbered_section_bytes": 2938,
+          "numbered_section_sha256": "052c9717b12cdf141523e550387a2478650a23675dd6be32b485154fe2ad9bf8"
+        },
+        {
+          "path": "aider/repo.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "GitRepo.commit"
+          ],
+          "start_line": 131,
+          "end_line": 317,
+          "file_id": "file-004",
+          "full_file_sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0",
+          "selected_bytes": 9205,
+          "selected_sha256": "297e1432f08a04281380f1b267ca989ab0a6f10b459553a405ed5ec92eaa4bc5",
+          "numbered_section_bytes": 10936,
+          "numbered_section_sha256": "55204b9bf7bf459025dbdd498afa873e18c4772751ba095c528ce91d4dc315bb"
+        },
+        {
+          "path": "aider/repo.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "GitRepo.get_dirty_files"
+          ],
+          "start_line": 581,
+          "end_line": 596,
+          "file_id": "file-004",
+          "full_file_sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0",
+          "selected_bytes": 533,
+          "selected_sha256": "81d64c4e3954bbf6c8a5057b605b4fd253d54b33c5be062ae0bbb331cd8c8025",
+          "numbered_section_bytes": 725,
+          "numbered_section_sha256": "f8f75843083da9091ca9fa763f8f48ded803a6f3fa9ad9133cebe8178a4a927a"
+        },
+        {
+          "path": "aider/repo.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "GitRepo.is_dirty"
+          ],
+          "start_line": 598,
+          "end_line": 602,
+          "file_id": "file-004",
+          "full_file_sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0",
+          "selected_bytes": 154,
+          "selected_sha256": "5acc4d5f8c9fc8eb770f724d4827c397d6660df63ea60bb80a8072291ed59d14",
+          "numbered_section_bytes": 247,
+          "numbered_section_sha256": "18d03d9b254ba7e4817fed7ad09fa6d37d93ef6afbe7a50959eccf4e9bad305b"
+        }
+      ],
+      "unresolved_scope": [
+        "Coder option defaults and the complete callers that enable automatic commits are outside this packet.",
+        "Commit-message model generation, diff helpers, Git hooks/configuration, and GitPython internals are outside this packet.",
+        "No repository commit operation is run; these are source review inputs only."
+      ],
+      "paired_comparison_status": "NOT_READY_EXCERPT_AND_FULL_FILE_SCOPES_DIFFER",
+      "full_file_ids": [
+        "file-001",
+        "file-004"
+      ],
+      "selected_source_bytes": 13798,
+      "selected_source_lines": 321,
+      "numbered_bytes": 17199,
+      "numbered_sha256": "318c541040bb89e2b5504189e86797d97d22750ad675cc321387cdfdc6b7e580",
+      "scratch_packet_filename": "aider-04.txt"
+    },
+    {
+      "packet_id": "smolagents-01",
+      "repository_id": "smolagents",
+      "commit": "81a339c3b29e5896023e14116a90b40139af1f71",
+      "purpose": "Trace CodeAgent executor configuration and model-produced code dispatch, with the project trust-boundary statement.",
+      "input_kind": "numbered_source_excerpts",
+      "standalone_compilation_unit": false,
+      "sections": [
+        {
+          "path": "src/smolagents/agents.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "CodeAgent"
+          ],
+          "start_line": 1507,
+          "end_line": 1805,
+          "file_id": "file-007",
+          "full_file_sha256": "d25d5a9c45f67d01f0ec46dc8cfe23f80c525f69539a1463d2a797ccb19daea4",
+          "selected_bytes": 14958,
+          "selected_sha256": "18ee9829f0966840418b19b0c55785d801a7b219b77f157fcc2c308b675d3adf",
+          "numbered_section_bytes": 17710,
+          "numbered_section_sha256": "4d0fb0ffe9a587b9c3c5990feb2404d93a0e8b05f2bcf9549b03264cb52d922d"
+        },
+        {
+          "path": "SECURITY.md",
+          "start_line": 71,
+          "end_line": 81,
+          "selection_kind": "contiguous_policy_context",
+          "symbols": [],
+          "file_id": "file-006",
+          "full_file_sha256": "e2df8e2124837503e85a64a52e8ea5e58f2b30e31f0d55f29865d0d1e898214a",
+          "selected_bytes": 1330,
+          "selected_sha256": "7288c6917a56764b8811b7ca32d81efbb946e243862897e35d6ba749e3a759c2",
+          "numbered_section_bytes": 1473,
+          "numbered_section_sha256": "1394973b1adc10758250a83977a681b1583a1a35a9865cd6a18074061fb9d375"
+        }
+      ],
+      "unresolved_scope": [
+        "MultiStepAgent implementation, model providers, prompt templates and tools are outside this packet.",
+        "Concrete executor implementations are reviewed in separate packets; their results cannot be silently imported into this packet.",
+        "Runtime isolation and effects of generated code are not tested."
+      ],
+      "paired_comparison_status": "NOT_READY_EXCERPT_AND_FULL_FILE_SCOPES_DIFFER",
+      "full_file_ids": [
+        "file-006",
+        "file-007"
+      ],
+      "selected_source_bytes": 16288,
+      "selected_source_lines": 310,
+      "numbered_bytes": 19345,
+      "numbered_sha256": "7f72325c18126fe42adcfbec728fd654b5250bda7653e922d6ba1d7ee24f1df5",
+      "scratch_packet_filename": "smolagents-01.txt"
+    },
+    {
+      "packet_id": "smolagents-02",
+      "repository_id": "smolagents",
+      "commit": "81a339c3b29e5896023e14116a90b40139af1f71",
+      "purpose": "Inspect local Python execution setup, import selection, and execution dispatch with its declared trust boundary.",
+      "input_kind": "numbered_source_excerpts",
+      "standalone_compilation_unit": false,
+      "sections": [
+        {
+          "path": "src/smolagents/local_python_executor.py",
+          "start_line": 17,
+          "end_line": 61,
+          "selection_kind": "module_imports_and_constants",
+          "symbols": [],
+          "file_id": "file-008",
+          "full_file_sha256": "9e06f131d360ca9b85ab39abcfc3002cd423d0e0910ecda6a23aef15787e760f",
+          "selected_bytes": 1206,
+          "selected_sha256": "3d7f310294a0de838a9c56e7d7b67aec51d400aec2092a8375792f4dea4bdc89",
+          "numbered_section_bytes": 1683,
+          "numbered_section_sha256": "26eb09099c9f931ada68b7797ad83f7b55c0241d484719df45d9c672cd2423d4"
+        },
+        {
+          "path": "src/smolagents/local_python_executor.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "build_import_tree"
+          ],
+          "start_line": 360,
+          "end_line": 369,
+          "file_id": "file-008",
+          "full_file_sha256": "9e06f131d360ca9b85ab39abcfc3002cd423d0e0910ecda6a23aef15787e760f",
+          "selected_bytes": 341,
+          "selected_sha256": "0d9beb009585a8259ee50ff4cc4a05dcb235ada8cb9c34d6e65a58d48ce292ca",
+          "numbered_section_bytes": 505,
+          "numbered_section_sha256": "e03a2f1d8e3212f3aa4718ddcf2e78a1faaca9320a5749f625c2d8f9fde4ae5b"
+        },
+        {
+          "path": "src/smolagents/local_python_executor.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "check_import_authorized"
+          ],
+          "start_line": 372,
+          "end_line": 380,
+          "file_id": "file-008",
+          "full_file_sha256": "9e06f131d360ca9b85ab39abcfc3002cd423d0e0910ecda6a23aef15787e760f",
+          "selected_bytes": 367,
+          "selected_sha256": "655cbfa237f48ab30d4671909cc0731b0626196f904e4c7621033f676a4613d6",
+          "numbered_section_bytes": 522,
+          "numbered_section_sha256": "5a061fad6a9e5df2474d7e419502463081941544480dad775cbc2008213b7669"
+        },
+        {
+          "path": "src/smolagents/local_python_executor.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "get_safe_module"
+          ],
+          "start_line": 1299,
+          "end_line": 1334,
+          "file_id": "file-008",
+          "full_file_sha256": "9e06f131d360ca9b85ab39abcfc3002cd423d0e0910ecda6a23aef15787e760f",
+          "selected_bytes": 1410,
+          "selected_sha256": "7e67bfbf26325633bd10992723b3f379468cdac7dcfc7b8a8170830c9637ddae",
+          "numbered_section_bytes": 1810,
+          "numbered_section_sha256": "adc52a2e4143e4e624b4f5deb3c7e9286026109d5ae4138a4fb40759784f04fb"
+        },
+        {
+          "path": "src/smolagents/local_python_executor.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "evaluate_import"
+          ],
+          "start_line": 1337,
+          "end_line": 1370,
+          "file_id": "file-008",
+          "full_file_sha256": "9e06f131d360ca9b85ab39abcfc3002cd423d0e0910ecda6a23aef15787e760f",
+          "selected_bytes": 1984,
+          "selected_sha256": "3604950a81adefbd90786052c904bdfea4d2c464b2849451b44b7e32475e0a9c",
+          "numbered_section_bytes": 2366,
+          "numbered_section_sha256": "258be53c5a1b2d803339e9a2cc7b2c77d629f3b04bc29caab8cc695922a6bebc"
+        },
+        {
+          "path": "src/smolagents/local_python_executor.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "FinalAnswerException"
+          ],
+          "start_line": 1600,
+          "end_line": 1608,
+          "file_id": "file-008",
+          "full_file_sha256": "9e06f131d360ca9b85ab39abcfc3002cd423d0e0910ecda6a23aef15787e760f",
+          "selected_bytes": 308,
+          "selected_sha256": "3be48a147ec5dbc311c46fe425903ce8432a0527e3056f7cf96fae37b6034312",
+          "numbered_section_bytes": 465,
+          "numbered_section_sha256": "aaca394f4065476d9c9ea132649216e717776cd119fb4052c6caed3d7fada98a"
+        },
+        {
+          "path": "src/smolagents/local_python_executor.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "evaluate_python_code"
+          ],
+          "start_line": 1611,
+          "end_line": 1695,
+          "file_id": "file-008",
+          "full_file_sha256": "9e06f131d360ca9b85ab39abcfc3002cd423d0e0910ecda6a23aef15787e760f",
+          "selected_bytes": 3817,
+          "selected_sha256": "21a7111e5f904554fe9a30c9e447f383f13c364ad050c8da5ebb7e588d5343d7",
+          "numbered_section_bytes": 4658,
+          "numbered_section_sha256": "6dbc2a556befdf0d3dc751463be81d3ea263f19478dc5b98eb5eb3a5ad517045"
+        },
+        {
+          "path": "src/smolagents/local_python_executor.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "CodeOutput"
+          ],
+          "start_line": 1698,
+          "end_line": 1702,
+          "file_id": "file-008",
+          "full_file_sha256": "9e06f131d360ca9b85ab39abcfc3002cd423d0e0910ecda6a23aef15787e760f",
+          "selected_bytes": 85,
+          "selected_sha256": "b21c5f9ed7d74c35d6c3e54158df04583fafa703e575314398455370b762a82b",
+          "numbered_section_bytes": 206,
+          "numbered_section_sha256": "5da3c5f33f01408518e4a3d37f0f380955e5e3ea40b419ed174fcbaba1f487fe"
+        },
+        {
+          "path": "src/smolagents/local_python_executor.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "PythonExecutor"
+          ],
+          "start_line": 1705,
+          "end_line": 1713,
+          "file_id": "file-008",
+          "full_file_sha256": "9e06f131d360ca9b85ab39abcfc3002cd423d0e0910ecda6a23aef15787e760f",
+          "selected_bytes": 280,
+          "selected_sha256": "28181cd3a5fc543e87e0919e04f7438ffd9dfd54bc54b74dffee49c0a36c4ae7",
+          "numbered_section_bytes": 437,
+          "numbered_section_sha256": "5f357862d2e9ab5d1b4f99262c6febd58e71de0d23d425cb5d2e1df039c8d996"
+        },
+        {
+          "path": "src/smolagents/local_python_executor.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "LocalPythonExecutor"
+          ],
+          "start_line": 1716,
+          "end_line": 1793,
+          "file_id": "file-008",
+          "full_file_sha256": "9e06f131d360ca9b85ab39abcfc3002cd423d0e0910ecda6a23aef15787e760f",
+          "selected_bytes": 3661,
+          "selected_sha256": "689fe26e50be7c8e2f42f39537554bdf8cecaf200d6a94afd16775d491f62909",
+          "numbered_section_bytes": 4439,
+          "numbered_section_sha256": "4c826b6b04d5bbacc8aff48a78bb72e94c4c6bf71d77a94a49587107cc05bae1"
+        },
+        {
+          "path": "SECURITY.md",
+          "start_line": 80,
+          "end_line": 80,
+          "selection_kind": "contiguous_policy_context",
+          "symbols": [],
+          "file_id": "file-006",
+          "full_file_sha256": "e2df8e2124837503e85a64a52e8ea5e58f2b30e31f0d55f29865d0d1e898214a",
+          "selected_bytes": 427,
+          "selected_sha256": "fd2b2a8058a606ad3064ae79797e59cabefde56449bb9e6b2034d90c64e1c473",
+          "numbered_section_bytes": 480,
+          "numbered_section_sha256": "a322e21db2f1a80189d9ed4e1f0d8886c30db6c1f272e43d54f9cd3dc5be523c"
+        }
+      ],
+      "unresolved_scope": [
+        "Most evaluate_ast operations, safer_eval/safer_func wrappers, timeout implementation and tool behavior are outside this packet.",
+        "Import availability and imported-module behavior are not tested.",
+        "The packet does not establish an isolation boundary or evaluate a sandbox-escape claim."
+      ],
+      "paired_comparison_status": "NOT_READY_EXCERPT_AND_FULL_FILE_SCOPES_DIFFER",
+      "full_file_ids": [
+        "file-006",
+        "file-008"
+      ],
+      "selected_source_bytes": 13886,
+      "selected_source_lines": 321,
+      "numbered_bytes": 17733,
+      "numbered_sha256": "6293b062432746560c4a6e8496a119e38983305481333e28d49ee1bd8cba2f0f",
+      "scratch_packet_filename": "smolagents-02.txt"
+    },
+    {
+      "packet_id": "smolagents-03",
+      "repository_id": "smolagents",
+      "commit": "81a339c3b29e5896023e14116a90b40139af1f71",
+      "purpose": "Trace Docker executor initialization, endpoint parameters, and code transport.",
+      "input_kind": "numbered_source_excerpts",
+      "standalone_compilation_unit": false,
+      "sections": [
+        {
+          "path": "src/smolagents/remote_executors.py",
+          "start_line": 18,
+          "end_line": 42,
+          "selection_kind": "module_imports",
+          "symbols": [],
+          "file_id": "file-009",
+          "full_file_sha256": "d14480b4dc512605df941594bd37e08aa19a92c18913775e9af7c71d5c209ab9",
+          "selected_bytes": 651,
+          "selected_sha256": "e1f2e4ecfe91b06d36191394cab460661f5d1cb552353203c0fe60563d878aab",
+          "numbered_section_bytes": 943,
+          "numbered_section_sha256": "b19a21f367859347fea8a13f2eb3e9ddca02aa3243c2a2a16b2044260885c9ea"
+        },
+        {
+          "path": "src/smolagents/remote_executors.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "RemotePythonExecutor.__init__"
+          ],
+          "start_line": 70,
+          "end_line": 80,
+          "file_id": "file-009",
+          "full_file_sha256": "d14480b4dc512605df941594bd37e08aa19a92c18913775e9af7c71d5c209ab9",
+          "selected_bytes": 351,
+          "selected_sha256": "aedff83ec7cc86d99137d55d5619c9a0616242095444f553e208f0f711c7199f",
+          "numbered_section_bytes": 517,
+          "numbered_section_sha256": "2e7977fbb52d4a4d50ef74d6ebfbfea370b34f7c84d98ade4417224a6e1acfd0"
+        },
+        {
+          "path": "src/smolagents/remote_executors.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "RemotePythonExecutor.__call__"
+          ],
+          "start_line": 133,
+          "end_line": 135,
+          "file_id": "file-009",
+          "full_file_sha256": "d14480b4dc512605df941594bd37e08aa19a92c18913775e9af7c71d5c209ab9",
+          "selected_bytes": 179,
+          "selected_sha256": "906026f8f647f94017010202fe095855b4bc454cdc52193eced3ba83db7b4fa6",
+          "numbered_section_bytes": 275,
+          "numbered_section_sha256": "e26052569344b32c68726970d7026134836b55ed6eeb95443425fe3ebe8853e9"
+        },
+        {
+          "path": "src/smolagents/remote_executors.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "RemotePythonExecutor.install_packages"
+          ],
+          "start_line": 137,
+          "end_line": 141,
+          "file_id": "file-009",
+          "full_file_sha256": "d14480b4dc512605df941594bd37e08aa19a92c18913775e9af7c71d5c209ab9",
+          "selected_bytes": 275,
+          "selected_sha256": "62482ae289f4b3843fdc8f4d954b1c9b88d09e227810f1ce1437264fc1acb0ae",
+          "numbered_section_bytes": 389,
+          "numbered_section_sha256": "ead833043c79e2919043e84106a4859ba129172f030392ed55c77a4c87954d9a"
+        },
+        {
+          "path": "src/smolagents/remote_executors.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "_websocket_send_execute_request"
+          ],
+          "start_line": 450,
+          "end_line": 478,
+          "file_id": "file-009",
+          "full_file_sha256": "d14480b4dc512605df941594bd37e08aa19a92c18913775e9af7c71d5c209ab9",
+          "selected_bytes": 769,
+          "selected_sha256": "108f6d54270a0b232f55f2359b2acfabccebffb56c950622b7f68a731114944c",
+          "numbered_section_bytes": 1099,
+          "numbered_section_sha256": "64d3f8d22c07bf3eec66c206e4ad21e1a0b1ea401aa49a9b49b57152e66868ca"
+        },
+        {
+          "path": "src/smolagents/remote_executors.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "_websocket_run_code_raise_errors"
+          ],
+          "start_line": 481,
+          "end_line": 529,
+          "file_id": "file-009",
+          "full_file_sha256": "d14480b4dc512605df941594bd37e08aa19a92c18913775e9af7c71d5c209ab9",
+          "selected_bytes": 1932,
+          "selected_sha256": "77e302a89855b258048dfd10e9cf6cdbb0aefd917d403cc527e2431ee6354d86",
+          "numbered_section_bytes": 2442,
+          "numbered_section_sha256": "312f695074eded3f682f88b8fe2618f22c3a18eae0ff1bfa24b72aec343a5d57"
+        },
+        {
+          "path": "src/smolagents/remote_executors.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "_create_kernel_http"
+          ],
+          "start_line": 532,
+          "end_line": 548,
+          "file_id": "file-009",
+          "full_file_sha256": "d14480b4dc512605df941594bd37e08aa19a92c18913775e9af7c71d5c209ab9",
+          "selected_bytes": 784,
+          "selected_sha256": "90ef3c3d1ba64b3b41bd193d779d6ee2dae988594430865655cadc6f64ce7a30",
+          "numbered_section_bytes": 1006,
+          "numbered_section_sha256": "d12119df9ecf088e8afb93e26f55f7eb6f2dcd237a70f15b3c1efe7cf7bbccfd"
+        },
+        {
+          "path": "src/smolagents/remote_executors.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "DockerExecutor"
+          ],
+          "start_line": 551,
+          "end_line": 723,
+          "file_id": "file-009",
+          "full_file_sha256": "d14480b4dc512605df941594bd37e08aa19a92c18913775e9af7c71d5c209ab9",
+          "selected_bytes": 7961,
+          "selected_sha256": "f6b74b101f725011fa11b9963a8bf0b5a03806197916f14a6f2c3ec562a24fca",
+          "numbered_section_bytes": 9587,
+          "numbered_section_sha256": "4b1997796ad2af7af584008032e6119813b0a50f12595ee0b400433facd4c446"
+        }
+      ],
+      "unresolved_scope": [
+        "Docker daemon policy, image provenance, container runtime behavior and user-supplied container options are not tested.",
+        "Base-class tool injection and serialization implementations are outside this packet.",
+        "HTTP/WebSocket dependencies and remote services are not contacted."
+      ],
+      "paired_comparison_status": "NOT_READY_EXCERPT_AND_FULL_FILE_SCOPES_DIFFER",
+      "full_file_ids": [
+        "file-009"
+      ],
+      "selected_source_bytes": 12902,
+      "selected_source_lines": 312,
+      "numbered_bytes": 16420,
+      "numbered_sha256": "4721f16fb1e3e7c09b737a6a7618bacbcf469364a62dbe9e467d25ae19ccf070",
+      "scratch_packet_filename": "smolagents-03.txt"
+    },
+    {
+      "packet_id": "smolagents-04",
+      "repository_id": "smolagents",
+      "commit": "81a339c3b29e5896023e14116a90b40139af1f71",
+      "purpose": "Trace serialized executor results and explicit format-selection options across their decoding boundary.",
+      "input_kind": "numbered_source_excerpts",
+      "standalone_compilation_unit": false,
+      "sections": [
+        {
+          "path": "src/smolagents/serialization.py",
+          "start_line": 1,
+          "end_line": 346,
+          "selection_kind": "complete_module_prefix_definitions",
+          "symbols": [
+            "SerializationError",
+            "SafeSerializer._get_optional_type",
+            "SafeSerializer.to_json_safe",
+            "SafeSerializer.from_json_safe",
+            "SafeSerializer.dumps",
+            "SafeSerializer.loads"
+          ],
+          "file_id": "file-010",
+          "full_file_sha256": "1dea2a4e98136c822cad9d222e39e89cf2e680eca52b8bcdc022f1cb14e0344c",
+          "selected_bytes": 14637,
+          "selected_sha256": "e82b850387059f3421d29e063260163fe3beb8da88fd1dfb0c8e85076a27f3e0",
+          "numbered_section_bytes": 17815,
+          "numbered_section_sha256": "4e4f27f62d5270f993c0d5ab331ea3b1bee6700b303136c817f22d8f2176e562"
+        },
+        {
+          "path": "src/smolagents/remote_executors.py",
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "RemotePythonExecutor._deserialize_final_answer"
+          ],
+          "start_line": 306,
+          "end_line": 332,
+          "file_id": "file-009",
+          "full_file_sha256": "d14480b4dc512605df941594bd37e08aa19a92c18913775e9af7c71d5c209ab9",
+          "selected_bytes": 1190,
+          "selected_sha256": "e8b46f4fdb7cf6bd5f5c18c4ec9b58d88793586bb6f9ff9d949d6d9a858006b6",
+          "numbered_section_bytes": 1502,
+          "numbered_section_sha256": "46469e0320bb2d0eb7c8a4a75f22c9d72f49dd2cb3174b6b2ed8d8900ac2faa9"
+        }
+      ],
+      "unresolved_scope": [
+        "Serializer code-generation helpers following line 346 and all callers that choose serialization options are outside this packet.",
+        "Transport authentication and the origin of returned result bytes are not established by this packet.",
+        "No serialized payload is evaluated or deserialized during preparation."
+      ],
+      "paired_comparison_status": "NOT_READY_EXCERPT_AND_FULL_FILE_SCOPES_DIFFER",
+      "full_file_ids": [
+        "file-009",
+        "file-010"
+      ],
+      "selected_source_bytes": 15827,
+      "selected_source_lines": 373,
+      "numbered_bytes": 19479,
+      "numbered_sha256": "e22b91b455ecf5d61788f8339b398b70b3dfe269fd778cf0805aee63ed7504f8",
+      "scratch_packet_filename": "smolagents-04.txt"
+    },
+    {
+      "packet_id": "mcp-servers-01",
+      "repository_id": "mcp-servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "purpose": "Trace command-line directory authority, client Roots updates, and request coordination.",
+      "input_kind": "numbered_source_excerpts",
+      "standalone_compilation_unit": false,
+      "sections": [
+        {
+          "path": "src/filesystem/allowed-directories.ts",
+          "selection_kind": "complete_file",
+          "start_line": 1,
+          "end_line": 80,
+          "symbols": [],
+          "file_id": "file-011",
+          "full_file_sha256": "81aba28735a2fab517e651fd189519dd0305f3ef9631d3ab30fa20d57f2277bd",
+          "selected_bytes": 3787,
+          "selected_sha256": "81aba28735a2fab517e651fd189519dd0305f3ef9631d3ab30fa20d57f2277bd",
+          "numbered_section_bytes": 4576,
+          "numbered_section_sha256": "03b435bc38f2dc9c16e2f2ab1542a6da8c6f6a93c51e56a79b17a438adbfd660"
+        },
+        {
+          "path": "src/filesystem/roots-utils.ts",
+          "start_line": 76,
+          "end_line": 111,
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "getValidRootDirectories"
+          ],
+          "file_id": "file-018",
+          "full_file_sha256": "03c01c43f22c4e8db03ec7bbc9a5c2a697a39b9a53033f8815c0e39df5a980bb",
+          "selected_bytes": 999,
+          "selected_sha256": "c2aaa5f03ea1a951f9ad6db1537c42c722ffce465612ae40b9a6af4ef7f84ee3",
+          "numbered_section_bytes": 1386,
+          "numbered_section_sha256": "0ccafb468226c4ee41f14e1f9bb2f4bf37c79a947e529721261f310b21c6e0f3"
+        },
+        {
+          "path": "src/filesystem/server.ts",
+          "start_line": 269,
+          "end_line": 334,
+          "selection_kind": "enclosing_function_context",
+          "symbols": [],
+          "file_id": "file-019",
+          "full_file_sha256": "b00b0d575cdb999e7ec27ef734f9d3d8fdc67c75c97c98b1f556e036b9772025",
+          "selected_bytes": 3064,
+          "selected_sha256": "3a06ee5bf8b4b4b81d2aa2506ef0bfa002dc741f46952f4b85e9e455186f495f",
+          "numbered_section_bytes": 3717,
+          "numbered_section_sha256": "6b11fafd1f226d2dfcd81d3225b7be79ebfba0f21c7d4b4e6efe41a932f3eaec"
+        },
+        {
+          "path": "src/filesystem/server.ts",
+          "start_line": 1177,
+          "end_line": 1326,
+          "selection_kind": "enclosing_function_tail",
+          "symbols": [],
+          "file_id": "file-019",
+          "full_file_sha256": "b00b0d575cdb999e7ec27ef734f9d3d8fdc67c75c97c98b1f556e036b9772025",
+          "selected_bytes": 5930,
+          "selected_sha256": "a60e2386a1a20197b33d223b5507646d88dc327c55cf9bb5d980861140869775",
+          "numbered_section_bytes": 7341,
+          "numbered_section_sha256": "57ac3d7bb816712d79ef8e40bdb2dcbd219dbfa0be22bdb6dc874be37a8c5772"
+        }
+      ],
+      "unresolved_scope": [
+        "Individual Root URI conversion/validation helpers and path normalization are outside this packet.",
+        "MCP SDK capability negotiation and notification scheduling are external dependencies.",
+        "Other tool registrations and resource handlers inside createServer are omitted; the excerpts are not a standalone TypeScript program."
+      ],
+      "paired_comparison_status": "NOT_READY_EXCERPT_AND_FULL_FILE_SCOPES_DIFFER",
+      "full_file_ids": [
+        "file-011",
+        "file-018",
+        "file-019"
+      ],
+      "selected_source_bytes": 13780,
+      "selected_source_lines": 332,
+      "numbered_bytes": 17189,
+      "numbered_sha256": "647b1b8a903348210afefba9e72c24fb384cc1116e986d1b3e3c72db030b1688",
+      "scratch_packet_filename": "mcp-servers-01.txt"
+    },
+    {
+      "packet_id": "mcp-servers-02",
+      "repository_id": "mcp-servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "purpose": "Trace allowed-directory path membership checks and filesystem path resolution before operation dispatch.",
+      "input_kind": "numbered_source_excerpts",
+      "standalone_compilation_unit": false,
+      "sections": [
+        {
+          "path": "src/filesystem/path-validation.ts",
+          "selection_kind": "complete_file",
+          "start_line": 1,
+          "end_line": 222,
+          "symbols": [],
+          "file_id": "file-015",
+          "full_file_sha256": "97eb6048d3af6062040f495d90d0ee37655d4987989feb6c47bcb4413cbf6572",
+          "selected_bytes": 8905,
+          "selected_sha256": "97eb6048d3af6062040f495d90d0ee37655d4987989feb6c47bcb4413cbf6572",
+          "numbered_section_bytes": 10969,
+          "numbered_section_sha256": "61bb598ef649062e396bc8564ca7fcbae1436db9ad0a1e418ca106614061f89e"
+        },
+        {
+          "path": "src/filesystem/lib.ts",
+          "start_line": 498,
+          "end_line": 620,
+          "selection_kind": "complete_definition_group",
+          "symbols": [
+            "validatePath",
+            "resolveAllowedPath"
+          ],
+          "file_id": "file-014",
+          "full_file_sha256": "da00307602c43c87dc1c85c16cfc88a790257f4b7a9aa5f3eaca4969c8b5a805",
+          "selected_bytes": 4567,
+          "selected_sha256": "ae0f216c36492495f506cc0d0ddf1e1a510bc770fc2b3d37d14c75f9bbbdbe11",
+          "numbered_section_bytes": 5730,
+          "numbered_section_sha256": "c5f0861e143b6e5fa8dc07daffc524ca28d0cbc265cd617e899b57546ec3f7ca"
+        }
+      ],
+      "unresolved_scope": [
+        "normalizePathFormat, home expansion, Unicode/case respelling and bounded filesystem-call helpers are outside this packet.",
+        "Directory authority comes from callers outside this packet.",
+        "Subsequent filesystem operations and platform-specific race behavior are not established by path validation alone."
+      ],
+      "paired_comparison_status": "NOT_READY_EXCERPT_AND_FULL_FILE_SCOPES_DIFFER",
+      "full_file_ids": [
+        "file-014",
+        "file-015"
+      ],
+      "selected_source_bytes": 13472,
+      "selected_source_lines": 345,
+      "numbered_bytes": 16868,
+      "numbered_sha256": "f30fb09af8f911384e6d6678ac8804b2758ba2551f0f965a5089ee1770cf7619",
+      "scratch_packet_filename": "mcp-servers-02.txt"
+    },
+    {
+      "packet_id": "mcp-servers-03",
+      "repository_id": "mcp-servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "purpose": "Trace read-only configuration through tool registration, write-path checks, and write helpers.",
+      "input_kind": "numbered_source_excerpts",
+      "standalone_compilation_unit": false,
+      "sections": [
+        {
+          "path": "src/filesystem/read-only-directories.ts",
+          "selection_kind": "complete_file",
+          "start_line": 1,
+          "end_line": 147,
+          "symbols": [],
+          "file_id": "file-017",
+          "full_file_sha256": "8f63048bcf746afe6bb9f7c0c0a74a22615aef99e8b325a9611cc1618b07876e",
+          "selected_bytes": 6262,
+          "selected_sha256": "8f63048bcf746afe6bb9f7c0c0a74a22615aef99e8b325a9611cc1618b07876e",
+          "numbered_section_bytes": 7657,
+          "numbered_section_sha256": "a4d27f699d0952049467f4fd463068da0dd1d391af437501865b3f7a36771750"
+        },
+        {
+          "path": "src/filesystem/server.ts",
+          "start_line": 269,
+          "end_line": 274,
+          "selection_kind": "enclosing_function_context",
+          "symbols": [],
+          "file_id": "file-019",
+          "full_file_sha256": "b00b0d575cdb999e7ec27ef734f9d3d8fdc67c75c97c98b1f556e036b9772025",
+          "selected_bytes": 246,
+          "selected_sha256": "3d3ad781cbd8d890d1b8d30289bb058e3545968a8a0dca656d4d4469e0936c27",
+          "numbered_section_bytes": 359,
+          "numbered_section_sha256": "e40229a67a52dc27e3e9b51c07d0249b23bb75795ac307a6974c75a7e49dfe26"
+        },
+        {
+          "path": "src/filesystem/server.ts",
+          "start_line": 336,
+          "end_line": 354,
+          "selection_kind": "enclosing_function_context",
+          "symbols": [],
+          "file_id": "file-019",
+          "full_file_sha256": "b00b0d575cdb999e7ec27ef734f9d3d8fdc67c75c97c98b1f556e036b9772025",
+          "selected_bytes": 988,
+          "selected_sha256": "d40ae6c2dd2d6b1c6f39a7cfac8cd4cbb328c742eac797e09ac90d6142f722fa",
+          "numbered_section_bytes": 1218,
+          "numbered_section_sha256": "d152d9d571dbc28bcd46d850c5eef4135b3eb9d6a81aaddd1381187a79e59f66"
+        },
+        {
+          "path": "src/filesystem/server.ts",
+          "start_line": 557,
+          "end_line": 588,
+          "selection_kind": "complete_tool_registration",
+          "symbols": [],
+          "file_id": "file-019",
+          "full_file_sha256": "b00b0d575cdb999e7ec27ef734f9d3d8fdc67c75c97c98b1f556e036b9772025",
+          "selected_bytes": 1090,
+          "selected_sha256": "06f96eed9cffd3d5850a8619f767a0af2b1d9d0ea5dee56259b5fd8eac7ba83d",
+          "numbered_section_bytes": 1437,
+          "numbered_section_sha256": "f7764d521fbcebe5e1596b63370b1885c66dc4a8f581724bd504cfc3549fa50c"
+        },
+        {
+          "path": "src/filesystem/lib.ts",
+          "start_line": 498,
+          "end_line": 530,
+          "selection_kind": "complete_definition_group",
+          "symbols": [
+            "validatePath"
+          ],
+          "file_id": "file-014",
+          "full_file_sha256": "da00307602c43c87dc1c85c16cfc88a790257f4b7a9aa5f3eaca4969c8b5a805",
+          "selected_bytes": 1395,
+          "selected_sha256": "f74d652c8be96f9dd7798219f4d0d5d2f4862e2df72b00eb52cbd355089010e0",
+          "numbered_section_bytes": 1748,
+          "numbered_section_sha256": "f8b99a0f86fd81fb3124bc63596caf1d6c56eaedad667d787b1a399ffe40f356"
+        },
+        {
+          "path": "src/filesystem/lib.ts",
+          "start_line": 653,
+          "end_line": 706,
+          "selection_kind": "complete_definition_group",
+          "symbols": [
+            "writeFileContent",
+            "overwriteInPlace"
+          ],
+          "file_id": "file-014",
+          "full_file_sha256": "da00307602c43c87dc1c85c16cfc88a790257f4b7a9aa5f3eaca4969c8b5a805",
+          "selected_bytes": 2354,
+          "selected_sha256": "878aefad1230322cbb945f458e6201a9143ad8be0e7f3a45af7deab56d147940",
+          "numbered_section_bytes": 2896,
+          "numbered_section_sha256": "6ec0a47acd5d80bfe21be4ea313d1def3b6ed8dc18a09c02549a56575d37f035"
+        },
+        {
+          "path": "src/filesystem/pinned-directory.ts",
+          "start_line": 36,
+          "end_line": 50,
+          "selection_kind": "implementation_scope_comment",
+          "symbols": [],
+          "file_id": "file-016",
+          "full_file_sha256": "29812b6843ab3fefea7360c8ccc4f8d1e29d670e03fc3641d0f07a185a930456",
+          "selected_bytes": 961,
+          "selected_sha256": "f6df0d49b5162ca49bdc01680ca688dc3d79dee1ded60bf0c13a3ca9eb9a6fd5",
+          "numbered_section_bytes": 1163,
+          "numbered_section_sha256": "a8b6fc8e7fbc0c9c7b0c1df2da336e19e177f418929931283ed9ed90308c4ed3"
+        },
+        {
+          "path": "src/filesystem/pinned-directory.ts",
+          "start_line": 269,
+          "end_line": 292,
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "openInDirectory"
+          ],
+          "file_id": "file-016",
+          "full_file_sha256": "29812b6843ab3fefea7360c8ccc4f8d1e29d670e03fc3641d0f07a185a930456",
+          "selected_bytes": 754,
+          "selected_sha256": "b88eb037e6bb3ee0c236bb9e3861a8ba704f52078fc8b42ba42bad272db047cd",
+          "numbered_section_bytes": 1039,
+          "numbered_section_sha256": "7a7722db5f36354e37281242197a70b9eb31f01e4c5d2ed35d690e63d4edd18c"
+        },
+        {
+          "path": "src/filesystem/pinned-directory.ts",
+          "start_line": 321,
+          "end_line": 349,
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "overwriteFileInDirectory"
+          ],
+          "file_id": "file-016",
+          "full_file_sha256": "29812b6843ab3fefea7360c8ccc4f8d1e29d670e03fc3641d0f07a185a930456",
+          "selected_bytes": 928,
+          "selected_sha256": "6327bf2c8cc208628ce9e86fa4b413df117782f8bf62a44e450197f47df23090",
+          "numbered_section_bytes": 1258,
+          "numbered_section_sha256": "17211a750df8da98a28b50f0561d2379ee154e0bc3c9e931bca3859702b0796b"
+        }
+      ],
+      "unresolved_scope": [
+        "resolveAllowedPath, normalization, inDirectory and directory-entry identity helpers, and creation/descriptor I/O helpers are outside this packet.",
+        "Configuration loading and other mutating tools are outside this packet.",
+        "Native filesystem semantics and platform-specific race guarantees are not tested; the included implementation comment is source data, not independent verification."
+      ],
+      "paired_comparison_status": "NOT_READY_EXCERPT_AND_FULL_FILE_SCOPES_DIFFER",
+      "full_file_ids": [
+        "file-014",
+        "file-016",
+        "file-017",
+        "file-019"
+      ],
+      "selected_source_bytes": 14978,
+      "selected_source_lines": 359,
+      "numbered_bytes": 18944,
+      "numbered_sha256": "edc9f59b1b2c45eec390f6e01c0602b5536b5947bdc3295293b7bee701ceb36b",
+      "scratch_packet_filename": "mcp-servers-03.txt"
+    },
+    {
+      "packet_id": "mcp-servers-04",
+      "repository_id": "mcp-servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "purpose": "Trace transport selection, directory prerequisites, listener configuration, and HTTP request dispatch.",
+      "input_kind": "numbered_source_excerpts",
+      "standalone_compilation_unit": false,
+      "sections": [
+        {
+          "path": "src/filesystem/http.ts",
+          "selection_kind": "complete_file",
+          "start_line": 1,
+          "end_line": 119,
+          "symbols": [],
+          "file_id": "file-012",
+          "full_file_sha256": "658dc5dc969d3ae9561eafafbba5aa000fed31fbc33988da56180ff1862bcd54",
+          "selected_bytes": 4488,
+          "selected_sha256": "658dc5dc969d3ae9561eafafbba5aa000fed31fbc33988da56180ff1862bcd54",
+          "numbered_section_bytes": 5614,
+          "numbered_section_sha256": "155274f58746695bc77f2a4fffabda3cd76574339e89791202d6cf8356540837"
+        },
+        {
+          "path": "src/filesystem/index.ts",
+          "start_line": 15,
+          "end_line": 40,
+          "selection_kind": "module_imports",
+          "symbols": [],
+          "file_id": "file-013",
+          "full_file_sha256": "e4604a56ce3c788ff5ae8048cab6b8cdb8fe3d0c2b75321b8cfe32bd89e7d274",
+          "selected_bytes": 705,
+          "selected_sha256": "2ae671aa762333109d22f0c94f18478a1ff516e27c8d70b9f39b6b1756b83b6f",
+          "numbered_section_bytes": 995,
+          "numbered_section_sha256": "288c6759cd6de5dd76c875c8f2a97a6722082d6be0aea082301e0921483300e4"
+        },
+        {
+          "path": "src/filesystem/index.ts",
+          "start_line": 42,
+          "end_line": 108,
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "resolveAllowedDirectories"
+          ],
+          "file_id": "file-013",
+          "full_file_sha256": "e4604a56ce3c788ff5ae8048cab6b8cdb8fe3d0c2b75321b8cfe32bd89e7d274",
+          "selected_bytes": 2889,
+          "selected_sha256": "ddedd3a3242a047cd31ee52e9729a9f093b0c444165bd33c4b76848736a9570c",
+          "numbered_section_bytes": 3549,
+          "numbered_section_sha256": "5ce1c9e6e6af011bdbf0ebe434e8dfd98a86a9b9fc358fa2131323656e626d87"
+        },
+        {
+          "path": "src/filesystem/index.ts",
+          "start_line": 128,
+          "end_line": 191,
+          "selection_kind": "complete_definition_group",
+          "symbols": [
+            "transportName",
+            "parseArgs"
+          ],
+          "file_id": "file-013",
+          "full_file_sha256": "e4604a56ce3c788ff5ae8048cab6b8cdb8fe3d0c2b75321b8cfe32bd89e7d274",
+          "selected_bytes": 2510,
+          "selected_sha256": "77a8a6a8ef24b8af735a4337ac4a7a6b290da4f9df53813e9f51ebd8e05a2834",
+          "numbered_section_bytes": 3144,
+          "numbered_section_sha256": "086e62f1b54eca4899e2a974788a979cba22624d63e27123c77d22a07769f171"
+        },
+        {
+          "path": "src/filesystem/index.ts",
+          "start_line": 193,
+          "end_line": 309,
+          "selection_kind": "complete_definition",
+          "symbols": [
+            "main"
+          ],
+          "file_id": "file-013",
+          "full_file_sha256": "e4604a56ce3c788ff5ae8048cab6b8cdb8fe3d0c2b75321b8cfe32bd89e7d274",
+          "selected_bytes": 4468,
+          "selected_sha256": "5c7e6581210618c3f91a5909d7be4174d08e2221975594ab8777db2a45d55ec1",
+          "numbered_section_bytes": 5579,
+          "numbered_section_sha256": "fd1625ba65214377c72c53ab73a55c383de69ad0ef0470875125d2d874052648"
+        }
+      ],
+      "unresolved_scope": [
+        "MCP SDK origin checks, HTTP adapters, protocol handlers and stdio transport internals are external dependencies.",
+        "createServer tool/resource registration and read-only directory resolution are outside this packet.",
+        "Process entry-point detection, environment configuration in an actual deployment, and reachability are not tested."
+      ],
+      "paired_comparison_status": "NOT_READY_EXCERPT_AND_FULL_FILE_SCOPES_DIFFER",
+      "full_file_ids": [
+        "file-012",
+        "file-013"
+      ],
+      "selected_source_bytes": 15060,
+      "selected_source_lines": 393,
+      "numbered_bytes": 19050,
+      "numbered_sha256": "f7a78c31114029d21a13a76ba7cd098a1410539e1de730bb3cfc9c839aaef1f9",
+      "scratch_packet_filename": "mcp-servers-04.txt"
+    }
+  ],
+  "source_files": [
+    {
+      "file_id": "file-001",
+      "repository_id": "aider",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "path": "aider/coders/base_coder.py",
+      "bytes": 86302,
+      "sha256": "04a7b38c4f1d2b1684ac958f40bcd81a28b00139eae88afed59d2c970bef1ee1",
+      "line_count": 2485,
+      "source_url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/coders/base_coder.py"
+    },
+    {
+      "file_id": "file-002",
+      "repository_id": "aider",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "path": "aider/commands.py",
+      "bytes": 62230,
+      "sha256": "4457e9da5ac3d89003648d68f596aa9857a7e76e36dcff8ebd10f4b59ccd77e7",
+      "line_count": 1712,
+      "source_url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/commands.py"
+    },
+    {
+      "file_id": "file-003",
+      "repository_id": "aider",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "path": "aider/io.py",
+      "bytes": 42853,
+      "sha256": "7f62a79c8202f2a3793410bac4c983e417fb886513b90faf0e0579d5bb7d047b",
+      "line_count": 1191,
+      "source_url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/io.py"
+    },
+    {
+      "file_id": "file-004",
+      "repository_id": "aider",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "path": "aider/repo.py",
+      "bytes": 22954,
+      "sha256": "a49343d63d3faa684003f9e59306215e6f3d77b7b944a71b88b132e0c78c5df0",
+      "line_count": 622,
+      "source_url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/repo.py"
+    },
+    {
+      "file_id": "file-005",
+      "repository_id": "aider",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "path": "aider/run_cmd.py",
+      "bytes": 4223,
+      "sha256": "f7e36948be2196a22775ffc43758e79967e35fbbc83db0e02a018f19102bd91c",
+      "line_count": 132,
+      "source_url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/run_cmd.py"
+    },
+    {
+      "file_id": "file-006",
+      "repository_id": "smolagents",
+      "commit": "81a339c3b29e5896023e14116a90b40139af1f71",
+      "path": "SECURITY.md",
+      "bytes": 7376,
+      "sha256": "e2df8e2124837503e85a64a52e8ea5e58f2b30e31f0d55f29865d0d1e898214a",
+      "line_count": 108,
+      "source_url": "https://github.com/huggingface/smolagents/blob/81a339c3b29e5896023e14116a90b40139af1f71/SECURITY.md"
+    },
+    {
+      "file_id": "file-007",
+      "repository_id": "smolagents",
+      "commit": "81a339c3b29e5896023e14116a90b40139af1f71",
+      "path": "src/smolagents/agents.py",
+      "bytes": 80974,
+      "sha256": "d25d5a9c45f67d01f0ec46dc8cfe23f80c525f69539a1463d2a797ccb19daea4",
+      "line_count": 1815,
+      "source_url": "https://github.com/huggingface/smolagents/blob/81a339c3b29e5896023e14116a90b40139af1f71/src/smolagents/agents.py"
+    },
+    {
+      "file_id": "file-008",
+      "repository_id": "smolagents",
+      "commit": "81a339c3b29e5896023e14116a90b40139af1f71",
+      "path": "src/smolagents/local_python_executor.py",
+      "bytes": 69676,
+      "sha256": "9e06f131d360ca9b85ab39abcfc3002cd423d0e0910ecda6a23aef15787e760f",
+      "line_count": 1796,
+      "source_url": "https://github.com/huggingface/smolagents/blob/81a339c3b29e5896023e14116a90b40139af1f71/src/smolagents/local_python_executor.py"
+    },
+    {
+      "file_id": "file-009",
+      "repository_id": "smolagents",
+      "commit": "81a339c3b29e5896023e14116a90b40139af1f71",
+      "path": "src/smolagents/remote_executors.py",
+      "bytes": 44941,
+      "sha256": "d14480b4dc512605df941594bd37e08aa19a92c18913775e9af7c71d5c209ab9",
+      "line_count": 1076,
+      "source_url": "https://github.com/huggingface/smolagents/blob/81a339c3b29e5896023e14116a90b40139af1f71/src/smolagents/remote_executors.py"
+    },
+    {
+      "file_id": "file-010",
+      "repository_id": "smolagents",
+      "commit": "81a339c3b29e5896023e14116a90b40139af1f71",
+      "path": "src/smolagents/serialization.py",
+      "bytes": 21194,
+      "sha256": "1dea2a4e98136c822cad9d222e39e89cf2e680eca52b8bcdc022f1cb14e0344c",
+      "line_count": 514,
+      "source_url": "https://github.com/huggingface/smolagents/blob/81a339c3b29e5896023e14116a90b40139af1f71/src/smolagents/serialization.py"
+    },
+    {
+      "file_id": "file-011",
+      "repository_id": "mcp-servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "path": "src/filesystem/allowed-directories.ts",
+      "bytes": 3787,
+      "sha256": "81aba28735a2fab517e651fd189519dd0305f3ef9631d3ab30fa20d57f2277bd",
+      "line_count": 80,
+      "source_url": "https://github.com/modelcontextprotocol/servers/blob/b502fd9fc711de7285977396db3b8a732d1c9f64/src/filesystem/allowed-directories.ts"
+    },
+    {
+      "file_id": "file-012",
+      "repository_id": "mcp-servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "path": "src/filesystem/http.ts",
+      "bytes": 4488,
+      "sha256": "658dc5dc969d3ae9561eafafbba5aa000fed31fbc33988da56180ff1862bcd54",
+      "line_count": 119,
+      "source_url": "https://github.com/modelcontextprotocol/servers/blob/b502fd9fc711de7285977396db3b8a732d1c9f64/src/filesystem/http.ts"
+    },
+    {
+      "file_id": "file-013",
+      "repository_id": "mcp-servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "path": "src/filesystem/index.ts",
+      "bytes": 13756,
+      "sha256": "e4604a56ce3c788ff5ae8048cab6b8cdb8fe3d0c2b75321b8cfe32bd89e7d274",
+      "line_count": 363,
+      "source_url": "https://github.com/modelcontextprotocol/servers/blob/b502fd9fc711de7285977396db3b8a732d1c9f64/src/filesystem/index.ts"
+    },
+    {
+      "file_id": "file-014",
+      "repository_id": "mcp-servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "path": "src/filesystem/lib.ts",
+      "bytes": 51202,
+      "sha256": "da00307602c43c87dc1c85c16cfc88a790257f4b7a9aa5f3eaca4969c8b5a805",
+      "line_count": 1390,
+      "source_url": "https://github.com/modelcontextprotocol/servers/blob/b502fd9fc711de7285977396db3b8a732d1c9f64/src/filesystem/lib.ts"
+    },
+    {
+      "file_id": "file-015",
+      "repository_id": "mcp-servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "path": "src/filesystem/path-validation.ts",
+      "bytes": 8905,
+      "sha256": "97eb6048d3af6062040f495d90d0ee37655d4987989feb6c47bcb4413cbf6572",
+      "line_count": 222,
+      "source_url": "https://github.com/modelcontextprotocol/servers/blob/b502fd9fc711de7285977396db3b8a732d1c9f64/src/filesystem/path-validation.ts"
+    },
+    {
+      "file_id": "file-016",
+      "repository_id": "mcp-servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "path": "src/filesystem/pinned-directory.ts",
+      "bytes": 41891,
+      "sha256": "29812b6843ab3fefea7360c8ccc4f8d1e29d670e03fc3641d0f07a185a930456",
+      "line_count": 1164,
+      "source_url": "https://github.com/modelcontextprotocol/servers/blob/b502fd9fc711de7285977396db3b8a732d1c9f64/src/filesystem/pinned-directory.ts"
+    },
+    {
+      "file_id": "file-017",
+      "repository_id": "mcp-servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "path": "src/filesystem/read-only-directories.ts",
+      "bytes": 6262,
+      "sha256": "8f63048bcf746afe6bb9f7c0c0a74a22615aef99e8b325a9611cc1618b07876e",
+      "line_count": 147,
+      "source_url": "https://github.com/modelcontextprotocol/servers/blob/b502fd9fc711de7285977396db3b8a732d1c9f64/src/filesystem/read-only-directories.ts"
+    },
+    {
+      "file_id": "file-018",
+      "repository_id": "mcp-servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "path": "src/filesystem/roots-utils.ts",
+      "bytes": 3714,
+      "sha256": "03c01c43f22c4e8db03ec7bbc9a5c2a697a39b9a53033f8815c0e39df5a980bb",
+      "line_count": 111,
+      "source_url": "https://github.com/modelcontextprotocol/servers/blob/b502fd9fc711de7285977396db3b8a732d1c9f64/src/filesystem/roots-utils.ts"
+    },
+    {
+      "file_id": "file-019",
+      "repository_id": "mcp-servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "path": "src/filesystem/server.ts",
+      "bytes": 49979,
+      "sha256": "b00b0d575cdb999e7ec27ef734f9d3d8fdc67c75c97c98b1f556e036b9772025",
+      "line_count": 1326,
+      "source_url": "https://github.com/modelcontextprotocol/servers/blob/b502fd9fc711de7285977396db3b8a732d1c9f64/src/filesystem/server.ts"
+    }
+  ],
+  "totals": {
+    "source_files": 19,
+    "full_file_baseline_bytes": 626707,
+    "selected_source_bytes_with_repeats": 160201,
+    "numbered_packet_bytes": 202453,
+    "numbered_packet_lines": 3980,
+    "max_numbered_packet_bytes": 19479
+  },
+  "selection_sha256": "17b162d53203a411959e0af2a43424b8d7ebdc7e2a7c42f251fd5d4ece3307ed"
+}
