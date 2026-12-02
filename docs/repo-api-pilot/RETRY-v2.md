@@ -1,6 +1,7 @@
 # Repository API trial: fresh v2 run
 
-Status: **PREPARED_NOT_RUN**.
+Status: **COMPLETE_SMOKE_ONLY**. The probe and all six reviews completed;
+see [RESULTS-v2.md](RESULTS-v2.md) for accounting and provisional adjudication.
 
 The owner confirmed that the newly created `OPENAI_API_KEY` is now saved in
 the WolfTrap repository's Actions secrets, and explicitly authorized a total
