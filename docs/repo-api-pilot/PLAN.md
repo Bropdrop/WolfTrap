@@ -2,10 +2,10 @@
 
 Status: **PREPARED_NOT_RUN**. Prepared on 2026-12-02 UTC (2026-12-01 in America/Halifax).
 
-This document describes the larger controlled benchmark. The immediate next step
+This document describes the larger controlled benchmark. The first integration step
 is the separate six-request, $2 smoke trial in [SMOKE.md](SMOKE.md), which uses
-matched full-file source sets and a single-use launch claim. Its outcome will
-not be counted as a completed controlled benchmark.
+matched full-file source sets and a single-use launch claim. Its outcome is recorded in [RESULTS.md](RESULTS.md) and is not counted as a
+completed controlled benchmark.
 
 ## Decision this experiment should inform
 

@@ -1,6 +1,8 @@
 # First live repository smoke trial
 
-Status: OFFLINE_VALIDATED; no launch request exists and no paid call has been made.
+Status: LIVE_ATTEMPT_STOPPED — the provider rejected the first generation.
+See [RESULTS.md](RESULTS.md) for verified counts and continuation limits.
+The following sections preserve the prepared experiment and its launch design.
 
 Validation: 29 transport tests and 18 claim tests pass with mocked networking;
 three full source sets regenerate the frozen static reports and six request
