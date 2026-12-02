@@ -1,0 +1,130 @@
+{
+  "coverage": {
+    "analysis_limits": {
+      "ast_nodes": 60000,
+      "call_depth": 8,
+      "eval_steps": 120000,
+      "expression_depth": 48,
+      "findings": 256,
+      "flows_per_value": 16,
+      "issues": 256,
+      "source_bytes": 2097152,
+      "source_files": 64,
+      "trace_locations": 64,
+      "value_items": 128
+    },
+    "directory_entries_seen": 0,
+    "entries_excluded_or_unsupported": 0,
+    "excluded_directories": [
+      ".git",
+      "node_modules"
+    ],
+    "file_limits": {
+      "depth": 12,
+      "entries": 1024,
+      "file_bytes": 262144,
+      "files": 64,
+      "total_bytes": 2097152
+    },
+    "input_digest": "96231aac2e0d7318b218b30867d6ad5b94b5d94bda5d51118184c7d0791cc6e3",
+    "input_files": [
+      {
+        "bytes": 43,
+        "lines": 4,
+        "path": "source-4a5b41e3baadee0baf005de03d6147999639b53fe6da1820bf453dbebf686c95.py",
+        "sha256": "db2ac7ecc4185a4a9309d98ae6de90583eade8461fb00f0ce7211cfd4eaaec2d",
+        "source_path_sha256": "4a5b41e3baadee0baf005de03d6147999639b53fe6da1820bf453dbebf686c95"
+      },
+      {
+        "bytes": 13,
+        "lines": 2,
+        "path": "source-f0de093a8c24f6a3ed1c71a2eedb8d29cb68daa281b1dd2323b67d75ce3fb800.py",
+        "sha256": "e5c39b5d9e483c96898f2970978fee4d8e5a3814e685d9ab37365a5aa333b5ad",
+        "source_path_sha256": "f0de093a8c24f6a3ed1c71a2eedb8d29cb68daa281b1dd2323b67d75ce3fb800"
+      }
+    ],
+    "python_analysis": {
+      "counters": {
+        "ast_nodes": 17,
+        "eval_steps": 9,
+        "files_parsed": 1,
+        "files_selected": 2,
+        "functions_analyzed": 0,
+        "sinks_considered": 1,
+        "source_bytes": 56
+      },
+      "issues": [
+        {
+          "line": 1,
+          "path": "source-f0de093a8c24f6a3ed1c71a2eedb8d29cb68daa281b1dd2323b67d75ce3fb800.py",
+          "reason": "SYNTAX_ERROR"
+        }
+      ]
+    },
+    "selection_mode": "explicit",
+    "supported_extensions": [
+      ".py"
+    ]
+  },
+  "errors": [],
+  "external_systems_contacted": false,
+  "findings": [
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-78",
+      "id": "WT-CODE-80295B20CF63ADBDEB15",
+      "line": 3,
+      "path": "source-4a5b41e3baadee0baf005de03d6147999639b53fe6da1820bf453dbebf686c95.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-001",
+      "sink_kind": "SHELL_COMMAND",
+      "source_kind": "CONSOLE_INPUT",
+      "title": "Untrusted input reaches shell command text",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 2,
+          "path": "source-4a5b41e3baadee0baf005de03d6147999639b53fe6da1820bf453dbebf686c95.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 2,
+          "path": "source-4a5b41e3baadee0baf005de03d6147999639b53fe6da1820bf453dbebf686c95.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 3,
+          "path": "source-4a5b41e3baadee0baf005de03d6147999639b53fe6da1820bf453dbebf686c95.py"
+        }
+      ]
+    }
+  ],
+  "inspected_source_modified": false,
+  "limitations": [
+    "Only the selected Python snapshot and the documented source, transform and sink models are analyzed.",
+    "A source-to-sink trace is a possible static flow, not proof that a route is reachable or exploitable.",
+    "Potential severity describes possible impact; every finding remains conditional and requires review.",
+    "Unknown transformations, unsupported semantics and exhausted limits are coverage gaps, not evidence of safety.",
+    "External policy, authentication, network reachability and runtime isolation are not established by this scan.",
+    "No pattern match is not a security certification; unsupported languages and patterns can contain flaws.",
+    "Double collection detects ordinary source changes but does not create an atomic filesystem snapshot.",
+    "Evidence verification checks internal consistency, not producer authenticity, original source or exploitability.",
+    "Path hashes conceal names but can be guessed; source text, credential values and original paths are omitted."
+  ],
+  "model_used": false,
+  "qualification": {
+    "complete_input": false,
+    "confirmed_vulnerabilities": 0,
+    "limited_not_exhaustive": true,
+    "status": "INCONCLUSIVE"
+  },
+  "schema": "wolftrap.code-scan/v1",
+  "summary": {
+    "analysis_issues": 1,
+    "files_inspected": 2,
+    "findings": 1,
+    "input_errors": 0
+  },
+  "target_code_executed": false
+}

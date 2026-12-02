@@ -1,0 +1,1097 @@
+{
+  "runs": [
+    {
+      "invocations": [
+        {
+          "executionSuccessful": false
+        }
+      ],
+      "results": [
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "executionOrder": 1,
+                      "location": {
+                        "message": {
+                          "text": "SOURCE"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 11
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 2,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 11
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 3,
+                      "location": {
+                        "message": {
+                          "text": "ASSIGNMENT"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 11
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 4,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 13
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 5,
+                      "location": {
+                        "message": {
+                          "text": "SINK"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 13
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Untrusted input reaches shell command text. Conditional source-to-sink review required."
+          },
+          "partialFingerprints": {
+            "wolftrap-code/v1": "WT-CODE-07912151B11BF3A236C6"
+          },
+          "properties": {
+            "classification": "REVIEW_REQUIRED",
+            "confidence": "CONDITIONAL_SOURCE_FLOW",
+            "cwe": "CWE-78",
+            "potential_severity": "HIGH",
+            "sink_kind": "SHELL_COMMAND",
+            "source_kind": "HTTP_REQUEST"
+          },
+          "ruleId": "WT-CODE-001"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "executionOrder": 1,
+                      "location": {
+                        "message": {
+                          "text": "SOURCE"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 18
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 2,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 18
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 3,
+                      "location": {
+                        "message": {
+                          "text": "ASSIGNMENT"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 18
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 4,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 20
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 5,
+                      "location": {
+                        "message": {
+                          "text": "SINK"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 20
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Untrusted input reaches shell command text. Conditional source-to-sink review required."
+          },
+          "partialFingerprints": {
+            "wolftrap-code/v1": "WT-CODE-03BE9325222BFF02F2D6"
+          },
+          "properties": {
+            "classification": "REVIEW_REQUIRED",
+            "confidence": "CONDITIONAL_SOURCE_FLOW",
+            "cwe": "CWE-78",
+            "potential_severity": "HIGH",
+            "sink_kind": "SHELL_COMMAND",
+            "source_kind": "HTTP_REQUEST"
+          },
+          "ruleId": "WT-CODE-001"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "executionOrder": 1,
+                      "location": {
+                        "message": {
+                          "text": "SOURCE"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 31
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 2,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 31
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 3,
+                      "location": {
+                        "message": {
+                          "text": "ASSIGNMENT"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 31
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 4,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 33
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 5,
+                      "location": {
+                        "message": {
+                          "text": "SINK"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 33
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Untrusted input reaches shell command text. Conditional source-to-sink review required."
+          },
+          "partialFingerprints": {
+            "wolftrap-code/v1": "WT-CODE-BF3ACAE852EDFE5341F8"
+          },
+          "properties": {
+            "classification": "REVIEW_REQUIRED",
+            "confidence": "CONDITIONAL_SOURCE_FLOW",
+            "cwe": "CWE-78",
+            "potential_severity": "HIGH",
+            "sink_kind": "SHELL_COMMAND",
+            "source_kind": "HTTP_REQUEST"
+          },
+          "ruleId": "WT-CODE-001"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "executionOrder": 1,
+                      "location": {
+                        "message": {
+                          "text": "SOURCE"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 38
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 2,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 38
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 3,
+                      "location": {
+                        "message": {
+                          "text": "ASSIGNMENT"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 38
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 4,
+                      "location": {
+                        "message": {
+                          "text": "SINK"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 41
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Untrusted input reaches shell command text. Conditional source-to-sink review required."
+          },
+          "partialFingerprints": {
+            "wolftrap-code/v1": "WT-CODE-38A2974F9511F087EB7A"
+          },
+          "properties": {
+            "classification": "REVIEW_REQUIRED",
+            "confidence": "CONDITIONAL_SOURCE_FLOW",
+            "cwe": "CWE-78",
+            "potential_severity": "HIGH",
+            "sink_kind": "SHELL_COMMAND",
+            "source_kind": "HTTP_REQUEST"
+          },
+          "ruleId": "WT-CODE-001"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "executionOrder": 1,
+                      "location": {
+                        "message": {
+                          "text": "SOURCE"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 38
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 2,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 38
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 3,
+                      "location": {
+                        "message": {
+                          "text": "ASSIGNMENT"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 38
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 4,
+                      "location": {
+                        "message": {
+                          "text": "SINK"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 42
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                },
+                "region": {
+                  "startLine": 42
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Untrusted input reaches shell command text. Conditional source-to-sink review required."
+          },
+          "partialFingerprints": {
+            "wolftrap-code/v1": "WT-CODE-8E6A16093710995B5AA3"
+          },
+          "properties": {
+            "classification": "REVIEW_REQUIRED",
+            "confidence": "CONDITIONAL_SOURCE_FLOW",
+            "cwe": "CWE-78",
+            "potential_severity": "HIGH",
+            "sink_kind": "SHELL_COMMAND",
+            "source_kind": "HTTP_REQUEST"
+          },
+          "ruleId": "WT-CODE-001"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "executionOrder": 1,
+                      "location": {
+                        "message": {
+                          "text": "SOURCE"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 54
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 2,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 54
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 3,
+                      "location": {
+                        "message": {
+                          "text": "ASSIGNMENT"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 54
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 4,
+                      "location": {
+                        "message": {
+                          "text": "SINK"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 55
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                },
+                "region": {
+                  "startLine": 55
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Untrusted input reaches shell command text. Conditional source-to-sink review required."
+          },
+          "partialFingerprints": {
+            "wolftrap-code/v1": "WT-CODE-1323EBF38E9A2375CDC6"
+          },
+          "properties": {
+            "classification": "REVIEW_REQUIRED",
+            "confidence": "CONDITIONAL_SOURCE_FLOW",
+            "cwe": "CWE-78",
+            "potential_severity": "HIGH",
+            "sink_kind": "SHELL_COMMAND",
+            "source_kind": "HTTP_REQUEST"
+          },
+          "ruleId": "WT-CODE-001"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "executionOrder": 1,
+                      "location": {
+                        "message": {
+                          "text": "SOURCE"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 54
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 2,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 54
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 3,
+                      "location": {
+                        "message": {
+                          "text": "ASSIGNMENT"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 54
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 4,
+                      "location": {
+                        "message": {
+                          "text": "SINK"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 56
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                },
+                "region": {
+                  "startLine": 56
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Untrusted input reaches shell command text. Conditional source-to-sink review required."
+          },
+          "partialFingerprints": {
+            "wolftrap-code/v1": "WT-CODE-77A76ABA9EB8ACFB4AB4"
+          },
+          "properties": {
+            "classification": "REVIEW_REQUIRED",
+            "confidence": "CONDITIONAL_SOURCE_FLOW",
+            "cwe": "CWE-78",
+            "potential_severity": "HIGH",
+            "sink_kind": "SHELL_COMMAND",
+            "source_kind": "HTTP_REQUEST"
+          },
+          "ruleId": "WT-CODE-001"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "executionOrder": 1,
+                      "location": {
+                        "message": {
+                          "text": "SOURCE"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 71
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 2,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 71
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 3,
+                      "location": {
+                        "message": {
+                          "text": "ASSIGNMENT"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 71
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 4,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 73
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 5,
+                      "location": {
+                        "message": {
+                          "text": "SINK"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 73
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                },
+                "region": {
+                  "startLine": 73
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Untrusted input reaches shell command text. Conditional source-to-sink review required."
+          },
+          "partialFingerprints": {
+            "wolftrap-code/v1": "WT-CODE-A2D7F88D566F7E5BB6D2"
+          },
+          "properties": {
+            "classification": "REVIEW_REQUIRED",
+            "confidence": "CONDITIONAL_SOURCE_FLOW",
+            "cwe": "CWE-78",
+            "potential_severity": "HIGH",
+            "sink_kind": "SHELL_COMMAND",
+            "source_kind": "HTTP_REQUEST"
+          },
+          "ruleId": "WT-CODE-001"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "executionOrder": 1,
+                      "location": {
+                        "message": {
+                          "text": "SOURCE"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 78
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 2,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 78
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 3,
+                      "location": {
+                        "message": {
+                          "text": "ASSIGNMENT"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 78
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 4,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 80
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 5,
+                      "location": {
+                        "message": {
+                          "text": "SINK"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                          },
+                          "region": {
+                            "startLine": 80
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+                },
+                "region": {
+                  "startLine": 80
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Untrusted input reaches shell command text. Conditional source-to-sink review required."
+          },
+          "partialFingerprints": {
+            "wolftrap-code/v1": "WT-CODE-B7713AF8A41392ABED28"
+          },
+          "properties": {
+            "classification": "REVIEW_REQUIRED",
+            "confidence": "CONDITIONAL_SOURCE_FLOW",
+            "cwe": "CWE-78",
+            "potential_severity": "HIGH",
+            "sink_kind": "SHELL_COMMAND",
+            "source_kind": "HTTP_REQUEST"
+          },
+          "ruleId": "WT-CODE-001"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "WolfTrap scan-code",
+          "rules": [
+            {
+              "id": "WT-CODE-001",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-78"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches shell command text"
+              }
+            },
+            {
+              "id": "WT-CODE-002",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-95"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches dynamic Python execution"
+              }
+            },
+            {
+              "id": "WT-CODE-003",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-89"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches SQL query text"
+              }
+            },
+            {
+              "id": "WT-CODE-004",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-918"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches an outbound request URL"
+              }
+            },
+            {
+              "id": "WT-CODE-005",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-502"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches unsafe deserialization"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

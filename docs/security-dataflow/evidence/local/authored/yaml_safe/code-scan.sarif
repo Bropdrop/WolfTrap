@@ -1,0 +1,80 @@
+{
+  "runs": [
+    {
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [],
+      "tool": {
+        "driver": {
+          "name": "WolfTrap scan-code",
+          "rules": [
+            {
+              "id": "WT-CODE-001",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-78"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches shell command text"
+              }
+            },
+            {
+              "id": "WT-CODE-002",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-95"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches dynamic Python execution"
+              }
+            },
+            {
+              "id": "WT-CODE-003",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-89"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches SQL query text"
+              }
+            },
+            {
+              "id": "WT-CODE-004",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-918"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches an outbound request URL"
+              }
+            },
+            {
+              "id": "WT-CODE-005",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-502"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches unsafe deserialization"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

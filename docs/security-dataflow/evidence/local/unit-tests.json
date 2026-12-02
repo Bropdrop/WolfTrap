@@ -1,0 +1,24 @@
+{
+  "errors": 0,
+  "expected_failures": 0,
+  "failures": 0,
+  "framework": "unittest",
+  "run_by_research_engine": true,
+  "skipped": 0,
+  "source_revision": {
+    "commit_sha": "d03129a60e312c79221f0b18691f5842d98fa1f7",
+    "diff_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty": false,
+    "tree_sha": "2af7c5c13fb4b741f163c946c7363f6a9446c637"
+  },
+  "source_revision_end": {
+    "commit_sha": "d03129a60e312c79221f0b18691f5842d98fa1f7",
+    "diff_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty": false,
+    "tree_sha": "2af7c5c13fb4b741f163c946c7363f6a9446c637"
+  },
+  "source_stable": true,
+  "successful": true,
+  "tests_run": 637,
+  "unexpected_successes": 0
+}

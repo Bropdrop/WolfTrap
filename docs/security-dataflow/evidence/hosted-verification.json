@@ -1,0 +1,37 @@
+{
+  "acceptance": {
+    "all_authored_controls": true,
+    "all_external_required_flows": true,
+    "known_conservative_false_positive_allowance": [
+      {
+        "file": "command_injection.py",
+        "line": 80,
+        "rule_id": "WT-CODE-001"
+      }
+    ],
+    "no_unexpected_external_false_positive": true,
+    "passed": true
+  },
+  "additional_paid_model_calls": 0,
+  "all_131_nonqualification_members_match_local_bytes": true,
+  "all_manifest_hashes_verified": true,
+  "archive_members": 132,
+  "artifact_bytes": 135553,
+  "artifact_digest_verified": true,
+  "artifact_id": 15571623425,
+  "artifact_sha256": "f459375b6d5305320cb9ae4653fee95982eacb1c98e493b1dce2e04582ec6c30",
+  "conclusion": "success",
+  "confirmed_production_vulnerabilities": 0,
+  "hosted_qualification_sha256": "29bb87b2b684b53f2cd34db865323195bda1b21b69f736da72130e0c0aec9c7a",
+  "job_id": 143228123026,
+  "network_namespace_verified": true,
+  "qualification_differs_only_in_verified_network_namespace": true,
+  "run_attempt": 1,
+  "run_id": 46813144616,
+  "schema": "wolftrap.security-dataflow.hosted-verification/v1",
+  "source_commit": "d03129a60e312c79221f0b18691f5842d98fa1f7",
+  "source_tree": "2af7c5c13fb4b741f163c946c7363f6a9446c637",
+  "status": "LIMITATIONS_OBSERVED",
+  "tests_run": 637,
+  "url": "https://github.com/Bropdrop/WolfTrap/actions/runs/46813144616"
+}

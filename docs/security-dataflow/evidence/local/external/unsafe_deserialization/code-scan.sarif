@@ -1,0 +1,185 @@
+{
+  "runs": [
+    {
+      "invocations": [
+        {
+          "executionSuccessful": false
+        }
+      ],
+      "results": [
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "executionOrder": 1,
+                      "location": {
+                        "message": {
+                          "text": "SOURCE"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-fc62b88e23c0e5f49b02f6c0c184b6cbab4989f96aa5581912dd1ae030c1ca21.py"
+                          },
+                          "region": {
+                            "startLine": 14
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 2,
+                      "location": {
+                        "message": {
+                          "text": "TRANSFORM"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-fc62b88e23c0e5f49b02f6c0c184b6cbab4989f96aa5581912dd1ae030c1ca21.py"
+                          },
+                          "region": {
+                            "startLine": 14
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 3,
+                      "location": {
+                        "message": {
+                          "text": "ASSIGNMENT"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-fc62b88e23c0e5f49b02f6c0c184b6cbab4989f96aa5581912dd1ae030c1ca21.py"
+                          },
+                          "region": {
+                            "startLine": 14
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 4,
+                      "location": {
+                        "message": {
+                          "text": "SINK"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-fc62b88e23c0e5f49b02f6c0c184b6cbab4989f96aa5581912dd1ae030c1ca21.py"
+                          },
+                          "region": {
+                            "startLine": 15
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "source-fc62b88e23c0e5f49b02f6c0c184b6cbab4989f96aa5581912dd1ae030c1ca21.py"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Untrusted input reaches unsafe deserialization. Conditional source-to-sink review required."
+          },
+          "partialFingerprints": {
+            "wolftrap-code/v1": "WT-CODE-3D772EE1E3A3AD01BC58"
+          },
+          "properties": {
+            "classification": "REVIEW_REQUIRED",
+            "confidence": "CONDITIONAL_SOURCE_FLOW",
+            "cwe": "CWE-502",
+            "potential_severity": "HIGH",
+            "sink_kind": "UNSAFE_DESERIALIZATION",
+            "source_kind": "HTTP_REQUEST"
+          },
+          "ruleId": "WT-CODE-005"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "WolfTrap scan-code",
+          "rules": [
+            {
+              "id": "WT-CODE-001",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-78"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches shell command text"
+              }
+            },
+            {
+              "id": "WT-CODE-002",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-95"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches dynamic Python execution"
+              }
+            },
+            {
+              "id": "WT-CODE-003",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-89"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches SQL query text"
+              }
+            },
+            {
+              "id": "WT-CODE-004",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-918"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches an outbound request URL"
+              }
+            },
+            {
+              "id": "WT-CODE-005",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-502"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches unsafe deserialization"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

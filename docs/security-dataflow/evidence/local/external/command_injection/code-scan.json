@@ -1,0 +1,463 @@
+{
+  "coverage": {
+    "analysis_limits": {
+      "ast_nodes": 60000,
+      "call_depth": 8,
+      "eval_steps": 120000,
+      "expression_depth": 48,
+      "findings": 256,
+      "flows_per_value": 16,
+      "issues": 256,
+      "source_bytes": 2097152,
+      "source_files": 64,
+      "trace_locations": 64,
+      "value_items": 128
+    },
+    "directory_entries_seen": 0,
+    "entries_excluded_or_unsupported": 0,
+    "excluded_directories": [
+      ".git",
+      "node_modules"
+    ],
+    "file_limits": {
+      "depth": 12,
+      "entries": 1024,
+      "file_bytes": 262144,
+      "files": 64,
+      "total_bytes": 2097152
+    },
+    "input_digest": "bd43662aa4c4b4e165b8818b6a5c37d8baf2716705a0fc38621015824b21b35f",
+    "input_files": [
+      {
+        "bytes": 2783,
+        "lines": 81,
+        "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+        "sha256": "cca25fccbcf7f4c8a9e3b91ef423dbfcefaa831f229c43f0527a428ef3a89dd5",
+        "source_path_sha256": "7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede"
+      }
+    ],
+    "python_analysis": {
+      "counters": {
+        "ast_nodes": 325,
+        "eval_steps": 182,
+        "files_parsed": 1,
+        "files_selected": 1,
+        "functions_analyzed": 8,
+        "sinks_considered": 9,
+        "source_bytes": 2783
+      },
+      "issues": [
+        {
+          "line": 1,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+          "reason": "UNRESOLVED_IMPORT"
+        },
+        {
+          "line": 26,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+          "reason": "UNSUPPORTED_PROCESS_ARGUMENT_SHAPE"
+        },
+        {
+          "line": 57,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+          "reason": "UNSUPPORTED_PROCESS_ARGUMENT_SHAPE"
+        },
+        {
+          "line": 58,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+          "reason": "UNSUPPORTED_PROCESS_ARGUMENT_SHAPE"
+        },
+        {
+          "line": 59,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+          "reason": "UNSUPPORTED_PROCESS_ARGUMENT_SHAPE"
+        },
+        {
+          "line": 72,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+          "reason": "UNRESOLVED_CALL"
+        },
+        {
+          "line": 79,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+          "reason": "UNRESOLVED_CALL"
+        }
+      ]
+    },
+    "selection_mode": "explicit",
+    "supported_extensions": [
+      ".py"
+    ]
+  },
+  "errors": [],
+  "external_systems_contacted": false,
+  "findings": [
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-78",
+      "id": "WT-CODE-07912151B11BF3A236C6",
+      "line": 13,
+      "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-001",
+      "sink_kind": "SHELL_COMMAND",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches shell command text",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 11,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 11,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 11,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 13,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 13,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        }
+      ]
+    },
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-78",
+      "id": "WT-CODE-03BE9325222BFF02F2D6",
+      "line": 20,
+      "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-001",
+      "sink_kind": "SHELL_COMMAND",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches shell command text",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 18,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 18,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 18,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 20,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 20,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        }
+      ]
+    },
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-78",
+      "id": "WT-CODE-BF3ACAE852EDFE5341F8",
+      "line": 33,
+      "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-001",
+      "sink_kind": "SHELL_COMMAND",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches shell command text",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 31,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 31,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 31,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 33,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 33,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        }
+      ]
+    },
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-78",
+      "id": "WT-CODE-38A2974F9511F087EB7A",
+      "line": 41,
+      "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-001",
+      "sink_kind": "SHELL_COMMAND",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches shell command text",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 38,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 38,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 38,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 41,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        }
+      ]
+    },
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-78",
+      "id": "WT-CODE-8E6A16093710995B5AA3",
+      "line": 42,
+      "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-001",
+      "sink_kind": "SHELL_COMMAND",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches shell command text",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 38,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 38,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 38,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 42,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        }
+      ]
+    },
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-78",
+      "id": "WT-CODE-1323EBF38E9A2375CDC6",
+      "line": 55,
+      "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-001",
+      "sink_kind": "SHELL_COMMAND",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches shell command text",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 54,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 54,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 54,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 55,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        }
+      ]
+    },
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-78",
+      "id": "WT-CODE-77A76ABA9EB8ACFB4AB4",
+      "line": 56,
+      "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-001",
+      "sink_kind": "SHELL_COMMAND",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches shell command text",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 54,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 54,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 54,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 56,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        }
+      ]
+    },
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-78",
+      "id": "WT-CODE-A2D7F88D566F7E5BB6D2",
+      "line": 73,
+      "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-001",
+      "sink_kind": "SHELL_COMMAND",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches shell command text",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 71,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 71,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 71,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 73,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 73,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        }
+      ]
+    },
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-78",
+      "id": "WT-CODE-B7713AF8A41392ABED28",
+      "line": 80,
+      "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-001",
+      "sink_kind": "SHELL_COMMAND",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches shell command text",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 78,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 78,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 78,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 80,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 80,
+          "path": "source-7b45d1f7c4cc3edadbdb4e790d904ca3543a35a2dd7ed517209f6bec71e66ede.py"
+        }
+      ]
+    }
+  ],
+  "inspected_source_modified": false,
+  "limitations": [
+    "Only the selected Python snapshot and the documented source, transform and sink models are analyzed.",
+    "A source-to-sink trace is a possible static flow, not proof that a route is reachable or exploitable.",
+    "Potential severity describes possible impact; every finding remains conditional and requires review.",
+    "Unknown transformations, unsupported semantics and exhausted limits are coverage gaps, not evidence of safety.",
+    "External policy, authentication, network reachability and runtime isolation are not established by this scan.",
+    "No pattern match is not a security certification; unsupported languages and patterns can contain flaws.",
+    "Double collection detects ordinary source changes but does not create an atomic filesystem snapshot.",
+    "Evidence verification checks internal consistency, not producer authenticity, original source or exploitability.",
+    "Path hashes conceal names but can be guessed; source text, credential values and original paths are omitted."
+  ],
+  "model_used": false,
+  "qualification": {
+    "complete_input": false,
+    "confirmed_vulnerabilities": 0,
+    "limited_not_exhaustive": true,
+    "status": "INCONCLUSIVE"
+  },
+  "schema": "wolftrap.code-scan/v1",
+  "summary": {
+    "analysis_issues": 7,
+    "files_inspected": 1,
+    "findings": 9,
+    "input_errors": 0
+  },
+  "target_code_executed": false
+}

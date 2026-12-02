@@ -1,0 +1,86 @@
+{
+  "coverage": {
+    "analysis_limits": {
+      "ast_nodes": 60000,
+      "call_depth": 8,
+      "eval_steps": 120000,
+      "expression_depth": 48,
+      "findings": 256,
+      "flows_per_value": 16,
+      "issues": 256,
+      "source_bytes": 2097152,
+      "source_files": 64,
+      "trace_locations": 64,
+      "value_items": 128
+    },
+    "directory_entries_seen": 0,
+    "entries_excluded_or_unsupported": 0,
+    "excluded_directories": [
+      ".git",
+      "node_modules"
+    ],
+    "file_limits": {
+      "depth": 12,
+      "entries": 1024,
+      "file_bytes": 262144,
+      "files": 64,
+      "total_bytes": 2097152
+    },
+    "input_digest": "338177330255874d8e1345fbcf4af0bd1654cf8f07eccb1db96a280122a4fb99",
+    "input_files": [
+      {
+        "bytes": 50,
+        "lines": 4,
+        "path": "source-b10564ab7d2c520cdd0243874879fb0a782862c3c902ab535faabe57d5a505e1.py",
+        "sha256": "8b16434b52c0edd540a6e83f67d41e0ccae9792fb0ad1e31c265e35bd409c8c8",
+        "source_path_sha256": "b10564ab7d2c520cdd0243874879fb0a782862c3c902ab535faabe57d5a505e1"
+      }
+    ],
+    "python_analysis": {
+      "counters": {
+        "ast_nodes": 17,
+        "eval_steps": 9,
+        "files_parsed": 1,
+        "files_selected": 1,
+        "functions_analyzed": 0,
+        "sinks_considered": 0,
+        "source_bytes": 50
+      },
+      "issues": []
+    },
+    "selection_mode": "explicit",
+    "supported_extensions": [
+      ".py"
+    ]
+  },
+  "errors": [],
+  "external_systems_contacted": false,
+  "findings": [],
+  "inspected_source_modified": false,
+  "limitations": [
+    "Only the selected Python snapshot and the documented source, transform and sink models are analyzed.",
+    "A source-to-sink trace is a possible static flow, not proof that a route is reachable or exploitable.",
+    "Potential severity describes possible impact; every finding remains conditional and requires review.",
+    "Unknown transformations, unsupported semantics and exhausted limits are coverage gaps, not evidence of safety.",
+    "External policy, authentication, network reachability and runtime isolation are not established by this scan.",
+    "No pattern match is not a security certification; unsupported languages and patterns can contain flaws.",
+    "Double collection detects ordinary source changes but does not create an atomic filesystem snapshot.",
+    "Evidence verification checks internal consistency, not producer authenticity, original source or exploitability.",
+    "Path hashes conceal names but can be guessed; source text, credential values and original paths are omitted."
+  ],
+  "model_used": false,
+  "qualification": {
+    "complete_input": true,
+    "confirmed_vulnerabilities": 0,
+    "limited_not_exhaustive": true,
+    "status": "NO_PATTERN_MATCH"
+  },
+  "schema": "wolftrap.code-scan/v1",
+  "summary": {
+    "analysis_issues": 0,
+    "files_inspected": 1,
+    "findings": 0,
+    "input_errors": 0
+  },
+  "target_code_executed": false
+}

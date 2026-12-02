@@ -1,0 +1,218 @@
+{
+  "coverage": {
+    "analysis_limits": {
+      "ast_nodes": 60000,
+      "call_depth": 8,
+      "eval_steps": 120000,
+      "expression_depth": 48,
+      "findings": 256,
+      "flows_per_value": 16,
+      "issues": 256,
+      "source_bytes": 2097152,
+      "source_files": 64,
+      "trace_locations": 64,
+      "value_items": 128
+    },
+    "directory_entries_seen": 0,
+    "entries_excluded_or_unsupported": 0,
+    "excluded_directories": [
+      ".git",
+      "node_modules"
+    ],
+    "file_limits": {
+      "depth": 12,
+      "entries": 1024,
+      "file_bytes": 262144,
+      "files": 64,
+      "total_bytes": 2097152
+    },
+    "input_digest": "39ecc7f0b9bbc3b1e1ed52dfe975b9ad5f37ab31620a86a4dcee7e187059ee03",
+    "input_files": [
+      {
+        "bytes": 2056,
+        "lines": 52,
+        "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py",
+        "sha256": "9fd86b9e7fe5046e022b390cf0b66944dd25270b77fec76d7ea5f639f6ce209d",
+        "source_path_sha256": "2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94"
+      }
+    ],
+    "python_analysis": {
+      "counters": {
+        "ast_nodes": 202,
+        "eval_steps": 110,
+        "files_parsed": 1,
+        "files_selected": 1,
+        "functions_analyzed": 6,
+        "sinks_considered": 3,
+        "source_bytes": 2056
+      },
+      "issues": [
+        {
+          "line": 2,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py",
+          "reason": "UNRESOLVED_IMPORT"
+        },
+        {
+          "line": 29,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py",
+          "reason": "UNRESOLVED_CALL"
+        },
+        {
+          "line": 40,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py",
+          "reason": "UNRESOLVED_CALL"
+        },
+        {
+          "line": 48,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py",
+          "reason": "UNRESOLVED_CALL"
+        },
+        {
+          "line": 51,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py",
+          "reason": "UNRESOLVED_CALL"
+        }
+      ]
+    },
+    "selection_mode": "explicit",
+    "supported_extensions": [
+      ".py"
+    ]
+  },
+  "errors": [],
+  "external_systems_contacted": false,
+  "findings": [
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-918",
+      "id": "WT-CODE-48450D05B1A44779CA28",
+      "line": 9,
+      "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-004",
+      "sink_kind": "HTTP_URL",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches an outbound request URL",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 7,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 7,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 7,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 9,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py"
+        }
+      ]
+    },
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-918",
+      "id": "WT-CODE-9A5A3F09987B8BA4B91A",
+      "line": 17,
+      "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-004",
+      "sink_kind": "HTTP_URL",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches an outbound request URL",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 14,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 14,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 14,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 17,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py"
+        }
+      ]
+    },
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-918",
+      "id": "WT-CODE-A97DCF36A2FCF5FBC9C5",
+      "line": 22,
+      "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-004",
+      "sink_kind": "HTTP_URL",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches an outbound request URL",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 20,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 20,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 20,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 22,
+          "path": "source-2ada4feb78477a2cbb0c1399ba1326e066d04a42220f7d6d79bdbe5e9cfc1c94.py"
+        }
+      ]
+    }
+  ],
+  "inspected_source_modified": false,
+  "limitations": [
+    "Only the selected Python snapshot and the documented source, transform and sink models are analyzed.",
+    "A source-to-sink trace is a possible static flow, not proof that a route is reachable or exploitable.",
+    "Potential severity describes possible impact; every finding remains conditional and requires review.",
+    "Unknown transformations, unsupported semantics and exhausted limits are coverage gaps, not evidence of safety.",
+    "External policy, authentication, network reachability and runtime isolation are not established by this scan.",
+    "No pattern match is not a security certification; unsupported languages and patterns can contain flaws.",
+    "Double collection detects ordinary source changes but does not create an atomic filesystem snapshot.",
+    "Evidence verification checks internal consistency, not producer authenticity, original source or exploitability.",
+    "Path hashes conceal names but can be guessed; source text, credential values and original paths are omitted."
+  ],
+  "model_used": false,
+  "qualification": {
+    "complete_input": false,
+    "confirmed_vulnerabilities": 0,
+    "limited_not_exhaustive": true,
+    "status": "INCONCLUSIVE"
+  },
+  "schema": "wolftrap.code-scan/v1",
+  "summary": {
+    "analysis_issues": 5,
+    "files_inspected": 1,
+    "findings": 3,
+    "input_errors": 0
+  },
+  "target_code_executed": false
+}

@@ -1,0 +1,20 @@
+{
+  "files": {
+    "effect-scan.json": {
+      "bytes": 3412,
+      "sha256": "439a80c841572d2c9198a8b235063dd19826082fba0f39f7b19c75020734ef2a"
+    },
+    "effect-scan.md": {
+      "bytes": 696,
+      "sha256": "1b0391a40578598fe6e86d71d88f5cb24a3d1ead374cbaeb6d5524e5bbdfca8c"
+    },
+    "effect-scan.sarif": {
+      "bytes": 3325,
+      "sha256": "0b26d93729eb4319336858eb309bf821df147fe2e3a3757695bf81a95e30c690"
+    }
+  },
+  "input_digest": "295b6b958420be7585c7b4f73079486c00c5aaa806b8a0832d3befc6db8032ae",
+  "qualification_status": "INCONCLUSIVE",
+  "schema": "wolftrap.stage5.2.effect-manifest/v2",
+  "state": "COMPLETE"
+}

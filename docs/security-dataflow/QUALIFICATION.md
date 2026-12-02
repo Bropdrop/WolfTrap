@@ -2,10 +2,18 @@
 
 Updated: 2026-12-02.
 
-Status: IMPLEMENTED; full source-bound local and hosted qualification pending.
-This is a draft extension to the qualified static-authority scanner at
+Status: local and hosted qualification PASSED for the documented acceptance
+gate; overall assessment `LIMITATIONS_OBSERVED` because one scored safe
+proposition still produces a conservative false positive.
+
+Preserved in [draft PR #62](https://github.com/Bropdrop/WolfTrap/pull/62).
+This is an extension to the qualified static-authority scanner at
 `8c4053a46f9d4bda9d91f59381e7ffeea783aa00`. It is not a release, merge or
 production deployment. No additional OpenAI API calls were made for this work.
+
+Qualified source commit: `d03129a60e312c79221f0b18691f5842d98fa1f7`.
+Qualified tree: `2af7c5c13fb4b741f163c946c7363f6a9446c637`.
+The later evidence-preservation commit changes documentation/evidence only.
 
 ## Implemented and exercised
 
@@ -19,6 +27,13 @@ Focused tests passed in a fresh process:
 - 52 separately authored adversarial tests.
 - 34 source-reader, report, CLI, evidence-integrity and source-binding tests.
 - Total: 130 focused tests, zero failures or errors.
+
+The full regression suite passed **637 tests**, locally and in
+[GitHub Actions run 46813144616](https://github.com/Bropdrop/WolfTrap/actions/runs/46813144616),
+attempt 1. Both recorded zero failures, errors, skipped tests, expected failures
+or unexpected successes, and a clean, stable exact source revision. The hosted
+qualification verified a distinct network namespace with only loopback present;
+the local run did not claim namespace isolation.
 
 The independent review caught and repaired list insertion, unary-negative
 indexing, reversed slices, in-place list aliasing/growth limits, numeric URL
@@ -78,6 +93,26 @@ for the Requests fixture. The source bytes, required-flow labels, safe labels,
 counts and frozen specification hash remain unchanged.
 
 ## Evidence and interpretation
+
+Preserved evidence includes:
+
+- [Full local qualification](evidence/local/qualification.json) and
+  [637-test result](evidence/local/unit-tests.json).
+- All 132 local output files, including control reports, SARIF, manifests and
+  comparisons to the unchanged effect scanner, under `evidence/local/`.
+- [Hosted qualification](evidence/hosted-qualification.json),
+  [download and comparison verification](evidence/hosted-verification.json),
+  and [selected hosted log lines](evidence/hosted-log-excerpts.txt).
+- [SHA-256 inventory](evidence/SHA256SUMS) of the preserved evidence.
+
+The hosted artifact is `wolftrap-security-dataflow`, ID `15571623425`, 135,553
+bytes. Its GitHub-reported ZIP SHA-256 is
+`f459375b6d5305320cb9ae4653fee95982eacb1c98e493b1dce2e04582ec6c30`.
+The ZIP was downloaded, its digest checked, all 132 members validated and every
+manifest entry checked. Its 131 non-qualification files match local bytes
+exactly. The qualification report differs only in the verified network
+namespace value. Hosted retention is 14 days; the evidence is also preserved
+in this repository.
 
 For every qualification control, the script checks internal report consistency
 and reanalyzes the source to require an exact match. A separate unit test shows
