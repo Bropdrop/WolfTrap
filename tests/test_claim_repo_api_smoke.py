@@ -80,7 +80,7 @@ class ClaimRepoApiSmokeTests(unittest.TestCase):
     def git(self, *args):
         return subprocess.run(
             ["git", "-c", "core.hooksPath=/dev/null", "-c", "user.name=WolfTrap fixture",
-             "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false",
+             "-c", "user.email=fixture@example.com", "-c", "commit.gpgsign=false",
              "-c", "init.defaultBranch=fixture", "-C", str(self.root), *args],
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10,
         ).stdout
