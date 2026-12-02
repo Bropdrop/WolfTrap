@@ -197,6 +197,37 @@ def _verify_effects(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def _scan_code(arguments: argparse.Namespace) -> int:
+    from .code_scan import scan_code
+
+    outcome = scan_code(arguments.root, arguments.output_dir, files=arguments.file)
+    summary = outcome.report["summary"]
+    print(f"{outcome.report['qualification']['status']}: "
+          f"{summary['files_inspected']} Python files; "
+          f"{summary['findings']} conditional source-to-sink signal(s); "
+          f"{summary['input_errors']} input error(s); "
+          f"{summary['analysis_issues']} analysis gap(s).")
+    return outcome.exit_code
+
+
+def _verify_code(arguments: argparse.Namespace) -> int:
+    from .code_scan import verify_code_evidence, verify_code_source
+
+    if arguments.root is None:
+        if arguments.file is not None:
+            raise ValueError("verify-code --file requires --root")
+        report = verify_code_evidence(arguments.evidence_dir)
+        mode = "INTERNAL_CONSISTENCY"
+        limitation = "Internal consistency only; source authenticity and exploitability are unverified."
+    else:
+        report = verify_code_source(arguments.evidence_dir, arguments.root, files=arguments.file)
+        mode = "SOURCE_REANALYZED"
+        limitation = "Supplied source and static analysis match; producer identity and runtime exploitability are unverified."
+    print(f"VERIFIED_EVIDENCE {mode}: {report['qualification']['status']}; "
+          f"{report['summary']['findings']} conditional source-to-sink signal(s). {limitation}")
+    return 0
+
+
 def _scan_go_authority(arguments: argparse.Namespace) -> int:
     from .go_scan import scan_go_authority
 
@@ -617,6 +648,23 @@ def build_parser() -> argparse.ArgumentParser:
     effect_verify = subparsers.add_parser("verify-effects", help="verify saved Stage 5.2 evidence")
     effect_verify.add_argument("--evidence-dir", required=True)
     effect_verify.set_defaults(handler=_verify_effects)
+
+    code_scanner = subparsers.add_parser(
+        "scan-code", help="offline bounded Python security source-to-sink review")
+    code_scanner.add_argument("--root", required=True)
+    code_scanner.add_argument("--output-dir", required=True)
+    code_scanner.add_argument("--file", action="append",
+                              help="explicit root-relative Python source file (repeatable)")
+    code_scanner.set_defaults(handler=_scan_code)
+
+    code_verify = subparsers.add_parser(
+        "verify-code", help="verify saved code-scan evidence for internal consistency")
+    code_verify.add_argument("--evidence-dir", required=True)
+    code_verify.add_argument("--root", help=(
+        "re-analyze a fully readable input snapshot; saved input-error reports cannot bind"))
+    code_verify.add_argument("--file", action="append",
+                             help="original explicit Python selection for --root (repeatable)")
+    code_verify.set_defaults(handler=_verify_code)
 
     go_scanner = subparsers.add_parser(
         "scan-go-authority", help="offline conditional Go tool-permission and egress review")

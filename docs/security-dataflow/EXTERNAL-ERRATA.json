@@ -1,0 +1,14 @@
+{
+  "schema": "wolftrap.security-dataflow.external-errata/v1",
+  "specification_sha256": "f0a83c7da0bc1ce7e345336fbd42dfe7fb7a25276b11535b3d7fd59592183d49",
+  "does_not_change_scored_propositions": true,
+  "corrections": [
+    {
+      "file": "test_requests.py",
+      "field": "out_of_scope[0].lines",
+      "recorded": [29, 41, 53],
+      "correct": [29, 40, 51],
+      "reason": "The annotation transcribed two unscored call locations incorrectly. The original source and all fifteen required-flow and three safe-control labels remain unchanged."
+    }
+  ]
+}
