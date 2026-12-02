@@ -1,3 +1,6 @@
+> Historical first attempt. The completed natural-source trial is in [RESULTS-v2.md](RESULTS-v2.md),
+> the completed control trial is in [RESULTS-controls-v1.md](RESULTS-controls-v1.md), and current cumulative accounting is in [ACCOUNTING-RESULTS.json](ACCOUNTING-RESULTS.json).
+
 # Repository API smoke result
 
 Status: **INCONCLUSIVE — provider request rejected**.

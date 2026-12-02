@@ -1,6 +1,7 @@
 # Bounded authored-control API trial
 
-Status: **PREPARED_NOT_RUN**.
+Status: **COMPLETE**. The probe and all 16 reviews completed and were
+provisionally adjudicated; see [RESULTS-controls-v1.md](RESULTS-controls-v1.md).
 
 The six natural-source reviews completed in [RESULTS-v2.md](RESULTS-v2.md).
 They exposed a wrong rule assignment and shared non-supporting finding

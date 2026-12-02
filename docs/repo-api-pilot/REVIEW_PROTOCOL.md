@@ -1,3 +1,5 @@
+> Original proposed larger protocol. Completed bounded results are recorded separately in [RESULTS-v2.md](RESULTS-v2.md) and [RESULTS-controls-v1.md](RESULTS-controls-v1.md). The original 20-packet experiment is not claimed complete.
+
 # Repository API pilot: review protocol
 
 **State: PREPARED_NOT_RUN.** This is a proposed comparison protocol, not an API

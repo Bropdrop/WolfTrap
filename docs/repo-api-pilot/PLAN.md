@@ -1,13 +1,14 @@
 # WolfTrap repository API pilot
 
-Status: **LARGER_BENCHMARK_PENDING**. Prepared on 2026-12-02 UTC (2026-12-01 in America/Halifax).
+Status: **BOUNDED_TRIALS_COMPLETE; ORIGINAL_LARGER_BENCHMARK_PENDING**. Prepared on 2026-12-02 UTC (2026-12-01 in America/Halifax).
 
 This document describes the larger controlled benchmark. The first integration step
 is the separate six-request, $2 smoke trial in [SMOKE.md](SMOKE.md), which uses
 matched full-file source sets and a single-use launch claim. Its outcome is recorded in [RESULTS.md](RESULTS.md) and is not counted as a
 completed controlled benchmark. The owner has since authorized a total USD 20 testing ceiling.
-A fresh probe plus six-review run is prepared in [RETRY-v2.md](RETRY-v2.md),
-with the prior reservation carried in [ACCOUNTING-v2.json](ACCOUNTING-v2.json).
+The six paired natural-source reviews completed in [RESULTS-v2.md](RESULTS-v2.md).
+Eight authored cases then received 16 paired reviews; [RESULTS-controls-v1.md](RESULTS-controls-v1.md) records their provisional adjudication.
+Current cumulative accounting is in [ACCOUNTING-RESULTS.json](ACCOUNTING-RESULTS.json).
 
 ## Decision this experiment should inform
 
@@ -160,11 +161,11 @@ responses, a durable reservation ledger and encrypted detailed evidence.
 The first actual run counted six requests but halted on its first generation
 rejection; RESULTS.md preserves the outcome and its limitations.
 
-The owner reports saving the replacement `OPENAI_API_KEY` in WolfTrap's
-Actions secrets. The v2 run first tests that credential with a tiny readiness
-request. Secret placement alone does not verify provider billing context or
-model access. The credential remains in the live runner environment and is
-not copied into this repository, prompts, source packets, reports or chat.
+The replacement `OPENAI_API_KEY` in WolfTrap's Actions secrets passed readiness
+and the six natural-source reviews. A separately claimed control phase then
+completed another readiness probe and 16 reviews. The credential remains in
+the live runner environment and is not copied into this repository, prompts,
+source packets, reports or chat.
 
 Existing offline qualification workflows remain separate from the explicit,
 single-use paid trial. The historical provider adapter is not a completed
@@ -201,13 +202,14 @@ bounded effects and independently observable state.
 - Public repository pins and review focus: verified.
 - Natural source packets: prepared by the corpus manifest and verifier.
 - Full-file static preparation: completed and verified for 18 source files; see PREPARATION.json.
-- Authored controls and blinded labels: pending.
-- Matched-context final experiment: pending.
+- Authored controls and pre-output provisional labels: completed for the separate eight-case control trial; the original CI/resource-limit cases remain outside that revision.
+- Matched-context bounded trials: six natural-source reviews and 16 authored-control reviews completed; original 20-packet experiment remains pending.
 - Larger benchmark adapter/ledger integration: pending; the bounded v2 smoke
   adapter and launch claim are described in RETRY-v2.md.
-- Corrected repository secret placement: reported by owner; live readiness still pending.
+- Corrected repository credential: readiness and both bounded live phases succeeded.
 - First live attempt: stopped, zero completed reviews; RESULTS.md records it.
-- Fresh v2 live reviews, bill reconciliation and larger benchmark results: pending.
+- Fresh v2 and authored-control reviews: completed with provisional source adjudication.
+- Provider invoice reconciliation and original larger benchmark: pending; no further paid run is scheduled.
 
 Preserve preparation on `research/repo-api-pilot-v1`. Existing no-merge and
 no-production-release holds remain in effect. No third-party repository or
