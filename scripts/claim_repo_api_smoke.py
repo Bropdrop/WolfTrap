@@ -23,12 +23,14 @@ from typing import Callable, Mapping
 
 REPOSITORY = "Bropdrop/WolfTrap"
 SOURCE_REF = "refs/heads/research/repo-api-pilot-v1"
-CLAIM_REF = "refs/heads/research/api-smoke-claim-2026-12-01-v1"
-RUN_ID = "wolftrap-repo-api-smoke-2026-12-01-v1"
+CLAIM_REF = "refs/heads/research/api-smoke-claim-2026-12-01-v2"
+RUN_ID = "wolftrap-repo-api-smoke-2026-12-01-v2"
 MODEL = "gpt-6.1-terra"
-MAX_GENERATION_REQUESTS = 6
-BUDGET_USD = "2.00"
-LAUNCH_PATH = "docs/repo-api-pilot/LAUNCH.json"
+# One readiness probe, followed only on success by six paired source reviews.
+MAX_GENERATION_REQUESTS = 7
+# The owner raised the total ceiling to $20; retain v1's unresolved reservation.
+BUDGET_USD = "19.7747375"  # $20.00 - $0.2252625; not provider-reported spending.
+LAUNCH_PATH = "docs/repo-api-pilot/LAUNCH-v2.json"
 PREPARATION_PATH = "docs/repo-api-pilot/PREPARATION.json"
 SCHEMA_PATH = "docs/repo-api-pilot/response.schema.json"
 LAUNCH_FIELDS = frozenset({
@@ -245,7 +247,7 @@ def acquire_claim(head: str, token: str, *, connection_factory=None) -> None:
             "Authorization": "Bearer " + token,
             "Accept": "application/vnd.github+json",
             "Content-Type": "application/json",
-            "User-Agent": "WolfTrap-repo-api-smoke-claim/1",
+            "User-Agent": "WolfTrap-repo-api-smoke-claim/2",
             "X-GitHub-Api-Version": "2026-03-10",
         })
         response = connection.getresponse()

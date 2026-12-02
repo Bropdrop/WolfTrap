@@ -1,3 +1,6 @@
+> Historical v1 design. Its stopped result is preserved in [RESULTS.md](RESULTS.md).
+> The fresh v2 run and revised owner-authorized ceiling are documented in [RETRY-v2.md](RETRY-v2.md).
+
 # First live repository smoke trial
 
 Status: LIVE_ATTEMPT_STOPPED — the provider rejected the first generation.

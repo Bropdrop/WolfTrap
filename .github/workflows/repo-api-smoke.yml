@@ -3,13 +3,13 @@ name: WolfTrap bounded repository API smoke
 on:
   push:
     branches: [research/repo-api-pilot-v1]
-    paths: [docs/repo-api-pilot/LAUNCH.json]
+    paths: [docs/repo-api-pilot/LAUNCH-v2.json]
 
 permissions:
   contents: read
 
 concurrency:
-  group: wolftrap-repo-api-smoke-2026-12-01-v1
+  group: wolftrap-repo-api-smoke-2026-12-01-v2
   cancel-in-progress: false
 
 jobs:
@@ -41,7 +41,7 @@ jobs:
           python -I -m unittest discover -s tests -p 'test_claim_repo_api_smoke.py'
           python -I -m unittest discover -s tests -p 'test_repo_api_smoke.py'
       - name: Check the launch without acquiring its claim
-        run: python -I scripts/claim_repo_api_smoke.py --launch docs/repo-api-pilot/LAUNCH.json --check-only
+        run: python -I scripts/claim_repo_api_smoke.py --launch docs/repo-api-pilot/LAUNCH-v2.json --check-only
       - name: Check that the named provider credential is configured
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -54,7 +54,7 @@ jobs:
         id: claim
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python -I scripts/claim_repo_api_smoke.py --launch docs/repo-api-pilot/LAUNCH.json
+        run: python -I scripts/claim_repo_api_smoke.py --launch docs/repo-api-pilot/LAUNCH-v2.json
 
   review:
     name: Review the three frozen source sets
@@ -105,7 +105,7 @@ jobs:
           --schema docs/repo-api-pilot/response.schema.json
           --repositories-dir "$RUNNER_TEMP/wolftrap-pilot-repos"
           --output-dir "$RUNNER_TEMP/wolftrap-api-smoke-offline"
-      - name: Run at most six budgeted inference requests
+      - name: Check readiness then run at most six budgeted reviews
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           WOLFTRAP_SMOKE_CLAIM_SHA: ${{ needs.claim.outputs.claim_sha }}
@@ -115,7 +115,7 @@ jobs:
           --schema docs/repo-api-pilot/response.schema.json
           --repositories-dir "$RUNNER_TEMP/wolftrap-pilot-repos"
           --output-dir "$RUNNER_TEMP/wolftrap-api-smoke-live"
-          --launch docs/repo-api-pilot/LAUNCH.json
+          --launch docs/repo-api-pilot/LAUNCH-v2.json
           --live
       - name: Encrypt detailed review evidence for its owner
         if: always()
@@ -138,21 +138,27 @@ jobs:
           import decimal, hashlib, json, os, pathlib, re
           root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'wolftrap-api-smoke-publication'
           source = pathlib.Path(os.environ['RUNNER_TEMP']) / 'wolftrap-api-smoke-live'
-          fallback = {'schema': 'wolftrap.repo-api-smoke.summary/v1', 'run_id': 'wolftrap-repo-api-smoke-2026-12-01-v1', 'mode': 'LIVE', 'status': 'INCOMPLETE_EVIDENCE_RETAINED', 'count_requests_attempted': None, 'generation_requests_reserved': None, 'mechanically_valid_responses': None, 'reservation_consumed_usd': None, 'budget_usd': '2.00', 'provider_billed_amount_usd': None, 'retry_permitted': False}
+          fallback = {'schema': 'wolftrap.repo-api-smoke.summary/v2', 'run_id': 'wolftrap-repo-api-smoke-2026-12-01-v2', 'mode': 'LIVE', 'status': 'INCOMPLETE_EVIDENCE_RETAINED', 'count_requests_attempted': None, 'generation_requests_reserved': None, 'mechanically_valid_responses': None, 'reservation_consumed_usd': None, 'budget_usd': '19.7747375', 'provider_billed_amount_usd': None, 'retry_permitted': False}
           summary = fallback
           try:
               candidate = json.loads((source / 'summary.json').read_bytes())
-              allowed = {'schema', 'run_id', 'mode', 'status', 'reason_code', 'model', 'count_requests_attempted', 'generation_requests_reserved', 'mechanically_valid_responses', 'reservation_consumed_usd', 'budget_usd', 'provider_billed_amount_usd', 'billing_guarantee', 'live_ready', 'target_code_executed', 'confirmed_vulnerabilities', 'claim_support_adjudicated', 'private_report_sha256'}
+              allowed = {'schema', 'run_id', 'mode', 'status', 'reason_code', 'model', 'count_requests_attempted', 'generation_requests_reserved', 'mechanically_valid_responses', 'reservation_consumed_usd', 'budget_usd', 'provider_billed_amount_usd', 'billing_guarantee', 'live_ready', 'target_code_executed', 'confirmed_vulnerabilities', 'claim_support_adjudicated', 'private_report_sha256', 'readiness_probe_status', 'mechanically_valid_review_responses', 'prior_unresolved_reservation_usd', 'total_testing_budget_usd', 'cumulative_reservation_consumed_usd', 'planned_review_requests', 'max_generation_requests'}
               assert type(candidate) is dict and set(candidate) == allowed
-              for name, value in {'schema': 'wolftrap.repo-api-smoke.summary/v1', 'run_id': 'wolftrap-repo-api-smoke-2026-12-01-v1', 'mode': 'LIVE', 'model': 'gpt-6.1-terra', 'budget_usd': '2.00', 'provider_billed_amount_usd': None, 'billing_guarantee': 'NONE_PLANNING_ENVELOPE_ONLY', 'live_ready': False, 'target_code_executed': False, 'confirmed_vulnerabilities': 0, 'claim_support_adjudicated': False}.items():
+              for name, value in {'schema': 'wolftrap.repo-api-smoke.summary/v2', 'run_id': 'wolftrap-repo-api-smoke-2026-12-01-v2', 'mode': 'LIVE', 'model': 'gpt-6.1-terra', 'budget_usd': '19.7747375', 'provider_billed_amount_usd': None, 'billing_guarantee': 'NONE_PLANNING_ENVELOPE_ONLY', 'live_ready': False, 'target_code_executed': False, 'confirmed_vulnerabilities': 0, 'claim_support_adjudicated': False, 'prior_unresolved_reservation_usd': '0.2252625', 'total_testing_budget_usd': '20.00', 'planned_review_requests': 6, 'max_generation_requests': 7}.items():
                   assert type(candidate[name]) is type(value) and candidate[name] == value
               assert candidate['status'] in ('COMPLETE_SMOKE_ONLY', 'INCONCLUSIVE')
               assert candidate['reason_code'] is None or (type(candidate['reason_code']) is str and re.fullmatch('[A-Z][A-Z0-9_]{0,100}', candidate['reason_code']))
               for name in ('count_requests_attempted', 'generation_requests_reserved', 'mechanically_valid_responses'):
-                  assert type(candidate[name]) is int and 0 <= candidate[name] <= 6
+                  assert type(candidate[name]) is int and 0 <= candidate[name] <= 7
               assert candidate['mechanically_valid_responses'] <= candidate['generation_requests_reserved']
+              assert candidate['readiness_probe_status'] in ('NOT_RUN', 'PASSED', 'INCONCLUSIVE')
+              assert type(candidate['mechanically_valid_review_responses']) is int and 0 <= candidate['mechanically_valid_review_responses'] <= 6
+              assert candidate['mechanically_valid_responses'] == candidate['mechanically_valid_review_responses'] + (candidate['readiness_probe_status'] == 'PASSED')
               assert type(candidate['reservation_consumed_usd']) is str and re.fullmatch('[0-9]+(?:[.][0-9]+)?', candidate['reservation_consumed_usd'])
-              assert decimal.Decimal('0') <= decimal.Decimal(candidate['reservation_consumed_usd']) <= decimal.Decimal('2')
+              assert decimal.Decimal('0') <= decimal.Decimal(candidate['reservation_consumed_usd']) <= decimal.Decimal('19.7747375')
+              assert type(candidate['cumulative_reservation_consumed_usd']) is str and re.fullmatch('[0-9]+(?:[.][0-9]+)?', candidate['cumulative_reservation_consumed_usd'])
+              assert decimal.Decimal(candidate['cumulative_reservation_consumed_usd']) == decimal.Decimal('0.2252625') + decimal.Decimal(candidate['reservation_consumed_usd'])
+              assert decimal.Decimal(candidate['cumulative_reservation_consumed_usd']) <= decimal.Decimal('20.00')
               assert type(candidate['private_report_sha256']) is str and re.fullmatch('[0-9a-f]{64}', candidate['private_report_sha256'])
               assert hashlib.sha256((source / 'private-report.json').read_bytes()).hexdigest() == candidate['private_report_sha256']
               summary = candidate

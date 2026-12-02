@@ -1,11 +1,13 @@
 # WolfTrap repository API pilot
 
-Status: **PREPARED_NOT_RUN**. Prepared on 2026-12-02 UTC (2026-12-01 in America/Halifax).
+Status: **LARGER_BENCHMARK_PENDING**. Prepared on 2026-12-02 UTC (2026-12-01 in America/Halifax).
 
 This document describes the larger controlled benchmark. The first integration step
 is the separate six-request, $2 smoke trial in [SMOKE.md](SMOKE.md), which uses
 matched full-file source sets and a single-use launch claim. Its outcome is recorded in [RESULTS.md](RESULTS.md) and is not counted as a
-completed controlled benchmark.
+completed controlled benchmark. The owner has since authorized a total USD 20 testing ceiling.
+A fresh probe plus six-review run is prepared in [RETRY-v2.md](RETRY-v2.md),
+with the prior reservation carried in [ACCOUNTING-v2.json](ACCOUNTING-v2.json).
 
 ## Decision this experiment should inform
 
@@ -121,10 +123,11 @@ other billable features. They are planning calculations, not a quote or a
 provider billing guarantee. Verify the actual request settings and current
 tariff before live use.
 
-Suggested pilot allocation: **up to $5 USD**, with a **$4.50 operational
-reservation limit**. No new spending approval or enforceable cap is asserted
-by this document. Prior allowances for other experiments do not establish this
-pilot's account, current credit balance, or spend ledger.
+The owner has explicitly authorized a total **USD 20** testing ceiling. This
+is the overall allowance for the ongoing work, including prior retained
+reservations. ACCOUNTING-v2.json records the current allocation. Each later
+phase needs a fresh frozen request plan and claim, with prior reservations
+carried forward; unused allowance does not require spending.
 
 Required accounting behavior before live operation:
 
@@ -151,26 +154,21 @@ PR #60 supplies the offline scanners. Its OpenAI hypothesis provider remains
 disabled. PR #59 supplies a Bedrock request/response codec for Ergo and does
 not provide an OpenAI transport or a connection to this credit project.
 
-A reusable opt-in OpenAI Responses transport exists in the older NeuralScope
-research branch at commit `16fe317401834f0e02e448b337f3bad3e9f7d223`, path
-`research/ns-neuron-001/candidate/wolftrap-neuralscope/neuralscope/api_lab.py`.
-It has a fixed HTTPS destination, no model tools, no retries, bounded responses,
-and redacted evidence. It currently runs synthetic exact-JSON fixtures; its
-budget is an in-memory per-process estimate. Reuse those transport controls
-when implementing a separate repo-review adapter. Do not call that old runner
-a qualified repository benchmark or a durable spending cap.
+The bounded repository adapter now exists in `scripts/repo_api_smoke.py`.
+It uses a fixed HTTPS destination, no model tools, no retries, bounded
+responses, a durable reservation ledger and encrypted detailed evidence.
+The first actual run counted six requests but halted on its first generation
+rejection; RESULTS.md preserves the outcome and its limitations.
 
-The current workspace has no `OPENAI_API_KEY` environment variable. The user
-has stated that they have a key. Secure runner placement is the remaining
-credential question; never put a key in this repository, a prompt, source
-packet, report, command history, or chat. Read it through the runner environment
-or a secure local prompt. Historical Actions-secret setup has not been
-verified as a current credential binding.
+The owner reports saving the replacement `OPENAI_API_KEY` in WolfTrap's
+Actions secrets. The v2 run first tests that credential with a tiny readiness
+request. Secret placement alone does not verify provider billing context or
+model access. The credential remains in the live runner environment and is
+not copied into this repository, prompts, source packets, reports or chat.
 
-Existing qualification workflows intentionally clear credentials and disable
-networking. They cannot spend API credits as currently written. No new paid
-workflow has been dispatched and no paid API call has been made by this
-preparation.
+Existing offline qualification workflows remain separate from the explicit,
+single-use paid trial. The historical provider adapter is not a completed
+repository benchmark or an action-gate qualification.
 
 ## Evaluation and decision rule
 
@@ -205,10 +203,11 @@ bounded effects and independently observable state.
 - Full-file static preparation: completed and verified for 18 source files; see PREPARATION.json.
 - Authored controls and blinded labels: pending.
 - Matched-context final experiment: pending.
-- Larger benchmark adapter/ledger integration: pending; the separate six-request
-  smoke adapter and launch claim are being validated as described in SMOKE.md.
-- Credential/project binding and current credit balance: unverified.
-- Live inference, bill reconciliation, and benchmark results: **NOT RUN**.
+- Larger benchmark adapter/ledger integration: pending; the bounded v2 smoke
+  adapter and launch claim are described in RETRY-v2.md.
+- Corrected repository secret placement: reported by owner; live readiness still pending.
+- First live attempt: stopped, zero completed reviews; RESULTS.md records it.
+- Fresh v2 live reviews, bill reconciliation and larger benchmark results: pending.
 
 Preserve preparation on `research/repo-api-pilot-v1`. Existing no-merge and
 no-production-release holds remain in effect. No third-party repository or

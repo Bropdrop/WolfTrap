@@ -21,6 +21,9 @@ SPEC = importlib.util.spec_from_file_location(
 claim = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(claim)
 SECRET_MARKER = "synthetic-private-token-never-print"
+PREVIOUS_RUN_ID = "wolftrap-repo-api-smoke-2026-12-01-v1"
+PREVIOUS_CLAIM_REF = "refs/heads/research/api-smoke-claim-2026-12-01-v1"
+PREVIOUS_LAUNCH_PATH = "docs/repo-api-pilot/LAUNCH.json"
 
 
 class Response:
@@ -48,15 +51,22 @@ class ClaimRepoApiSmokeTests(unittest.TestCase):
         self.preparation.parent.mkdir(parents=True)
         self.preparation.write_bytes(b'{"state":"OFFLINE_FIXTURE"}\n')
         self.schema.write_bytes(b'{"type":"object"}\n')
+        self.previous_launch = self.root / PREVIOUS_LAUNCH_PATH
+        self.previous_launch_bytes = json.dumps({
+            "run_id": PREVIOUS_RUN_ID, "max_generation_requests": 6,
+            "budget_usd": "2.00", "state": "INERT_PREVIOUS_LAUNCH_FIXTURE",
+        }, sort_keys=True).encode() + b"\n"
+        self.previous_launch.write_bytes(self.previous_launch_bytes)
         self.git("add", ".")
         self.git("commit", "--quiet", "-m", "synthetic preparation")
         self.parent = self.git("rev-parse", "HEAD").decode().strip()
+        self.git("update-ref", PREVIOUS_CLAIM_REF, self.parent)
         self.launch = {
             "expected_parent_sha": self.parent,
             "run_id": claim.RUN_ID,
             "model": claim.MODEL,
-            "max_generation_requests": 6,
-            "budget_usd": "2.00",
+            "max_generation_requests": 7,
+            "budget_usd": "19.7747375",
             "preparation_sha256": hashlib.sha256(self.preparation.read_bytes()).hexdigest(),
             "schema_sha256": hashlib.sha256(self.schema.read_bytes()).hexdigest(),
         }
@@ -156,9 +166,33 @@ class ClaimRepoApiSmokeTests(unittest.TestCase):
         args, kwargs = connection.request.call_args
         self.assertEqual(args, ("POST", "/repos/Bropdrop/WolfTrap/git/refs"))
         self.assertEqual(json.loads(kwargs["body"]), {"ref": claim.CLAIM_REF, "sha": self.head})
+        self.assertNotEqual(json.loads(kwargs["body"])["ref"], PREVIOUS_CLAIM_REF)
         self.assertEqual(kwargs["headers"]["Authorization"], "Bearer " + SECRET_MARKER)
         self.assertEqual(response.read_sizes, [claim.MAX_RESPONSE_BYTES + 1])
         connection.close.assert_called_once()
+        self.assertEqual(self.previous_launch.read_bytes(), self.previous_launch_bytes)
+        self.assertEqual(self.git("rev-parse", PREVIOUS_CLAIM_REF).decode().strip(), self.parent)
+
+    def test_previous_launch_path_and_identity_cannot_authorize_new_trial(self):
+        result = self.assert_preflight_block(extra_args=("--launch", PREVIOUS_LAUNCH_PATH))
+        self.assertEqual(result["reason"], "LAUNCH_PATH_NOT_FIXED")
+        for update in ({"run_id": PREVIOUS_RUN_ID},
+                       {"max_generation_requests": 6}, {"budget_usd": "2.00"}):
+            with self.subTest(field=next(iter(update))):
+                self.amend_launch({**self.launch, **update})
+                result = self.assert_preflight_block()
+                self.assertEqual(result["reason"], "LAUNCH_LIMITS_MISMATCH")
+
+    def test_previous_claim_response_cannot_authorize_new_trial(self):
+        body = json.dumps({"ref": PREVIOUS_CLAIM_REF,
+                           "object": {"type": "commit", "sha": self.head}}).encode()
+        factory, connection, _ = self.http(201, body)
+        code, result, _ = self.invoke(factory=factory)
+        self.assertEqual((code, result["reason"]), (2, "CLAIM_RESPONSE_MISMATCH"))
+        self.assertTrue(result["claim_attempted"])
+        self.assertFalse(result["claim_confirmed"])
+        connection.request.assert_called_once()
+        self.assertEqual(self.output.read_bytes(), b"")
 
     def test_existing_ref_rejects_replay_without_lookup_or_resume(self):
         first, first_connection, _ = self.http()
@@ -252,10 +286,11 @@ class ClaimRepoApiSmokeTests(unittest.TestCase):
             {**self.launch, "expected_parent_sha": "d" * 40},
             {**self.launch, "run_id": "another-run"},
             {**self.launch, "model": "another-model"},
-            {**self.launch, "max_generation_requests": 7},
-            {**self.launch, "max_generation_requests": 6.0},
-            {**self.launch, "budget_usd": 2.0},
-            {**self.launch, "budget_usd": "2.01"},
+            {**self.launch, "max_generation_requests": 8},
+            {**self.launch, "max_generation_requests": 7.0},
+            {**self.launch, "budget_usd": 19.7747375},
+            {**self.launch, "budget_usd": "20.00"},
+            {**self.launch, "budget_usd": "19.77473750"},
             {**self.launch, "preparation_sha256": "f" * 64},
             {**self.launch, "schema_sha256": "e" * 64},
             {**self.launch, "schema_sha256": SECRET_MARKER},
