@@ -1,0 +1,169 @@
+{
+  "runs": [
+    {
+      "invocations": [
+        {
+          "executionSuccessful": false
+        }
+      ],
+      "results": [
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "executionOrder": 1,
+                      "location": {
+                        "message": {
+                          "text": "SOURCE"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-4a5b41e3baadee0baf005de03d6147999639b53fe6da1820bf453dbebf686c95.py"
+                          },
+                          "region": {
+                            "startLine": 2
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 2,
+                      "location": {
+                        "message": {
+                          "text": "ASSIGNMENT"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-4a5b41e3baadee0baf005de03d6147999639b53fe6da1820bf453dbebf686c95.py"
+                          },
+                          "region": {
+                            "startLine": 2
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "executionOrder": 3,
+                      "location": {
+                        "message": {
+                          "text": "SINK"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "source-4a5b41e3baadee0baf005de03d6147999639b53fe6da1820bf453dbebf686c95.py"
+                          },
+                          "region": {
+                            "startLine": 3
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "source-4a5b41e3baadee0baf005de03d6147999639b53fe6da1820bf453dbebf686c95.py"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Untrusted input reaches shell command text. Conditional source-to-sink review required."
+          },
+          "partialFingerprints": {
+            "wolftrap-code/v1": "WT-CODE-80295B20CF63ADBDEB15"
+          },
+          "properties": {
+            "classification": "REVIEW_REQUIRED",
+            "confidence": "CONDITIONAL_SOURCE_FLOW",
+            "cwe": "CWE-78",
+            "potential_severity": "HIGH",
+            "sink_kind": "SHELL_COMMAND",
+            "source_kind": "CONSOLE_INPUT"
+          },
+          "ruleId": "WT-CODE-001"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "WolfTrap scan-code",
+          "rules": [
+            {
+              "id": "WT-CODE-001",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-78"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches shell command text"
+              }
+            },
+            {
+              "id": "WT-CODE-002",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-95"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches dynamic Python execution"
+              }
+            },
+            {
+              "id": "WT-CODE-003",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-89"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches SQL query text"
+              }
+            },
+            {
+              "id": "WT-CODE-004",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-918"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches an outbound request URL"
+              }
+            },
+            {
+              "id": "WT-CODE-005",
+              "properties": {
+                "potential_severity": "HIGH",
+                "tags": [
+                  "CWE-502"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted input reaches unsafe deserialization"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

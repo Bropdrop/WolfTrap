@@ -1,0 +1,187 @@
+{
+  "files": [
+    {
+      "file": "command_injection.py",
+      "issue_reasons": [
+        "UNRESOLVED_CALL",
+        "UNRESOLVED_IMPORT",
+        "UNSUPPORTED_PROCESS_ARGUMENT_SHAPE"
+      ],
+      "required": [
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 13,
+          "rule_id": "WT-CODE-001"
+        },
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 20,
+          "rule_id": "WT-CODE-001"
+        },
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 33,
+          "rule_id": "WT-CODE-001"
+        },
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 41,
+          "rule_id": "WT-CODE-001"
+        },
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 42,
+          "rule_id": "WT-CODE-001"
+        },
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 55,
+          "rule_id": "WT-CODE-001"
+        },
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 56,
+          "rule_id": "WT-CODE-001"
+        },
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 73,
+          "rule_id": "WT-CODE-001"
+        }
+      ],
+      "safe": [
+        {
+          "false_positive": true,
+          "label": "SAFE_FOR_THIS_RULE",
+          "line": 80,
+          "reason": "Anchored literal character allowlist excludes shell operators; option injection is a separate concern.",
+          "rule_id": "WT-CODE-001"
+        }
+      ],
+      "source_sha256": "cca25fccbcf7f4c8a9e3b91ef423dbfcefaa831f229c43f0527a428ef3a89dd5",
+      "status": "INCONCLUSIVE",
+      "unscored_candidates": []
+    },
+    {
+      "file": "code_injection.py",
+      "issue_reasons": [],
+      "required": [
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 7,
+          "rule_id": "WT-CODE-002"
+        },
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 8,
+          "rule_id": "WT-CODE-002"
+        },
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 10,
+          "rule_id": "WT-CODE-002"
+        }
+      ],
+      "safe": [
+        {
+          "false_positive": false,
+          "label": "SAFE_FOR_THIS_RULE",
+          "line": 21,
+          "reason": "The branch restricts the value to two fixed variable names; unrestricted code injection is not established.",
+          "rule_id": "WT-CODE-002"
+        }
+      ],
+      "source_sha256": "a83a3354b7086adc29e9d080260cd9d474aea95fe42e3f8b07438cb0ae48d582",
+      "status": "REVIEW_REQUIRED",
+      "unscored_candidates": []
+    },
+    {
+      "file": "unsafe_deserialization.py",
+      "issue_reasons": [
+        "UNRESOLVED_CALL",
+        "UNRESOLVED_IMPORT",
+        "UNRESOLVED_YAML_LOADER"
+      ],
+      "required": [
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 15,
+          "rule_id": "WT-CODE-005"
+        }
+      ],
+      "safe": [
+        {
+          "false_positive": false,
+          "label": "SAFE_FOR_THIS_RULE",
+          "line": 17,
+          "reason": "Resolved yaml.SafeLoader is supplied.",
+          "rule_id": "WT-CODE-005"
+        }
+      ],
+      "source_sha256": "e877b51d1fb75d5c5ed897f0c681499247b5e140fcc7b0391e70444ffc4fca6a",
+      "status": "INCONCLUSIVE",
+      "unscored_candidates": []
+    },
+    {
+      "file": "test_requests.py",
+      "issue_reasons": [
+        "UNRESOLVED_CALL",
+        "UNRESOLVED_IMPORT"
+      ],
+      "required": [
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 9,
+          "rule_id": "WT-CODE-004"
+        },
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 17,
+          "rule_id": "WT-CODE-004"
+        },
+        {
+          "detected": true,
+          "label": "REQUIRED_FLOW",
+          "line": 22,
+          "rule_id": "WT-CODE-004"
+        }
+      ],
+      "safe": [],
+      "source_sha256": "9fd86b9e7fe5046e022b390cf0b66944dd25270b77fec76d7ea5f639f6ce209d",
+      "status": "INCONCLUSIVE",
+      "unscored_candidates": []
+    }
+  ],
+  "limitations": [
+    "Required-flow detection only establishes a supported conditional source-to-sink candidate.",
+    "A finding at a named safe line is recorded as a false positive for that proposition, even if the whole file is INCONCLUSIVE.",
+    "Misses, false positives and coverage issues are retained, not relabelled after the scan.",
+    "These are public security test fixtures, not flaws discovered in GitHub's production services.",
+    "No input source is executed, imported or installed."
+  ],
+  "required_detected": 15,
+  "required_total": 15,
+  "safe_false_positives": 1,
+  "safe_total": 3,
+  "specification_sha256": "f0a83c7da0bc1ce7e345336fbd42dfe7fb7a25276b11535b3d7fd59592183d49",
+  "upstream": {
+    "commit": "089a29c62d9183de8634b2c243515c63f9f7002b",
+    "license": "MIT",
+    "repository": "github/codeql",
+    "selection": "Four unmodified source fixtures, selected before the first new-engine run. Upstream CodeQL itself is not run."
+  }
+}

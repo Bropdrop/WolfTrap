@@ -1,0 +1,7 @@
+2026-12-02T04:54:08.3554328Z {"environment": {"python": "3.12.16", "system": "Linux"}, "limits": {"report_bytes_per_entry": 16777216, "report_entries": 64, "source_bytes_per_entry": 4194304, "source_bytes_total": 83886080, "source_entries": 4096}, "report_entries": 0, "schema": "wolftrap.public-guard.v1", "signals": {}, "source_commit": "d03129a60e312c79221f0b18691f5842d98fa1f7", "source_entries": 299, "source_tree": "2af7c5c13fb4b741f163c946c7363f6a9446c637", "status": "NO_PATTERN_MATCH", "unknown": {}, "workflow_dependencies_checked": true}
+2026-12-02T04:54:52.2303066Z Ran 637 tests in 43.071s
+2026-12-02T04:54:52.2303361Z OK
+2026-12-02T04:54:53.3159280Z {"environment": {"python": "3.12.16", "system": "Linux"}, "limits": {"report_bytes_per_entry": 16777216, "report_entries": 64, "source_bytes_per_entry": 4194304, "source_bytes_total": 83886080, "source_entries": 4096}, "report_entries": 132, "schema": "wolftrap.public-guard.v1", "signals": {}, "source_commit": "d03129a60e312c79221f0b18691f5842d98fa1f7", "source_entries": 299, "source_tree": "2af7c5c13fb4b741f163c946c7363f6a9446c637", "status": "NO_PATTERN_MATCH", "unknown": {}, "workflow_dependencies_checked": true}
+2026-12-02T04:54:54.8488324Z Finalizing artifact upload
+2026-12-02T04:54:55.2492157Z Artifact wolftrap-security-dataflow.zip successfully finalized. Artifact ID 15571623425
+2026-12-02T04:54:55.2492941Z Artifact wolftrap-security-dataflow has been successfully uploaded! Final size is 135553 bytes. Artifact ID is 15571623425

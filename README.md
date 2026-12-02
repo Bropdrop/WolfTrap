@@ -67,6 +67,15 @@ verified attacks.
 host-environment subprocess launches, proxy-before-pinned-dial transport ordering,
 and optional gate allow-through paths. They do not prove authorization bypasses.
 
+**Draft Python security dataflow mode:** `scan-code` adds five conditional
+source-to-sink checks for shell command injection, dynamic Python execution,
+SQLite query injection, attacker-controlled request URLs, and unsafe object
+deserialization. It traces supported values across local functions/files and
+records ordered evidence and coverage gaps. `verify-code` checks saved evidence,
+with optional reanalysis against the original source. See the
+[rule contracts, usage and qualification](docs/security-dataflow/README.md).
+This additional mode is not part of the released CI/build Action.
+
 > **Public beta:** The read-only CI/build inspector, Stage 5.1 agent inspector,
 > synthetic challenge labs, and community CI/build Action are available on
 > `main`. The CI/build Action's

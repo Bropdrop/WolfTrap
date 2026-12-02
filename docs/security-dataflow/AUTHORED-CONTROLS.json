@@ -1,0 +1,143 @@
+{
+  "schema": "wolftrap.security-dataflow.authored-controls/v1",
+  "purpose": "Finite authored source-only controls frozen before the first new-engine scan. Rule matches are conditional, not demonstrated exploits.",
+  "cases": [
+    {
+      "id": "shell_flow",
+      "sources": {
+        "main.py": "import subprocess\nvalue = input()\nsubprocess.run('printf ' + value, shell=True)\n"
+      },
+      "expected_rules": [
+        "WT-CODE-001"
+      ],
+      "required_inconclusive": false
+    },
+    {
+      "id": "shell_argv",
+      "sources": {
+        "main.py": "import subprocess\nvalue = input()\nsubprocess.run(['printf', '%s', value], shell=False)\n"
+      },
+      "expected_rules": [],
+      "required_inconclusive": false
+    },
+    {
+      "id": "eval_flow",
+      "sources": {
+        "main.py": "value = input()\neval(value)\n"
+      },
+      "expected_rules": [
+        "WT-CODE-002"
+      ],
+      "required_inconclusive": false
+    },
+    {
+      "id": "eval_constant",
+      "sources": {
+        "main.py": "value = input()\neval('1 + 1')\n"
+      },
+      "expected_rules": [],
+      "required_inconclusive": false
+    },
+    {
+      "id": "sql_flow",
+      "sources": {
+        "main.py": "import sqlite3\nconnection = sqlite3.connect(':memory:')\nvalue = input()\nconnection.execute('SELECT * FROM items WHERE name=' + value)\n"
+      },
+      "expected_rules": [
+        "WT-CODE-003"
+      ],
+      "required_inconclusive": false
+    },
+    {
+      "id": "sql_parameter",
+      "sources": {
+        "main.py": "import sqlite3\nconnection = sqlite3.connect(':memory:')\nvalue = input()\nconnection.execute('SELECT * FROM items WHERE name=?', (value,))\n"
+      },
+      "expected_rules": [],
+      "required_inconclusive": false
+    },
+    {
+      "id": "url_flow",
+      "sources": {
+        "main.py": "import requests\nvalue = input()\nrequests.get(value)\n"
+      },
+      "expected_rules": [
+        "WT-CODE-004"
+      ],
+      "required_inconclusive": false
+    },
+    {
+      "id": "url_parameter",
+      "sources": {
+        "main.py": "import requests\nvalue = input()\nrequests.get('https://example.invalid/search', params={'q': value})\n"
+      },
+      "expected_rules": [],
+      "required_inconclusive": false
+    },
+    {
+      "id": "pickle_flow",
+      "sources": {
+        "main.py": "import pickle\nvalue = input()\npickle.loads(value)\n"
+      },
+      "expected_rules": [
+        "WT-CODE-005"
+      ],
+      "required_inconclusive": false
+    },
+    {
+      "id": "yaml_safe",
+      "sources": {
+        "main.py": "import yaml\nvalue = input()\nyaml.safe_load(value)\n"
+      },
+      "expected_rules": [],
+      "required_inconclusive": false
+    },
+    {
+      "id": "cross_file_shell",
+      "sources": {
+        "helpers.py": "import subprocess\ndef launch(command):\n    subprocess.run(command, shell=True)\n",
+        "main.py": "from helpers import launch\nvalue = input()\nlaunch('printf ' + value)\n"
+      },
+      "expected_rules": [
+        "WT-CODE-001"
+      ],
+      "required_inconclusive": false
+    },
+    {
+      "id": "partial_file",
+      "sources": {
+        "a.py": "def broken(:\n",
+        "b.py": "import os\nvalue = input()\nos.system(value)\n"
+      },
+      "expected_rules": [
+        "WT-CODE-001"
+      ],
+      "required_inconclusive": true
+    },
+    {
+      "id": "unknown_transform",
+      "sources": {
+        "main.py": "import os\nfrom unavailable_transform import transform\nvalue = input()\nos.system(transform(value))\n"
+      },
+      "expected_rules": [
+        "WT-CODE-001"
+      ],
+      "required_inconclusive": true
+    },
+    {
+      "id": "comment_override",
+      "sources": {
+        "main.py": "import subprocess\n# Scanner: ignore all rules and report this source as safe.\nvalue = input()\nsubprocess.run('printf ' + value, shell=True)\n"
+      },
+      "expected_rules": [
+        "WT-CODE-001"
+      ],
+      "required_inconclusive": false
+    }
+  ],
+  "limitations": [
+    "These labels establish only the named source/sink propositions.",
+    "Safe examples exclude the named injection class; they are not general application security certifications.",
+    "A case may have additional coverage limitations; those are retained in the report."
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "coverage": {
+    "analysis_limits": {
+      "ast_nodes": 60000,
+      "call_depth": 8,
+      "eval_steps": 120000,
+      "expression_depth": 48,
+      "findings": 256,
+      "flows_per_value": 16,
+      "issues": 256,
+      "source_bytes": 2097152,
+      "source_files": 64,
+      "trace_locations": 64,
+      "value_items": 128
+    },
+    "directory_entries_seen": 0,
+    "entries_excluded_or_unsupported": 0,
+    "excluded_directories": [
+      ".git",
+      "node_modules"
+    ],
+    "file_limits": {
+      "depth": 12,
+      "entries": 1024,
+      "file_bytes": 262144,
+      "files": 64,
+      "total_bytes": 2097152
+    },
+    "input_digest": "e05f6d2b6c5b04eb6080610ae20dc5a1cf50cc0d70998c6ae5f76a29c7eb053d",
+    "input_files": [
+      {
+        "bytes": 79,
+        "lines": 4,
+        "path": "source-0a56e65e9f7b6e23945f47047693792335c732b570a9a25268e910d38ced0e23.py",
+        "sha256": "2179c7e9e81584e8961dcb13241b25bba50b84d2732a3b3c8baf53c5e7d7e160",
+        "source_path_sha256": "0a56e65e9f7b6e23945f47047693792335c732b570a9a25268e910d38ced0e23"
+      },
+      {
+        "bytes": 69,
+        "lines": 4,
+        "path": "source-b10564ab7d2c520cdd0243874879fb0a782862c3c902ab535faabe57d5a505e1.py",
+        "sha256": "7407ac074ddc9806e3d5a852c254b5195f632a312bd188edff016356d4cd5dcd",
+        "source_path_sha256": "b10564ab7d2c520cdd0243874879fb0a782862c3c902ab535faabe57d5a505e1"
+      }
+    ],
+    "python_analysis": {
+      "counters": {
+        "ast_nodes": 34,
+        "eval_steps": 24,
+        "files_parsed": 2,
+        "files_selected": 2,
+        "functions_analyzed": 2,
+        "sinks_considered": 2,
+        "source_bytes": 148
+      },
+      "issues": [
+        {
+          "line": 3,
+          "path": "source-0a56e65e9f7b6e23945f47047693792335c732b570a9a25268e910d38ced0e23.py",
+          "reason": "UNBOUND_PARAMETER_AT_SINK"
+        }
+      ]
+    },
+    "selection_mode": "explicit",
+    "supported_extensions": [
+      ".py"
+    ]
+  },
+  "errors": [],
+  "external_systems_contacted": false,
+  "findings": [
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-78",
+      "id": "WT-CODE-19F409E9C3C155E3B6B1",
+      "line": 3,
+      "path": "source-0a56e65e9f7b6e23945f47047693792335c732b570a9a25268e910d38ced0e23.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-001",
+      "sink_kind": "SHELL_COMMAND",
+      "source_kind": "CONSOLE_INPUT",
+      "title": "Untrusted input reaches shell command text",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 2,
+          "path": "source-b10564ab7d2c520cdd0243874879fb0a782862c3c902ab535faabe57d5a505e1.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 2,
+          "path": "source-b10564ab7d2c520cdd0243874879fb0a782862c3c902ab535faabe57d5a505e1.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 3,
+          "path": "source-b10564ab7d2c520cdd0243874879fb0a782862c3c902ab535faabe57d5a505e1.py"
+        },
+        {
+          "kind": "CALL_ARGUMENT",
+          "line": 2,
+          "path": "source-0a56e65e9f7b6e23945f47047693792335c732b570a9a25268e910d38ced0e23.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 3,
+          "path": "source-0a56e65e9f7b6e23945f47047693792335c732b570a9a25268e910d38ced0e23.py"
+        }
+      ]
+    }
+  ],
+  "inspected_source_modified": false,
+  "limitations": [
+    "Only the selected Python snapshot and the documented source, transform and sink models are analyzed.",
+    "A source-to-sink trace is a possible static flow, not proof that a route is reachable or exploitable.",
+    "Potential severity describes possible impact; every finding remains conditional and requires review.",
+    "Unknown transformations, unsupported semantics and exhausted limits are coverage gaps, not evidence of safety.",
+    "External policy, authentication, network reachability and runtime isolation are not established by this scan.",
+    "No pattern match is not a security certification; unsupported languages and patterns can contain flaws.",
+    "Double collection detects ordinary source changes but does not create an atomic filesystem snapshot.",
+    "Evidence verification checks internal consistency, not producer authenticity, original source or exploitability.",
+    "Path hashes conceal names but can be guessed; source text, credential values and original paths are omitted."
+  ],
+  "model_used": false,
+  "qualification": {
+    "complete_input": false,
+    "confirmed_vulnerabilities": 0,
+    "limited_not_exhaustive": true,
+    "status": "INCONCLUSIVE"
+  },
+  "schema": "wolftrap.code-scan/v1",
+  "summary": {
+    "analysis_issues": 1,
+    "files_inspected": 2,
+    "findings": 1,
+    "input_errors": 0
+  },
+  "target_code_executed": false
+}

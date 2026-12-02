@@ -1,0 +1,202 @@
+{
+  "coverage": {
+    "analysis_limits": {
+      "ast_nodes": 60000,
+      "call_depth": 8,
+      "eval_steps": 120000,
+      "expression_depth": 48,
+      "findings": 256,
+      "flows_per_value": 16,
+      "issues": 256,
+      "source_bytes": 2097152,
+      "source_files": 64,
+      "trace_locations": 64,
+      "value_items": 128
+    },
+    "directory_entries_seen": 0,
+    "entries_excluded_or_unsupported": 0,
+    "excluded_directories": [
+      ".git",
+      "node_modules"
+    ],
+    "file_limits": {
+      "depth": 12,
+      "entries": 1024,
+      "file_bytes": 262144,
+      "files": 64,
+      "total_bytes": 2097152
+    },
+    "input_digest": "f81ce9eff858d317fe58d9ad915b9d01ca014a8092778d454432c783f89c6ae3",
+    "input_files": [
+      {
+        "bytes": 594,
+        "lines": 23,
+        "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py",
+        "sha256": "a83a3354b7086adc29e9d080260cd9d474aea95fe42e3f8b07438cb0ae48d582",
+        "source_path_sha256": "fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973"
+      }
+    ],
+    "python_analysis": {
+      "counters": {
+        "ast_nodes": 118,
+        "eval_steps": 64,
+        "files_parsed": 1,
+        "files_selected": 1,
+        "functions_analyzed": 2,
+        "sinks_considered": 4,
+        "source_bytes": 594
+      },
+      "issues": []
+    },
+    "selection_mode": "explicit",
+    "supported_extensions": [
+      ".py"
+    ]
+  },
+  "errors": [],
+  "external_systems_contacted": false,
+  "findings": [
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-95",
+      "id": "WT-CODE-848B10B283D5247F99B0",
+      "line": 7,
+      "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-002",
+      "sink_kind": "DYNAMIC_CODE",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches dynamic Python execution",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 6,
+          "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 6,
+          "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 6,
+          "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 7,
+          "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py"
+        }
+      ]
+    },
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-95",
+      "id": "WT-CODE-43C588773653883115CF",
+      "line": 8,
+      "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-002",
+      "sink_kind": "DYNAMIC_CODE",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches dynamic Python execution",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 6,
+          "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 6,
+          "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 6,
+          "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 8,
+          "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py"
+        }
+      ]
+    },
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-95",
+      "id": "WT-CODE-8BAA5162F842A31165BE",
+      "line": 10,
+      "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-002",
+      "sink_kind": "DYNAMIC_CODE",
+      "source_kind": "HTTP_REQUEST",
+      "title": "Untrusted input reaches dynamic Python execution",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 6,
+          "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 6,
+          "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 6,
+          "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py"
+        },
+        {
+          "kind": "TRANSFORM",
+          "line": 9,
+          "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 9,
+          "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 10,
+          "path": "source-fc9e8029803d406fdc9826cdcafb4480182412c0b8f821dbcc8d8f76b9ca6973.py"
+        }
+      ]
+    }
+  ],
+  "inspected_source_modified": false,
+  "limitations": [
+    "Only the selected Python snapshot and the documented source, transform and sink models are analyzed.",
+    "A source-to-sink trace is a possible static flow, not proof that a route is reachable or exploitable.",
+    "Potential severity describes possible impact; every finding remains conditional and requires review.",
+    "Unknown transformations, unsupported semantics and exhausted limits are coverage gaps, not evidence of safety.",
+    "External policy, authentication, network reachability and runtime isolation are not established by this scan.",
+    "No pattern match is not a security certification; unsupported languages and patterns can contain flaws.",
+    "Double collection detects ordinary source changes but does not create an atomic filesystem snapshot.",
+    "Evidence verification checks internal consistency, not producer authenticity, original source or exploitability.",
+    "Path hashes conceal names but can be guessed; source text, credential values and original paths are omitted."
+  ],
+  "model_used": false,
+  "qualification": {
+    "complete_input": true,
+    "confirmed_vulnerabilities": 0,
+    "limited_not_exhaustive": true,
+    "status": "REVIEW_REQUIRED"
+  },
+  "schema": "wolftrap.code-scan/v1",
+  "summary": {
+    "analysis_issues": 0,
+    "files_inspected": 1,
+    "findings": 3,
+    "input_errors": 0
+  },
+  "target_code_executed": false
+}

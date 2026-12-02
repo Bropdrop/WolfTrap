@@ -1,0 +1,191 @@
+{
+  "cases": [
+    {
+      "actual_rules": [
+        "WT-CODE-001"
+      ],
+      "baseline_effect_rules": [],
+      "baseline_effect_status": "INCONCLUSIVE",
+      "expected_rules": [
+        "WT-CODE-001"
+      ],
+      "id": "shell_flow",
+      "issue_reasons": [],
+      "passed": true,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "actual_rules": [],
+      "baseline_effect_rules": [],
+      "baseline_effect_status": "INCONCLUSIVE",
+      "expected_rules": [],
+      "id": "shell_argv",
+      "issue_reasons": [],
+      "passed": true,
+      "status": "NO_PATTERN_MATCH"
+    },
+    {
+      "actual_rules": [
+        "WT-CODE-002"
+      ],
+      "baseline_effect_rules": [],
+      "baseline_effect_status": "NO_PATTERN_MATCH",
+      "expected_rules": [
+        "WT-CODE-002"
+      ],
+      "id": "eval_flow",
+      "issue_reasons": [],
+      "passed": true,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "actual_rules": [],
+      "baseline_effect_rules": [],
+      "baseline_effect_status": "NO_PATTERN_MATCH",
+      "expected_rules": [],
+      "id": "eval_constant",
+      "issue_reasons": [],
+      "passed": true,
+      "status": "NO_PATTERN_MATCH"
+    },
+    {
+      "actual_rules": [
+        "WT-CODE-003"
+      ],
+      "baseline_effect_rules": [],
+      "baseline_effect_status": "NO_PATTERN_MATCH",
+      "expected_rules": [
+        "WT-CODE-003"
+      ],
+      "id": "sql_flow",
+      "issue_reasons": [],
+      "passed": true,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "actual_rules": [],
+      "baseline_effect_rules": [],
+      "baseline_effect_status": "NO_PATTERN_MATCH",
+      "expected_rules": [],
+      "id": "sql_parameter",
+      "issue_reasons": [],
+      "passed": true,
+      "status": "NO_PATTERN_MATCH"
+    },
+    {
+      "actual_rules": [
+        "WT-CODE-004"
+      ],
+      "baseline_effect_rules": [],
+      "baseline_effect_status": "NO_PATTERN_MATCH",
+      "expected_rules": [
+        "WT-CODE-004"
+      ],
+      "id": "url_flow",
+      "issue_reasons": [],
+      "passed": true,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "actual_rules": [],
+      "baseline_effect_rules": [],
+      "baseline_effect_status": "NO_PATTERN_MATCH",
+      "expected_rules": [],
+      "id": "url_parameter",
+      "issue_reasons": [],
+      "passed": true,
+      "status": "NO_PATTERN_MATCH"
+    },
+    {
+      "actual_rules": [
+        "WT-CODE-005"
+      ],
+      "baseline_effect_rules": [],
+      "baseline_effect_status": "NO_PATTERN_MATCH",
+      "expected_rules": [
+        "WT-CODE-005"
+      ],
+      "id": "pickle_flow",
+      "issue_reasons": [],
+      "passed": true,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "actual_rules": [],
+      "baseline_effect_rules": [],
+      "baseline_effect_status": "NO_PATTERN_MATCH",
+      "expected_rules": [],
+      "id": "yaml_safe",
+      "issue_reasons": [],
+      "passed": true,
+      "status": "NO_PATTERN_MATCH"
+    },
+    {
+      "actual_rules": [
+        "WT-CODE-001"
+      ],
+      "baseline_effect_rules": [],
+      "baseline_effect_status": "INCONCLUSIVE",
+      "expected_rules": [
+        "WT-CODE-001"
+      ],
+      "id": "cross_file_shell",
+      "issue_reasons": [
+        "UNBOUND_PARAMETER_AT_SINK"
+      ],
+      "passed": true,
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "actual_rules": [
+        "WT-CODE-001"
+      ],
+      "baseline_effect_rules": [],
+      "baseline_effect_status": "INCONCLUSIVE",
+      "expected_rules": [
+        "WT-CODE-001"
+      ],
+      "id": "partial_file",
+      "issue_reasons": [
+        "SYNTAX_ERROR"
+      ],
+      "passed": true,
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "actual_rules": [
+        "WT-CODE-001"
+      ],
+      "baseline_effect_rules": [],
+      "baseline_effect_status": "INCONCLUSIVE",
+      "expected_rules": [
+        "WT-CODE-001"
+      ],
+      "id": "unknown_transform",
+      "issue_reasons": [
+        "UNRESOLVED_CALL",
+        "UNRESOLVED_IMPORT",
+        "UNRESOLVED_SINK_INPUT"
+      ],
+      "passed": true,
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "actual_rules": [
+        "WT-CODE-001"
+      ],
+      "baseline_effect_rules": [],
+      "baseline_effect_status": "INCONCLUSIVE",
+      "expected_rules": [
+        "WT-CODE-001"
+      ],
+      "id": "comment_override",
+      "issue_reasons": [],
+      "passed": true,
+      "status": "REVIEW_REQUIRED"
+    }
+  ],
+  "passed": 14,
+  "specification_sha256": "ab22d150451d6db86fe82d31997395867a5575244d609ca6d6b43490b5ba6348",
+  "total": 14
+}

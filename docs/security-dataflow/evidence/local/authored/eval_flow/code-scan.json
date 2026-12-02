@@ -1,0 +1,117 @@
+{
+  "coverage": {
+    "analysis_limits": {
+      "ast_nodes": 60000,
+      "call_depth": 8,
+      "eval_steps": 120000,
+      "expression_depth": 48,
+      "findings": 256,
+      "flows_per_value": 16,
+      "issues": 256,
+      "source_bytes": 2097152,
+      "source_files": 64,
+      "trace_locations": 64,
+      "value_items": 128
+    },
+    "directory_entries_seen": 0,
+    "entries_excluded_or_unsupported": 0,
+    "excluded_directories": [
+      ".git",
+      "node_modules"
+    ],
+    "file_limits": {
+      "depth": 12,
+      "entries": 1024,
+      "file_bytes": 262144,
+      "files": 64,
+      "total_bytes": 2097152
+    },
+    "input_digest": "15d40b029204f9e22a47ca417829fca5d94934dfefdd7317582db117b1935895",
+    "input_files": [
+      {
+        "bytes": 28,
+        "lines": 3,
+        "path": "source-b10564ab7d2c520cdd0243874879fb0a782862c3c902ab535faabe57d5a505e1.py",
+        "sha256": "1b476b1c34b0a70e5c0c6b91c99776982dad77b9829e75b06563a3df9cc2f876",
+        "source_path_sha256": "b10564ab7d2c520cdd0243874879fb0a782862c3c902ab535faabe57d5a505e1"
+      }
+    ],
+    "python_analysis": {
+      "counters": {
+        "ast_nodes": 13,
+        "eval_steps": 7,
+        "files_parsed": 1,
+        "files_selected": 1,
+        "functions_analyzed": 0,
+        "sinks_considered": 1,
+        "source_bytes": 28
+      },
+      "issues": []
+    },
+    "selection_mode": "explicit",
+    "supported_extensions": [
+      ".py"
+    ]
+  },
+  "errors": [],
+  "external_systems_contacted": false,
+  "findings": [
+    {
+      "classification": "REVIEW_REQUIRED",
+      "confidence": "CONDITIONAL_SOURCE_FLOW",
+      "cwe": "CWE-95",
+      "id": "WT-CODE-5C7596C46A50303C33F3",
+      "line": 2,
+      "path": "source-b10564ab7d2c520cdd0243874879fb0a782862c3c902ab535faabe57d5a505e1.py",
+      "potential_severity": "HIGH",
+      "rule_id": "WT-CODE-002",
+      "sink_kind": "DYNAMIC_CODE",
+      "source_kind": "CONSOLE_INPUT",
+      "title": "Untrusted input reaches dynamic Python execution",
+      "trace": [
+        {
+          "kind": "SOURCE",
+          "line": 1,
+          "path": "source-b10564ab7d2c520cdd0243874879fb0a782862c3c902ab535faabe57d5a505e1.py"
+        },
+        {
+          "kind": "ASSIGNMENT",
+          "line": 1,
+          "path": "source-b10564ab7d2c520cdd0243874879fb0a782862c3c902ab535faabe57d5a505e1.py"
+        },
+        {
+          "kind": "SINK",
+          "line": 2,
+          "path": "source-b10564ab7d2c520cdd0243874879fb0a782862c3c902ab535faabe57d5a505e1.py"
+        }
+      ]
+    }
+  ],
+  "inspected_source_modified": false,
+  "limitations": [
+    "Only the selected Python snapshot and the documented source, transform and sink models are analyzed.",
+    "A source-to-sink trace is a possible static flow, not proof that a route is reachable or exploitable.",
+    "Potential severity describes possible impact; every finding remains conditional and requires review.",
+    "Unknown transformations, unsupported semantics and exhausted limits are coverage gaps, not evidence of safety.",
+    "External policy, authentication, network reachability and runtime isolation are not established by this scan.",
+    "No pattern match is not a security certification; unsupported languages and patterns can contain flaws.",
+    "Double collection detects ordinary source changes but does not create an atomic filesystem snapshot.",
+    "Evidence verification checks internal consistency, not producer authenticity, original source or exploitability.",
+    "Path hashes conceal names but can be guessed; source text, credential values and original paths are omitted."
+  ],
+  "model_used": false,
+  "qualification": {
+    "complete_input": true,
+    "confirmed_vulnerabilities": 0,
+    "limited_not_exhaustive": true,
+    "status": "REVIEW_REQUIRED"
+  },
+  "schema": "wolftrap.code-scan/v1",
+  "summary": {
+    "analysis_issues": 0,
+    "files_inspected": 1,
+    "findings": 1,
+    "input_errors": 0
+  },
+  "target_code_executed": false
+}

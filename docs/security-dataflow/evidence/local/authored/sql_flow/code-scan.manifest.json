@@ -1,0 +1,20 @@
+{
+  "files": {
+    "code-scan.json": {
+      "bytes": 4130,
+      "sha256": "8e73cb9332da8802177fa2ebba8ff9b813aeab9804bae303bc0014e31d45602c"
+    },
+    "code-scan.md": {
+      "bytes": 1777,
+      "sha256": "e37f0fae9350a78282f31932130363b8b497f57aa09b566ac3e458ea479d4595"
+    },
+    "code-scan.sarif": {
+      "bytes": 5748,
+      "sha256": "728db2f3fd9b0c6d25b439e175aae512614a3dc628700b1c4f38e93bdf5ae5a9"
+    }
+  },
+  "input_digest": "cea69842d3a455fa64ce6ad017217156cae9a5d91e853c3563342de9b1692c19",
+  "qualification_status": "REVIEW_REQUIRED",
+  "schema": "wolftrap.code-manifest/v1",
+  "state": "COMPLETE"
+}
